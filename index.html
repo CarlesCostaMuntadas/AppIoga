@@ -3,32 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ioga & Anatomia Master</title>
+    <title>Ioga &amp; Anatomia Master</title>
+    <!-- Favicon de flor de lotus simètrica (opció 2) en SVG net (#0d9488) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d9488' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19c-3.5 0-7-2.5-7-7 2.5 0 4.8 1.2 7 3.8 2.2-2.6 4.5-3.8 7-3.8 0 4.5-3.5 7-7 7z'/%3E%3Cpath d='M12 15c-1.5-3-1.5-6 0-8 1.5 2 1.5 5 0 8z'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-cream: #F6F4EF;
+            --bg-cream: #F5F7F6;
             --surface: #FFFFFF;
-            --surface-soft: #EDE9DF;
-            --forest: #192E23;
-            --emerald: #2A5A42;
-            --sage: #5B7967;
-            --sage-light: #E4EEE8;
-            --stone: #57534E;
-            --stone-light: #78716C;
-            --border: #E2DCD0;
-            --force-bg: #FBECE6;
-            --force-text: #B44C26;
-            --force-border: #F0CFC2;
-            --stretch-bg: #E6EFF2;
-            --stretch-text: #255D6D;
-            --stretch-border: #C2DAE0;
-            --flow-bg: #EEEAF6;
-            --flow-text: #563B8A;
-            --flow-border: #D4C8E8;
+            --surface-soft: #E9EFEA;
+            --forest: #132A22;
+            --teal: #0D9488;
+            --teal-dark: #0F766E;
+            --sage: #4B6E61;
+            --stone: #525E58;
+            --stone-light: #73827B;
+            --border: #DCE5E0;
         }
 
         * {
@@ -41,7 +34,7 @@
             background-color: var(--bg-cream);
             color: var(--forest);
             margin: 0;
-            padding-bottom: 88px;
+            padding-bottom: 92px;
         }
 
         @keyframes fadeUp {
@@ -49,21 +42,18 @@
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade {
-            animation: fadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: fadeUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes pulseCount {
             0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.06); }
+            50% { transform: scale(1.07); }
         }
         .countdown-pulse {
             animation: pulseCount 0.45s ease-in-out;
         }
 
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        /* Estils SVG per a les il·lustracions minimalistes de postures */
+        /* Il·lustracions SVG minimalistes */
         .pose-svg {
             width: 100%;
             height: 100%;
@@ -71,29 +61,29 @@
         }
         .pose-stroke {
             stroke: var(--forest);
-            stroke-width: 3.4;
+            stroke-width: 3.3;
             stroke-linecap: round;
             stroke-linejoin: round;
             fill: none;
         }
         .pose-stroke-accent {
-            stroke: var(--emerald);
+            stroke: var(--teal);
             stroke-width: 2.5;
             stroke-linecap: round;
             stroke-linejoin: round;
             fill: none;
-            opacity: 0.78;
+            opacity: 0.85;
         }
         .pose-head {
             fill: var(--forest);
         }
         .pose-mat {
-            stroke: #CEC8BA;
+            stroke: #C6D2CC;
             stroke-width: 2.2;
             stroke-linecap: round;
         }
 
-        /* Xips de filtre */
+        /* Xips de filtre: sempre visibles completament sense retallaments */
         .chip {
             transition: all 0.16s ease;
             background: var(--surface);
@@ -101,13 +91,13 @@
             color: var(--stone);
         }
         .chip.active {
-            background: var(--forest);
-            border-color: var(--forest);
+            background: var(--teal);
+            border-color: var(--teal);
             color: #FFFFFF;
-            box-shadow: 0 3px 10px rgba(25, 46, 35, 0.18);
+            box-shadow: 0 3px 10px rgba(13, 148, 136, 0.22);
         }
         .chip.active .chip-badge {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.22);
             color: #FFFFFF;
         }
 
@@ -116,8 +106,8 @@
         }
         .seg-btn.active {
             background: var(--surface);
-            color: var(--forest);
-            box-shadow: 0 2px 6px rgba(25, 46, 35, 0.08);
+            color: var(--teal-dark);
+            box-shadow: 0 2px 6px rgba(19, 42, 34, 0.08);
         }
 
         /* Anell SVG del temporitzador */
@@ -128,37 +118,36 @@
         }
 
         .safe-bottom {
-            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+            padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
         }
     </style>
 </head>
 <body class="min-h-screen">
 
     <!-- Capçalera superior -->
-    <header class="sticky top-0 z-30 bg-[#F6F4EF]/92 backdrop-blur-md border-b border-[#E2DCD0]">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <header class="sticky top-0 z-30 bg-[#F5F7F6]/95 backdrop-blur-md border-b border-[#DCE5E0]">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-[#192E23] text-[#F6F4EF] flex items-center justify-center shrink-0 shadow-sm">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="5" r="2"/>
-                        <path d="M12 8v5"/>
-                        <path d="M7 11l5 2 5-2"/>
-                        <path d="M5 19.5c2-2.6 4.4-4 7-4s5 1.4 7 4"/>
+                <div class="w-9 h-9 rounded-xl bg-[#0D9488] text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 19c-3.5 0-7-2.5-7-7 2.5 0 4.8 1.2 7 3.8 2.2-2.6 4.5-3.8 7-3.8 0 4.5-3.5 7-7 7z"/>
+                        <path d="M12 15c-1.5-3-1.5-6 0-8 1.5 2 1.5 5 0 8z"/>
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#192E23] truncate leading-tight">
-                        Ioga & Anatomia <span class="text-[#2A5A42]">Master</span>
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#132A22] truncate leading-tight">
+                        Ioga &amp; Anatomia <span class="text-[#0D9488]">Master</span>
                     </h1>
-                    <p id="header-subtitle" class="text-[11px] font-medium text-[#78716C] truncate">Enciclopèdia d'àssanes i vinyases</p>
+                    <p id="header-subtitle" class="text-[11px] font-medium text-[#73827B] truncate">Enciclopèdia d'àssanes i vinyases</p>
                 </div>
             </div>
-            <span id="header-total-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E4EEE8] text-[#192E23] shrink-0">0 entrades</span>
+
+            <span id="header-total-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E0F2F1] text-[#0F766E] shrink-0">0 entrades</span>
         </div>
     </header>
 
     <!-- Contingut principal -->
-    <main class="max-w-5xl mx-auto px-4 pt-4 pb-6">
+    <main class="max-w-6xl mx-auto px-4 pt-4 pb-6">
 
         <!-- ===============================================================
              VISTA 1: ENCICLOPÈDIA
@@ -166,30 +155,30 @@
         <section id="vista-enciclopedia" class="animate-fade space-y-3.5">
             <!-- Cercador instantani -->
             <div class="relative">
-                <svg class="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-4 h-4 text-[#73827B] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
-                <input id="input-cerca" type="text" placeholder="Cerca per nom, sànscrit, categoria o múscul..." oninput="aplicarFiltres()"
-                    class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-[#E2DCD0] rounded-2xl shadow-sm focus:outline-none focus:border-[#2A5A42] text-[#192E23] placeholder:text-[#9A938A]">
-                <button id="btn-clear-search" onclick="netejarCerca()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#78716C] p-1" aria-label="Netejar cerca">
+                <input id="input-cerca" type="text" placeholder="Cerca per nom, sànscrit, categoria o part del cos..." oninput="aplicarFiltres()"
+                    class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-[#DCE5E0] rounded-2xl shadow-sm focus:outline-none focus:border-[#0D9488] text-[#132A22] placeholder:text-[#8C9B94]">
+                <button id="btn-clear-search" onclick="netejarCerca()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#73827B] p-1 rounded-lg hover:bg-[#F5F7F6]" aria-label="Netejar cerca">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </button>
             </div>
 
-            <!-- Xips desplaçables de parts del cos -->
-            <div id="filtres-musculs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+            <!-- Barra de filtres per parts del cos: embolcall complet en mòbil i escriptori per no retallar cap botó -->
+            <div id="filtres-musculs" class="flex flex-wrap items-center gap-2">
                 <!-- Generat dinàmicament -->
             </div>
 
             <!-- Filtre per tipus + comptador -->
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="inline-flex bg-[#EDE9DF] p-1 rounded-xl border border-[#E2DCD0] overflow-x-auto max-w-full no-scrollbar">
-                    <button class="seg-btn active px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Tots" onclick="seleccionarTipus('Tots')">Tots</button>
-                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Força" onclick="seleccionarTipus('Força')">Força</button>
-                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Estirament" onclick="seleccionarTipus('Estirament')">Estirament</button>
-                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Flux" onclick="seleccionarTipus('Flux')">Flux</button>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <div class="inline-flex bg-[#E9EFEA] p-1 rounded-xl border border-[#DCE5E0] flex-wrap">
+                    <button class="seg-btn active px-3 py-1.5 rounded-lg text-xs font-semibold text-[#525E58]" data-tipus="Tots" onclick="seleccionarTipus('Tots')">Tots</button>
+                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#525E58]" data-tipus="Força" onclick="seleccionarTipus('Força')">Força</button>
+                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#525E58]" data-tipus="Estirament" onclick="seleccionarTipus('Estirament')">Estirament</button>
+                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#525E58]" data-tipus="Flux" onclick="seleccionarTipus('Flux')">Flux</button>
                 </div>
-                <span class="text-xs font-medium text-[#78716C]"><strong id="comptador-filtrades" class="text-[#192E23]">0</strong> postures</span>
+                <span class="text-xs font-medium text-[#73827B]"><strong id="comptador-filtrades" class="text-[#132A22]">0</strong> postures</span>
             </div>
 
             <!-- Graella de targetes -->
@@ -198,9 +187,9 @@
             </div>
 
             <!-- Estat buit -->
-            <div id="estat-buit" class="hidden bg-white rounded-2xl border border-[#E2DCD0] p-10 text-center space-y-3">
-                <p class="text-sm font-bold text-[#192E23]">No s'han trobat postures amb aquests filtres</p>
-                <button onclick="netejarFiltres()" class="px-4 py-2 rounded-xl bg-[#192E23] text-white text-xs font-semibold">Reiniciar filtres</button>
+            <div id="estat-buit" class="hidden bg-white rounded-2xl border border-[#DCE5E0] p-10 text-center space-y-3">
+                <p class="text-sm font-bold text-[#132A22]">No s'han trobat postures amb aquests filtres</p>
+                <button onclick="netejarFiltres()" class="px-4 py-2 rounded-xl bg-[#0D9488] text-white text-xs font-semibold hover:bg-[#0F766E] transition-colors">Reiniciar filtres</button>
             </div>
         </section>
 
@@ -209,15 +198,15 @@
              =============================================================== -->
         <section id="vista-rutines" class="hidden animate-fade space-y-4">
             <div>
-                <h2 class="text-lg font-extrabold tracking-tight text-[#192E23]">Rutines predefinides</h2>
-                <p class="text-xs text-[#78716C] mt-0.5">Selecciona una seqüència preparada i inicia el temporitzador guiat amb avisos.</p>
+                <h2 class="text-lg font-extrabold tracking-tight text-[#132A22]">Rutines predefinides</h2>
+                <p class="text-xs text-[#73827B] mt-0.5">Selecciona una seqüència preparada i inicia el temporitzador guiat amb avisos.</p>
             </div>
 
-            <div id="graella-rutines" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="graella-rutines" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <!-- Generat dinàmicament -->
             </div>
 
-            <div id="detall-rutina" class="bg-white rounded-2xl border border-[#E2DCD0] shadow-sm overflow-hidden">
+            <div id="detall-rutina" class="bg-white rounded-2xl border border-[#DCE5E0] shadow-sm overflow-hidden">
                 <!-- Generat dinàmicament -->
             </div>
         </section>
@@ -227,25 +216,25 @@
              =============================================================== -->
         <section id="vista-generador" class="hidden animate-fade space-y-4">
             <div>
-                <h2 class="text-lg font-extrabold tracking-tight text-[#192E23]">Generador de rutines</h2>
-                <p class="text-xs text-[#78716C] mt-0.5">Configura el temps, les zones i l'enfocament per obtenir 3 propostes a mida.</p>
+                <h2 class="text-lg font-extrabold tracking-tight text-[#132A22]">Generador de rutines</h2>
+                <p class="text-xs text-[#73827B] mt-0.5">Configura el temps, les parts del cos i l'enfocament per obtenir 3 propostes a mida.</p>
             </div>
 
             <!-- Panell de configuració -->
-            <div class="bg-white rounded-2xl border border-[#E2DCD0] p-4 space-y-4 shadow-sm">
+            <div class="bg-white rounded-2xl border border-[#DCE5E0] p-4 space-y-4 shadow-sm">
                 <!-- Temps disponible -->
                 <div class="space-y-2">
-                    <label class="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">Temps disponible</label>
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-[#525E58]">Temps disponible</label>
                     <div id="gen-temps" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                        <!-- 5, 10, 15, 20, 30, 45 min -->
+                        <!-- Generat dinàmicament -->
                     </div>
                 </div>
 
-                <!-- Objectius / Parts del cos -->
+                <!-- Parts del cos / Objectius -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
-                        <label class="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">Parts del cos (selecció múltiple)</label>
-                        <button onclick="netejarGenMusculs()" class="text-[11px] font-semibold text-[#2A5A42]">Tot el cos</button>
+                        <label class="text-[11px] font-bold uppercase tracking-wider text-[#525E58]">Parts del cos i objectius (selecció múltiple)</label>
+                        <button onclick="netejarGenMusculs()" class="text-[11px] font-semibold text-[#0D9488] hover:underline">Tot el cos</button>
                     </div>
                     <div id="gen-musculs" class="flex flex-wrap gap-1.5">
                         <!-- Generat dinàmicament -->
@@ -254,13 +243,13 @@
 
                 <!-- Enfocament -->
                 <div class="space-y-2">
-                    <label class="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">Enfocament</label>
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-[#525E58]">Enfocament</label>
                     <div id="gen-enfocament" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <!-- Mixt, Força, Estiraments, Vinyasa / Flux -->
+                        <!-- Generat dinàmicament -->
                     </div>
                 </div>
 
-                <button onclick="proposarRutines()" class="w-full py-3 rounded-xl bg-[#192E23] hover:bg-[#2A5A42] active:scale-[0.99] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                <button onclick="proposarRutines()" class="w-full py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] active:scale-[0.99] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
                     </svg>
@@ -276,23 +265,23 @@
 
     </main>
 
-    <!-- Navegació inferior fixa de 3 pestanyes -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E2DCD0] safe-bottom">
-        <div class="max-w-md mx-auto grid grid-cols-3 h-16 px-2">
-            <button id="nav-enciclopedia" onclick="canviarVista('enciclopedia')" class="flex flex-col items-center justify-center gap-1 text-[#192E23] font-bold transition-colors">
+    <!-- Barra de navegació inferior fixa (amb icones SVG netes, sense emojis) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DCE5E0] safe-bottom shadow-[0_-4px_16px_rgba(19,42,34,0.05)]">
+        <div class="max-w-xl mx-auto grid grid-cols-3 h-16 px-2">
+            <button id="nav-enciclopedia" onclick="canviarVista('enciclopedia')" class="flex flex-col items-center justify-center gap-1 text-[#0D9488] font-bold rounded-xl transition-colors" aria-label="Enciclopèdia">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
                 </svg>
                 <span class="text-[11px]">Enciclopèdia</span>
             </button>
-            <button id="nav-rutines" onclick="canviarVista('rutines')" class="flex flex-col items-center justify-center gap-1 text-[#9A938A] font-medium transition-colors">
+            <button id="nav-rutines" onclick="canviarVista('rutines')" class="flex flex-col items-center justify-center gap-1 text-[#73827B] font-medium rounded-xl transition-colors" aria-label="Rutines">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="9"/>
                     <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>
                 </svg>
                 <span class="text-[11px]">Rutines</span>
             </button>
-            <button id="nav-generador" onclick="canviarVista('generador')" class="flex flex-col items-center justify-center gap-1 text-[#9A938A] font-medium transition-colors">
+            <button id="nav-generador" onclick="canviarVista('generador')" class="flex flex-col items-center justify-center gap-1 text-[#73827B] font-medium rounded-xl transition-colors" aria-label="Generador">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
                     <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
@@ -305,24 +294,24 @@
     </nav>
 
     <!-- MODAL DE DETALL D'ÀSSANA -->
-    <div id="modal-postura" class="hidden fixed inset-0 z-50 bg-[#192E23]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="tancarModal(event)">
-        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-[#E2DCD0] overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto animate-fade" onclick="event.stopPropagation()">
+    <div id="modal-postura" class="hidden fixed inset-0 z-50 bg-[#132A22]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="tancarModal(event)">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-[#DCE5E0] overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto animate-fade" onclick="event.stopPropagation()">
             <div id="modal-contingut"></div>
         </div>
     </div>
 
     <!-- TEMPORITZADOR GUIAT A PANTALLA COMPLETA -->
-    <div id="player-overlay" class="hidden fixed inset-0 z-[60] bg-[#192E23] text-[#F6F4EF] flex flex-col justify-between overflow-hidden">
+    <div id="player-overlay" class="hidden fixed inset-0 z-[60] bg-[#132A22] text-[#F5F7F6] flex flex-col justify-between overflow-hidden">
         <!-- Capçalera -->
         <div class="px-4 pt-4 pb-2 flex items-center justify-between gap-3">
-            <button onclick="tancarPlayer()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Tancar">
+            <button onclick="tancarPlayer()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Tancar temporitzador">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
             <div class="text-center min-w-0 flex-1">
-                <p id="player-rutina-nom" class="text-xs font-semibold uppercase tracking-wider text-[#A6C7B4] truncate">Rutina</p>
+                <p id="player-rutina-nom" class="text-xs font-semibold uppercase tracking-wider text-[#5EEAD4] truncate">Rutina</p>
                 <p id="player-step-counter" class="text-xs text-white/70 font-medium">1 / 8</p>
             </div>
-            <button id="btn-mute" onclick="toggleMute()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Silenciar">
+            <button id="btn-mute" onclick="toggleMute()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Silenciar o activar so">
                 <!-- Icona mute/so -->
             </button>
         </div>
@@ -330,41 +319,41 @@
         <!-- Barra de progrés global -->
         <div class="px-5">
             <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div id="player-global-bar" class="h-full bg-[#7EC49E] rounded-full transition-all duration-300" style="width: 0%"></div>
+                <div id="player-global-bar" class="h-full bg-[#2DD4BF] rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
         </div>
 
         <!-- Zona central -->
         <div class="flex-1 flex flex-col items-center justify-center px-5 py-3 gap-3 overflow-y-auto">
-            <div id="player-pose-visual" class="w-full max-w-[250px] h-[126px] bg-[#F6F4EF] rounded-2xl p-2 shadow-lg flex items-center justify-center overflow-hidden"></div>
+            <div id="player-pose-visual" class="w-full max-w-[250px] h-[126px] bg-[#F5F7F6] rounded-2xl p-2 shadow-lg flex items-center justify-center overflow-hidden"></div>
 
             <!-- Anell temporitzador -->
             <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
                 <svg class="w-full h-full" viewBox="0 0 120 120">
                     <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none"/>
-                    <circle id="timer-ring" class="timer-ring-circle" cx="60" cy="60" r="52" stroke="#7EC49E" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="326.72" stroke-dashoffset="0"/>
+                    <circle id="timer-ring" class="timer-ring-circle" cx="60" cy="60" r="52" stroke="#2DD4BF" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="326.72" stroke-dashoffset="0"/>
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center">
                     <span id="player-time" class="text-4xl font-extrabold tracking-tight tabular-nums leading-none">00:45</span>
-                    <span id="player-status-label" class="text-[11px] font-semibold uppercase tracking-widest text-[#A6C7B4] mt-1.5">En curs</span>
+                    <span id="player-status-label" class="text-[11px] font-semibold uppercase tracking-widest text-[#5EEAD4] mt-1.5">En curs</span>
                 </div>
             </div>
 
             <!-- Dades postura actual -->
-            <div class="text-center max-w-sm space-y-1">
+            <div class="text-center max-w-md space-y-1">
                 <div class="flex items-center justify-center gap-2">
                     <span id="player-pose-type" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold">Força</span>
-                    <span id="player-pose-muscles" class="text-[11px] text-white/75 truncate max-w-[210px]"></span>
+                    <span id="player-pose-muscles" class="text-[11px] text-white/75 truncate max-w-[230px]"></span>
                 </div>
                 <h3 id="player-pose-name" class="text-xl font-extrabold leading-tight">Nom postura</h3>
-                <p id="player-pose-sanskrit" class="text-xs italic text-[#A6C7B4]">Sànscrit</p>
+                <p id="player-pose-sanskrit" class="text-xs italic text-[#5EEAD4]">Sànscrit</p>
                 <p id="player-pose-desc" class="text-xs text-white/80 leading-relaxed pt-1 line-clamp-2"></p>
             </div>
 
             <!-- Següent postura -->
-            <div id="player-next-box" class="w-full max-w-sm bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div id="player-next-box" class="w-full max-w-md bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#A6C7B4]">Següent postura</p>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#5EEAD4]">Següent postura</p>
                     <p id="player-next-name" class="text-sm font-semibold truncate">...</p>
                 </div>
                 <span id="player-next-time" class="text-xs font-bold text-white/80 shrink-0">00:45</span>
@@ -374,11 +363,11 @@
         <!-- Controls inferiors -->
         <div class="px-6 pt-3 pb-6 bg-black/15 border-t border-white/10 safe-bottom">
             <div class="max-w-xs mx-auto flex items-center justify-between gap-4">
-                <button onclick="pasAnterior()" class="w-14 h-14 rounded-full bg-white/10 active:scale-95 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Anterior">
+                <button onclick="pasAnterior()" class="w-14 h-14 rounded-full bg-white/10 active:scale-95 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Postura anterior">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
                 </button>
-                <button id="btn-play-pause" onclick="togglePausa()" class="w-20 h-20 rounded-full bg-[#7EC49E] text-[#192E23] shadow-xl active:scale-95 hover:bg-[#91CFAF] flex items-center justify-center transition-all" aria-label="Pausa o Reprèn"></button>
-                <button onclick="pasSeguent(true)" class="w-14 h-14 rounded-full bg-white/10 active:scale-95 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Següent">
+                <button id="btn-play-pause" onclick="togglePausa()" class="w-20 h-20 rounded-full bg-[#2DD4BF] text-[#132A22] shadow-xl active:scale-95 hover:bg-[#5EEAD4] flex items-center justify-center transition-all" aria-label="Pausa o Reprèn"></button>
+                <button onclick="pasSeguent(true)" class="w-14 h-14 rounded-full bg-white/10 active:scale-95 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Postura següent">
                     <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                 </button>
             </div>
@@ -387,111 +376,623 @@
 
     <script>
         /* =========================================================================
-           1. BASE DE DADES AMPLIADA: 68 ÀSSANES I SEQÜÈNCIES DE VINYASA REALS
+           1. ENCICLOPÈDIA D'ÀSSANES I SEQÜÈNCIES DE VINYASA
            ========================================================================= */
         const MUSCULS = [
             "Tots", "Bíceps", "Tríceps", "Quàdriceps", "Adductors",
-            "Glutis", "Espatlles", "Lumbars", "Core", "Isquiotibials", "Coll/Cervicals"
+            "Glutis", "Espatlles", "Lumbars", "Isquiotibials",
+            "Core/Abdominals", "Cervical/Coll", "Flexibilitat general"
         ];
 
         const EXERCICIS = [
             // --- VINYASA FLOW & SEQÜÈNCIES ---
-            { id: "surya-a", nom: "Salutació al Sol A", sanscrit: "Sūrya Namaskāra A", categoria: "Vinyasa Flow", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Isquiotibials", "Lumbars"], tipus: "Flux", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "gos-avall", descripcio: "Seqüència fluida de 9 moviments que coordina respiració i moviment per escalfar tot el cos." },
-            { id: "surya-b", nom: "Salutació al Sol B", sanscrit: "Sūrya Namaskāra B", categoria: "Vinyasa Flow", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Tríceps", "Core", "Lumbars"], tipus: "Flux", nivell: "Intermedi", duradaBase: 120, imatge: "", svgKey: "utkatasana", descripcio: "Inclou La Cadira i Guerrer I dins del flux clàssic per augmentar intensitat i resistència." },
-            { id: "chandra-namaskara", nom: "Salutació a la Lluna", sanscrit: "Chandra Namaskāra", categoria: "Vinyasa Flow", muscols: ["Adductors", "Glutis", "Quàdriceps", "Lumbars"], tipus: "Flux", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "skandasana", descripcio: "Seqüència lateral i calmant ideal per al vespre, enfocada en malucs i estiraments suaus." },
-            { id: "vinyasa-transit", nom: "Vinyasa clàssica", sanscrit: "Chaturanga - Urdhva - Adho", categoria: "Vinyasa Flow", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Lumbars"], tipus: "Flux", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "chaturanga", descripcio: "Transició de Planxa baixa a Gos mirant amunt i Gos mirant avall al ritme d'exhalació i inhalació." },
-            { id: "gat-vaca", nom: "Gat-Vaca", sanscrit: "Marjaryasana - Bitilasana", categoria: "Vinyasa Flow", muscols: ["Lumbars", "Core", "Coll/Cervicals", "Espatlles"], tipus: "Flux", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "gat-vaca", descripcio: "Alterna extensió i flexió de la columna a quatre grapes per mobilitzar tota l'esquena i el coll." },
-            { id: "tigre-flux", nom: "Flux del Tigre", sanscrit: "Vyaghrasana Flow", categoria: "Vinyasa Flow", muscols: ["Glutis", "Core", "Lumbars", "Espatlles"], tipus: "Flux", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "gat-vaca", descripcio: "A quatre grapes, porta el genoll al front en expirar i estira la cama enrere obrint el pit en inspirar." },
-            { id: "guerrer-dansari", nom: "Guerrer dansant", sanscrit: "Shakti Flow", categoria: "Vinyasa Flow", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles"], tipus: "Flux", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "guerrer-2", descripcio: "Transició fluida entre Guerrer II, Guerrer invertit i Angle lateral estès." },
-            { id: "ona-esquena", nom: "Ona espinal", sanscrit: "Spinal Roll Flow", categoria: "Vinyasa Flow", muscols: ["Lumbars", "Espatlles", "Core", "Coll/Cervicals"], tipus: "Flux", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "gos-avall", descripcio: "Des del Gos mirant avall, roda vèrtebra a vèrtebra fins a la Planxa alta i torna enrere." },
+            {
+                id: "surya-a", nom: "Salutació al Sol A", sanscrit: "Sūrya Namaskāra A",
+                categoria: "Vinyasa Flow", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals", "Isquiotibials", "Lumbars", "Flexibilitat general"],
+                tipus: "Flux", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "gos-avall",
+                descripcio: "Seqüència fluida de moviments coordinats amb la respiració per activar la calor corporal i la mobilitat articular.",
+                alineacio: "Inicia en Tadasana; enllaça cada transició amb una inhalació o exhalació sostinguda i mantén canells ferms a la planxa.",
+                beneficis: "Escalfa la musculatura global, millora la coordinació respiratòria i mobilitza columna i espatlles."
+            },
+            {
+                id: "surya-b", nom: "Salutació al Sol B", sanscrit: "Sūrya Namaskāra B",
+                categoria: "Vinyasa Flow", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Tríceps", "Core/Abdominals", "Lumbars"],
+                tipus: "Flux", nivell: "Intermedi", duradaBase: 120, imatge: "", svgKey: "utkatasana",
+                descripcio: "Seqüència clàssica que integra La Cadira i Guerrer I per construir resistència i força a cames i tronc.",
+                alineacio: "En passar a Guerrer I, alinea el genoll davanter sobre el turmell i arrel·la la vora externa del peu posterior.",
+                beneficis: "Incrementa la resistència muscular de cames i braços i afavoreix l'obertura de malucs i pit."
+            },
+            {
+                id: "chandra-namaskara", nom: "Salutació a la Lluna", sanscrit: "Chandra Namaskāra",
+                categoria: "Vinyasa Flow", muscols: ["Adductors", "Glutis", "Quàdriceps", "Lumbars", "Flexibilitat general"],
+                tipus: "Flux", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "skandasana",
+                descripcio: "Seqüència lateral i pausada amb transicions d'obertura de malucs i estocades laterals.",
+                alineacio: "Mou-te amb control en les estocades laterals mantenint el pes repartit i la columna allargada.",
+                beneficis: "Afavoreix la flexibilitat dels adductors i malucs i aporta una dinàmica calmant."
+            },
+            {
+                id: "vinyasa-transit", nom: "Vinyasa clàssica", sanscrit: "Chaturanga - Urdhva - Adho",
+                categoria: "Vinyasa Flow", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals", "Lumbars"],
+                tipus: "Flux", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "chaturanga",
+                descripcio: "Enllaç de Planxa baixa a Gos mirant amunt i Gos mirant avall al ritme d'exhalar i inhalar.",
+                alineacio: "Baixa a Chaturanga amb colzes a prop de les costelles i evita deixar caure la zona lumbar.",
+                beneficis: "Enforteix tríceps, bíceps, espatlles i abdomen en un flux continu."
+            },
+            {
+                id: "gat-vaca", nom: "Gat-Vaca", sanscrit: "Marjaryasana - Bitilasana",
+                categoria: "Vinyasa Flow", muscols: ["Lumbars", "Cervical/Coll", "Core/Abdominals", "Espatlles", "Flexibilitat general"],
+                tipus: "Flux", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "gat-vaca",
+                descripcio: "Alterna extensió i flexió de la columna des de quatre grapes sincronitzant cada moviment amb l'aire.",
+                alineacio: "Col·loca els canells sota les espatlles i els genolls sota els malucs; mou la pelvis com a inici del gest.",
+                beneficis: "Mobilitza vèrtebra a vèrtebra, allibera tensió lumbar i cervical i prepara l'esquena."
+            },
+            {
+                id: "tigre-flux", nom: "Flux del Tigre", sanscrit: "Vyaghrasana Flow",
+                categoria: "Vinyasa Flow", muscols: ["Glutis", "Core/Abdominals", "Lumbars", "Espatlles"],
+                tipus: "Flux", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "gat-vaca",
+                descripcio: "Alterna la flexió del genoll cap al front en expirar amb l'extensió de la cama enrere en inspirar.",
+                alineacio: "Mantén les espatlles estables empenyent el terra i evita arquegements bruscos de la zona lumbar.",
+                beneficis: "Activa glutis i abdomen profund i millora el control postural de la pelvis."
+            },
+            {
+                id: "guerrer-dansari", nom: "Guerrer dansant", sanscrit: "Shakti Flow",
+                categoria: "Vinyasa Flow", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles", "Flexibilitat general"],
+                tipus: "Flux", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "guerrer-2",
+                descripcio: "Transició fluida entre Guerrer II, Guerrer invertit i Angle lateral estès.",
+                alineacio: "Conserva l'angle del genoll davanter mentre allargues el tronc i obres el costat del cos.",
+                beneficis: "Combina resistència a les cames amb elasticitat lateral i mobilitat d'espatlles."
+            },
+            {
+                id: "ona-esquena", nom: "Ona espinal", sanscrit: "Spinal Roll Flow",
+                categoria: "Vinyasa Flow", muscols: ["Lumbars", "Cervical/Coll", "Espatlles", "Core/Abdominals", "Flexibilitat general"],
+                tipus: "Flux", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "gos-avall",
+                descripcio: "Des del Gos mirant avall, avança articulant l'esquena fins a Planxa alta i retorna enrere.",
+                alineacio: "Inicia el moviment des de la base de la columna i activa el core per protegir la zona lumbar.",
+                beneficis: "Millora l'articulació de l'esquena, l'estabilitat del tronc i el control escapular."
+            },
 
             // --- HATHA IOGA: POSTURES DE PEU ---
-            { id: "tadasana", nom: "La Muntanya", sanscrit: "Tadasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "guerrer-1", descripcio: "Peus fermament arrelats, cuixes actives, abdomen suau i coronilla projectada cap amunt." },
-            { id: "utkatasana", nom: "La Cadira", sanscrit: "Utkatasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core", "Lumbars"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "utkatasana", descripcio: "Flexiona genolls baixant els malucs amb pes als talons i braços llargs cap al cel." },
-            { id: "parivrtta-utkatasana", nom: "Cadira en torsió", sanscrit: "Parivrtta Utkatasana", categoria: "Torsió", muscols: ["Quàdriceps", "Glutis", "Adductors", "Lumbars", "Core"], tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "utkatasana", descripcio: "Colze oposat a l'exterior del genoll, girant el pit amb la columna llarga." },
-            { id: "virabhadrasana-1", nom: "Guerrer I", sanscrit: "Virabhadrasana I", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Lumbars"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1", descripcio: "Cama davantera a 90°, peu posterior arrelat a 45° i malucs orientats endavant." },
-            { id: "virabhadrasana-2", nom: "Guerrer II", sanscrit: "Virabhadrasana II", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-2", descripcio: "Obertura lateral de malucs, braços horitzontals i mirada decidida sobre la mà davantera." },
-            { id: "viparita-virabhadrasana", nom: "Guerrer invertit", sanscrit: "Viparita Virabhadrasana", categoria: "Extensió", muscols: ["Quàdriceps", "Adductors", "Espatlles", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "guerrer-1", descripcio: "Mantén la flexió del genoll davanter mentre estires el lateral superior enrere." },
-            { id: "parsvakonasana", nom: "Angle lateral estès", sanscrit: "Utthita Parsvakonasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "parsvakonasana", descripcio: "Línia recta des del peu posterior fins a la mà superior passant per sobre l'orella." },
-            { id: "trikonasana", nom: "El Triangle", sanscrit: "Utthita Trikonasana", categoria: "Hatha Ioga", muscols: ["Isquiotibials", "Adductors", "Glutis", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "parsvakonasana", descripcio: "Amb cames estirades, obre el pit lateralment i allarga la columna sense col·lapsar." },
-            { id: "parivrtta-trikonasana", nom: "Triangle en torsió", sanscrit: "Parivrtta Trikonasana", categoria: "Torsió", muscols: ["Isquiotibials", "Glutis", "Lumbars", "Core"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "parsvakonasana", descripcio: "Gira el tronc cap a la cama davantera estirada portant la mà oposada al terra o a un bloc." },
-            { id: "utkata-konasana", nom: "La Deessa", sanscrit: "Utkata Konasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Adductors", "Glutis", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "malasana", descripcio: "Peus a 45° cap enfora, genolls flexionats alineats amb els dits i columna vertical." },
-            { id: "anjaneyasana", nom: "Estocada baixa", sanscrit: "Anjaneyasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "estocada-baixa", descripcio: "Genoll posterior a terra; obre intensament el flexor del maluc i el quàdriceps." },
-            { id: "high-lunge", nom: "Estocada alta", sanscrit: "Ashta Chandrasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1", descripcio: "Taló posterior elevat i cama activa, desenvolupant equilibri i força de cames." },
-            { id: "skandasana", nom: "Estocada lateral", sanscrit: "Skandasana", categoria: "Hatha Ioga", muscols: ["Adductors", "Isquiotibials", "Quàdriceps", "Glutis"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "skandasana", descripcio: "Flexiona profundament una cama estirant l'altra lateralment per obrir adductors." },
-            { id: "malasana", nom: "La Garlanda", sanscrit: "Malasana", categoria: "Hatha Ioga", muscols: ["Adductors", "Glutis", "Quàdriceps", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "malasana", descripcio: "Esquat profund amb colzes empenyent suavament els genolls cap enfora i pit obert." },
-            { id: "parsvottanasana", nom: "La Piràmide", sanscrit: "Parsvottanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Glutis"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Cames estirades i malucs anivellats; plega el tronc sobre la cama davantera." },
-            { id: "prasarita", nom: "Flexió ampla endavant", sanscrit: "Prasarita Padottanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Adductors", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "angle-obert", descripcio: "Peus ben separats i paral·lels; relaxa el cap i el coll cap a terra." },
-            { id: "uttanasana", nom: "Pinça dreta", sanscrit: "Uttanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Deixa penjar el tronc i el cap per descomprimir les vèrtebres lumbars i cervicals." },
-            { id: "ardha-uttanasana", nom: "Mitja pinça", sanscrit: "Ardha Uttanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 35, imatge: "", svgKey: "pinca", descripcio: "Esquena completament plana paral·lela al terra allargant la coronilla endavant." },
-            { id: "padangusthasana", nom: "Pinça agafant dits", sanscrit: "Padangusthasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Bíceps", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "pinca", descripcio: "Subjecta els dits grossos dels peus i flexiona colzes als costats per aprofundir la flexió." },
+            {
+                id: "tadasana", nom: "La Muntanya", sanscrit: "Tadasana",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core/Abdominals", "Cervical/Coll"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "guerrer-1",
+                descripcio: "Postura base dempeus amb arrelament plantar, cuixes actives i alineació vertical completa.",
+                alineacio: "Reparteix el pes entre taló i metatars, activa lleugerament quàdriceps i glutis i allarga la coronilla.",
+                beneficis: "Millora la postura corporal, la propiocepció i l'estabilitat de les cames."
+            },
+            {
+                id: "utkatasana", nom: "La Cadira", sanscrit: "Utkatasana",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core/Abdominals", "Lumbars"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "utkatasana",
+                descripcio: "Flexiona els genolls baixant els malucs com si t'asseguessis en una cadira imaginària amb braços elevats.",
+                alineacio: "Porta el pes cap als talons, mantén els genolls alineats amb els dits dels peus i evita hiperextendre les lumbars.",
+                beneficis: "Enforteix intensament quàdriceps, glutis i musculatura estabilitzadora del tronc."
+            },
+            {
+                id: "parivrtta-utkatasana", nom: "Cadira en torsió", sanscrit: "Parivrtta Utkatasana",
+                categoria: "Torsió", muscols: ["Quàdriceps", "Glutis", "Adductors", "Lumbars", "Core/Abdominals"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "utkatasana",
+                descripcio: "Variant en torsió de La Cadira que combina força de cames amb rotació del tronc.",
+                alineacio: "Mantén els genolls parells sense que s'adelanti un respecte l'altre i gira des de la columna dorsal.",
+                beneficis: "Potencia cames i glutis i treballa la musculatura obliqua i rotadora del tronc."
+            },
+            {
+                id: "virabhadrasana-1", nom: "Guerrer I", sanscrit: "Virabhadrasana I",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Lumbars"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1",
+                descripcio: "Pas llarg amb genoll davanter flexionat, cama posterior ferma i braços elevats.",
+                alineacio: "Orienta els malucs tant com sigui còmode cap endavant i mantén el taló posterior ben assentat.",
+                beneficis: "Enforteix cames i espatlles i estira la cara anterior del maluc de la cama posterior."
+            },
+            {
+                id: "virabhadrasana-2", nom: "Guerrer II", sanscrit: "Virabhadrasana II",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles", "Cervical/Coll"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-2",
+                descripcio: "Postura oberta amb cames separades, genoll davanter flexionat i braços en línia horitzontal.",
+                alineacio: "Alinea el genoll davanter sobre el segon o tercer dit del peu i relaxa les espatlles lluny de les orelles.",
+                beneficis: "Desenvolupa força i resistència en quàdriceps, glutis, adductors i espatlles."
+            },
+            {
+                id: "viparita-virabhadrasana", nom: "Guerrer invertit", sanscrit: "Viparita Virabhadrasana",
+                categoria: "Extensió", muscols: ["Quàdriceps", "Adductors", "Espatlles", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "guerrer-1",
+                descripcio: "Inclinació lateral i posterior del tronc mantenint la base ferma del Guerrer II.",
+                alineacio: "Conserva la flexió del genoll davanter i allarga el costat del tronc sense comprimir la zona lumbar.",
+                beneficis: "Estira la musculatura intercostal, els oblics i la cara anterior del tronc."
+            },
+            {
+                id: "parsvakonasana", nom: "Angle lateral estès", sanscrit: "Utthita Parsvakonasana",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "parsvakonasana",
+                descripcio: "Combina l'estocada lateral profunda amb l'allargament del braç superior per sobre del cap.",
+                alineacio: "Evita enfonsar el tronc sobre la cama davantera; sostén el pes amb les cames i el tronc.",
+                beneficis: "Enforteix cames i glutis i allarga tot el lateral del cos."
+            },
+            {
+                id: "trikonasana", nom: "El Triangle", sanscrit: "Utthita Trikonasana",
+                categoria: "Hatha Ioga", muscols: ["Isquiotibials", "Adductors", "Glutis", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "parsvakonasana",
+                descripcio: "Postura dempeus amb ambdues cames estirades i obertura lateral del tronc.",
+                alineacio: "Allarga els dos costats del tronc per igual i recolza la mà inferior a la cama, bloc o terra sense arrodonir.",
+                beneficis: "Estira isquiotibials, adductors i musculatura lateral de l'esquena i el maluc."
+            },
+            {
+                id: "parivrtta-trikonasana", nom: "Triangle en torsió", sanscrit: "Parivrtta Trikonasana",
+                categoria: "Torsió", muscols: ["Isquiotibials", "Glutis", "Lumbars", "Core/Abdominals", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "parsvakonasana",
+                descripcio: "Variant en rotació del Triangle amb les cames estirades i el tronc girat.",
+                alineacio: "Mantén els malucs estables i allarga la columna abans d'aprofundir la rotació.",
+                beneficis: "Estira la part posterior de les cames i mobilitza la columna en rotació."
+            },
+            {
+                id: "utkata-konasana", nom: "La Deessa", sanscrit: "Utkata Konasana",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Adductors", "Glutis", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "malasana",
+                descripcio: "Esquat ampli amb els peus cap enfora i els genolls flexionats alineats amb els peus.",
+                alineacio: "Baixa la pelvis mantenint el tronc dret i evita que els genolls caiguin cap endins.",
+                beneficis: "Enforteix adductors, quàdriceps, glutis i musculatura profunda de la pelvis."
+            },
+            {
+                id: "anjaneyasana", nom: "Estocada baixa", sanscrit: "Anjaneyasana",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "estocada-baixa",
+                descripcio: "Estocada amb el genoll posterior recolzat a terra per estirar la part frontal del maluc.",
+                alineacio: "Col·loca un coixí o manta sota el genoll posterior si cal i mantén l'abdomen lleugerament actiu.",
+                beneficis: "Estira flexors del maluc i quàdriceps i allibera tensió associada a estar assegut."
+            },
+            {
+                id: "high-lunge", nom: "Estocada alta", sanscrit: "Ashta Chandrasana",
+                categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core/Abdominals", "Espatlles"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1",
+                descripcio: "Estocada dinàmica amb el taló posterior elevat i braços allargats cap amunt.",
+                alineacio: "Estén la cama posterior amb fermesa i mantén el genoll davanter alineat amb el turmell.",
+                beneficis: "Construeix força a les cames i glutis i millora l'estabilitat i l'equilibri."
+            },
+            {
+                id: "skandasana", nom: "Estocada lateral", sanscrit: "Skandasana",
+                categoria: "Hatha Ioga", muscols: ["Adductors", "Isquiotibials", "Quàdriceps", "Glutis", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "skandasana",
+                descripcio: "Flexió profunda d'una cama mentre l'altra s'estira lateralment per allargar la cara interna de la cuixa.",
+                alineacio: "Mantén el peu de la cama estirada actiu i adapta la profunditat de la flexió segons el maluc i el genoll.",
+                beneficis: "Estira intensament adductors i isquiotibials i afavoreix la mobilitat del maluc."
+            },
+            {
+                id: "malasana", nom: "La Garlanda", sanscrit: "Malasana",
+                categoria: "Hatha Ioga", muscols: ["Adductors", "Glutis", "Quàdriceps", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "malasana",
+                descripcio: "Esquat profund amb els peus separats i el tronc allargat entre les cuixes.",
+                alineacio: "Apropa els colzes a la cara interna dels genolls per obrir malucs sense forçar les articulacions.",
+                beneficis: "Obre adductors i malucs i descarrega la musculatura lumbar."
+            },
+            {
+                id: "parsvottanasana", nom: "La Piràmide", sanscrit: "Parsvottanasana",
+                categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Glutis", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca",
+                descripcio: "Flexió del tronc endavant sobre una cama davantera estirada amb pas curt o mitjà.",
+                alineacio: "Anivella els malucs i allarga l'esquena cap endavant abans d'inclinar el tronc.",
+                beneficis: "Estira profundament els isquiotibials i allarga la part posterior del tronc."
+            },
+            {
+                id: "prasarita", nom: "Flexió ampla endavant", sanscrit: "Prasarita Padottanasana",
+                categoria: "Flexió", muscols: ["Isquiotibials", "Adductors", "Lumbars", "Cervical/Coll", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "angle-obert",
+                descripcio: "Flexió endavant amb les cames ben separades per alliberar la cadena posterior i la cara interna.",
+                alineacio: "Mantén les plantes dels peus ben fermes i deixa que el cap i les espatlles es relaxin.",
+                beneficis: "Estira isquiotibials i adductors i descomprimeix la columna vertebral."
+            },
+            {
+                id: "uttanasana", nom: "Pinça dreta", sanscrit: "Uttanasana",
+                categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Cervical/Coll", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca",
+                descripcio: "Flexió del tronc endavant des dels malucs deixant caure el cap i els braços.",
+                alineacio: "Flexiona lleugerament els genolls si notes tensió excessiva als isquiotibials o a les lumbars.",
+                beneficis: "Allarga isquiotibials i musculatura paravertebral i afavoreix la relaxació."
+            },
+            {
+                id: "ardha-uttanasana", nom: "Mitja pinça", sanscrit: "Ardha Uttanasana",
+                categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 35, imatge: "", svgKey: "pinca",
+                descripcio: "Allargament horitzontal del tronc amb les mans a les cames o a terra i l'esquena plana.",
+                alineacio: "Evita arrodonir la zona dorsal o lumbar; projecta l'estèrnum i la coronilla endavant.",
+                beneficis: "Enforteix la musculatura extensora de l'esquena i prepara l'estirament dels isquiotibials."
+            },
+            {
+                id: "padangusthasana", nom: "Pinça agafant dits", sanscrit: "Padangusthasana",
+                categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Bíceps", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "pinca",
+                descripcio: "Flexió endavant subjectant els dits grossos dels peus i obrint els colzes cap enfora.",
+                alineacio: "Mantén la tracció suau i evita tirar del coll o forçar els genolls.",
+                beneficis: "Profunditza l'estirament dels isquiotibials i allibera tensió de l'esquena."
+            },
 
             // --- EQUILIBRIS ---
-            { id: "vrksasana", nom: "L'Arbre", sanscrit: "Vṛkṣāsana", categoria: "Equilibri", muscols: ["Quàdriceps", "Glutis", "Adductors", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1", descripcio: "Planta del peu a la cara interna de la cuixa o panxell, evitant pressionar el genoll." },
-            { id: "garudasana", nom: "L'Àguila", sanscrit: "Garudasana", categoria: "Equilibri", muscols: ["Espatlles", "Tríceps", "Bíceps", "Glutis", "Adductors"], tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "garudasana", descripcio: "Encreua cames i braços mantenint l'estabilitat i obrint l'espai entre les escàpules." },
-            { id: "virabhadrasana-3", nom: "Guerrer III", sanscrit: "Virabhadrasana III", categoria: "Equilibri", muscols: ["Glutis", "Quàdriceps", "Isquiotibials", "Core", "Lumbars"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "guerrer-3", descripcio: "Cos paral·lel a terra formant una T perfecta sobre una cama de suport activa." },
-            { id: "ardha-chandrasana", nom: "Mitja Lluna", sanscrit: "Ardha Chandrasana", categoria: "Equilibri", muscols: ["Glutis", "Quàdriceps", "Adductors", "Core"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "mitja-lluna", descripcio: "Obertura lateral de malucs en equilibri sobre una cama i la mà del mateix costat." },
-            { id: "natarajasana", nom: "El Ballarí", sanscrit: "Natarajasana", categoria: "Equilibri", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Lumbars"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "guerrer-3", descripcio: "Subjecta l'empenya enrere i eleva la cama projectant el pit endavant." },
-            { id: "utthita-hasta", nom: "Mà al dit del peu", sanscrit: "Utthita Hasta Padangusthasana", categoria: "Equilibri", muscols: ["Isquiotibials", "Quàdriceps", "Core", "Bíceps"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "guerrer-3", descripcio: "Estira una cama al davant o lateralment subjectant el dit gros amb la mà." },
-            { id: "bakasana", nom: "El Corb", sanscrit: "Bakasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core"], tipus: "Força", nivell: "Avançat", duradaBase: 30, imatge: "", svgKey: "bakasana", descripcio: "Equilibri sobre mans amb genolls recolzats als braços i mirada cap endavant." },
-            { id: "parsva-bakasana", nom: "Corb lateral", sanscrit: "Parsva Bakasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Adductors"], tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "bakasana", descripcio: "Variant avançada amb torsió del tronc i cames juntes al lateral." },
-            { id: "astavakrasana", nom: "Vuit angles", sanscrit: "Astavakrasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Adductors"], tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "astavakrasana", descripcio: "Equilibri sobre braços amb turmells creuats i cames estirades cap al costat." },
-            { id: "tittibhasana", nom: "La Cuca de llum", sanscrit: "Tittibhasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Isquiotibials", "Adductors"], tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "bakasana", descripcio: "Potent equilibri sobre braços amb les cames estirades al davant." },
-            { id: "lolasana", nom: "El Pèndol", sanscrit: "Lolasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core"], tipus: "Força", nivell: "Avançat", duradaBase: 20, imatge: "", svgKey: "bakasana", descripcio: "Elevació completa del cos creuat sobre les mans empenyent el terra." },
-            { id: "vasisthasana", nom: "Planxa lateral", sanscrit: "Vasisthasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Glutis"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "vasisthasana", descripcio: "Mantén els malucs alts formant una diagonal neta sobre un braç fort." },
+            {
+                id: "vrksasana", nom: "L'Arbre", sanscrit: "Vṛkṣāsana",
+                categoria: "Equilibri", muscols: ["Quàdriceps", "Glutis", "Adductors", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1",
+                descripcio: "Equilibri sobre una cama amb la planta de l'altre peu recolzada a la cama de suport.",
+                alineacio: "Col·loca el peu al panxell o a la cuixa interna, mai directament sobre l'articulació del genoll.",
+                beneficis: "Enforteix la cama de suport, els glutis i el core i millora l'equilibri i la concentració."
+            },
+            {
+                id: "garudasana", nom: "L'Àguila", sanscrit: "Garudasana",
+                categoria: "Equilibri", muscols: ["Espatlles", "Cervical/Coll", "Tríceps", "Bíceps", "Glutis", "Adductors"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "garudasana",
+                descripcio: "Postura d'equilibri i entrecreuament de cames i braços que treballa estabilitat i obertura escapular.",
+                alineacio: "Baixa lleugerament els malucs i mantén els colzes a l'altura de les espatlles.",
+                beneficis: "Estira la musculatura escapular i externa del maluc i enforteix cames i tronc."
+            },
+            {
+                id: "virabhadrasana-3", nom: "Guerrer III", sanscrit: "Virabhadrasana III",
+                categoria: "Equilibri", muscols: ["Glutis", "Quàdriceps", "Isquiotibials", "Core/Abdominals", "Lumbars"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "guerrer-3",
+                descripcio: "Equilibri horitzontal sobre una cama amb el tronc i la cama elevada alineats.",
+                alineacio: "Mantén la cama elevada activa amb el peu en flexió i evita que el maluc s'obri bruscament.",
+                beneficis: "Desenvolupa força en glutis, isquiotibials, cama de suport i musculatura estabilitzadora."
+            },
+            {
+                id: "ardha-chandrasana", nom: "Mitja Lluna", sanscrit: "Ardha Chandrasana",
+                categoria: "Equilibri", muscols: ["Glutis", "Quàdriceps", "Adductors", "Core/Abdominals"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "mitja-lluna",
+                descripcio: "Equilibri lateral sobre una cama i la mà del mateix costat amb obertura de malucs i pit.",
+                alineacio: "Activa la cama elevada estenent el taló cap enfora i mantén el tronc alineat.",
+                beneficis: "Enforteix gluti mitjà, quàdriceps i core i millora l'estabilitat lateral."
+            },
+            {
+                id: "natarajasana", nom: "El Ballarí", sanscrit: "Natarajasana",
+                categoria: "Equilibri", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "guerrer-3",
+                descripcio: "Extensió en equilibri sobre una cama subjectant el peu posterior i elevant-lo suaument.",
+                alineacio: "Empeny el peu cap enrere i amunt mentre mantens la cama de suport ferma i el pit obert.",
+                beneficis: "Estira quàdriceps, flexors del maluc i espatlles i treballa l'equilibri i el control."
+            },
+            {
+                id: "utthita-hasta", nom: "Mà al dit del peu", sanscrit: "Utthita Hasta Padangusthasana",
+                categoria: "Equilibri", muscols: ["Isquiotibials", "Quàdriceps", "Core/Abdominals", "Bíceps"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "guerrer-3",
+                descripcio: "Equilibri sobre una cama subjectant el peu de la cama elevada al davant o al costat.",
+                alineacio: "Mantén l'esquena allargada i fes servir una cinta si la cama no s'estira còmodament.",
+                beneficis: "Enforteix la cama de suport i el core i estira la part posterior de la cama elevada."
+            },
+            {
+                id: "bakasana", nom: "El Corb", sanscrit: "Bakasana",
+                categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 30, imatge: "", svgKey: "bakasana",
+                descripcio: "Equilibri sobre les mans recolzant els genolls a la part superior dels braços.",
+                alineacio: "Obre bé els dits de les mans, activa l'abdomen i desplaça el pes endavant amb control.",
+                beneficis: "Enforteix bíceps, tríceps, espatlles, canells i musculatura abdominal profunda."
+            },
+            {
+                id: "parsva-bakasana", nom: "Corb lateral", sanscrit: "Parsva Bakasana",
+                categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals", "Adductors"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "bakasana",
+                descripcio: "Equilibri sobre les mans en torsió lateral amb les cames recolzades a un costat.",
+                alineacio: "Col·loca les dues mans ben assentades a terra i mantén els colzes lleugerament flexionats.",
+                beneficis: "Potencia braços, espatlles i oblics abdominals amb gran exigència d'estabilitat."
+            },
+            {
+                id: "astavakrasana", nom: "Vuit angles", sanscrit: "Astavakrasana",
+                categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals", "Adductors"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "astavakrasana",
+                descripcio: "Equilibri sobre els braços amb les cames encreuades i esteses lateralment.",
+                alineacio: "Mantén el pit obert i les cames actives creuant els turmells per estabilitzar el conjunt.",
+                beneficis: "Desenvolupa força intensa en tríceps, bíceps, espatlles i core."
+            },
+            {
+                id: "tittibhasana", nom: "La Cuca de llum", sanscrit: "Tittibhasana",
+                categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals", "Isquiotibials", "Adductors"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "bakasana",
+                descripcio: "Equilibri sobre els braços amb les cames esteses cap endavant per sobre de les espatlles.",
+                alineacio: "Empeny fort amb les mans i activa l'abdomen i les cuixes per sostenir les cames.",
+                beneficis: "Enforteix extremitats superiors i core i estira els isquiotibials."
+            },
+            {
+                id: "lolasana", nom: "El Pèndol", sanscrit: "Lolasana",
+                categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 20, imatge: "", svgKey: "bakasana",
+                descripcio: "Elevació del cos amb les cames encreuades empenyent amb les mans a terra.",
+                alineacio: "Arrodoneix lleugerament la part alta de l'esquena i recull l'abdomen per elevar els malucs.",
+                beneficis: "Treballa de manera intensa bíceps, tríceps, espatlles i flexors del maluc i abdomen."
+            },
+            {
+                id: "vasisthasana", nom: "Planxa lateral", sanscrit: "Vasisthasana",
+                categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals", "Glutis"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "vasisthasana",
+                descripcio: "Planxa lateral recolzada sobre una mà i la vora del peu alineant el cos en diagonal.",
+                alineacio: "Mantén el canell sota l'espatlla i evita que els malucs caiguin cap a terra.",
+                beneficis: "Enforteix l'espatlla de suport, els oblics del core, els glutis i el tronc lateral."
+            },
 
             // --- FORÇA DE BRAÇOS & CORE ---
-            { id: "phalakasana", nom: "Planxa alta", sanscrit: "Phalakasana", categoria: "Hatha Ioga", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Quàdriceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "phalakasana", descripcio: "Alineació total de cap a talons amb canells sota espatlles i abdomen actiu." },
-            { id: "chaturanga", nom: "Planxa baixa", sanscrit: "Chaturanga Dandasana", categoria: "Hatha Ioga", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core"], tipus: "Força", nivell: "Intermedi", duradaBase: 30, imatge: "", svgKey: "chaturanga", descripcio: "Colzes a 90° enganxats a les costelles sense deixar caure les espatlles." },
-            { id: "dolfi-planxa", nom: "Planxa d'avantbraços", sanscrit: "Makara Adho Mukha Svanasana", categoria: "Hatha Ioga", muscols: ["Core", "Espatlles", "Tríceps", "Quàdriceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "dolfi", descripcio: "Isometria profunda per al core i estabilització escapular." },
-            { id: "purvottanasana", nom: "Planxa invertida", sanscrit: "Purvottanasana", categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Lumbars"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "purvottanasana", descripcio: "Eleva malucs amb cames estirades obrint pit i enfortint la cadena posterior." },
-            { id: "ardha-purvottanasana", nom: "Taula invertida", sanscrit: "Ardha Purvottanasana", categoria: "Hatha Ioga", muscols: ["Tríceps", "Espatlles", "Glutis", "Quàdriceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "taula-invertida", descripcio: "Genolls flexionats, empeny amb talons i mans per alinear tronc i cuixes." },
-            { id: "navasana", nom: "El Vaixell", sanscrit: "Navasana", categoria: "Hatha Ioga", muscols: ["Core", "Quàdriceps", "Lumbars"], tipus: "Força", nivell: "Bàsic", duradaBase: 35, imatge: "", svgKey: "navasana", descripcio: "Equilibri sobre isquions formant una V amb el pit ben obert." },
-            { id: "ardha-navasana", nom: "Mitja barca", sanscrit: "Ardha Navasana", categoria: "Hatha Ioga", muscols: ["Core", "Quàdriceps"], tipus: "Força", nivell: "Intermedi", duradaBase: 30, imatge: "", svgKey: "navasana", descripcio: "Zona lumbar prop del terra amb cames i espatlles elevades." },
+            {
+                id: "phalakasana", nom: "Planxa alta", sanscrit: "Phalakasana",
+                categoria: "Hatha Ioga", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals", "Quàdriceps"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "phalakasana",
+                descripcio: "Postura isomètrica horitzontal recolzada sobre mans i dits dels peus amb alineació global.",
+                alineacio: "Col·loca les espatlles sobre els canells, activa l'abdomen i les cuixes i evita enfonsar la pelvis.",
+                beneficis: "Enforteix core, espatlles, braços i cames de forma integrada."
+            },
+            {
+                id: "chaturanga", nom: "Planxa baixa", sanscrit: "Chaturanga Dandasana",
+                categoria: "Hatha Ioga", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core/Abdominals"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 30, imatge: "", svgKey: "chaturanga",
+                descripcio: "Descens controlat des de la planxa mantenint el cos recte i els colzes en angle.",
+                alineacio: "No baixis més enllà de l'alçada dels colzes i mantén el tronc ferm sense deixar caure les espatlles.",
+                beneficis: "Construeix força específica en tríceps, bíceps, pectorals, espatlles i core."
+            },
+            {
+                id: "dolfi-planxa", nom: "Planxa d'avantbraços", sanscrit: "Makara Adho Mukha Svanasana",
+                categoria: "Hatha Ioga", muscols: ["Core/Abdominals", "Espatlles", "Tríceps", "Quàdriceps"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "dolfi",
+                descripcio: "Planxa isomètrica recolzada sobre els avantbraços i els dits dels peus.",
+                alineacio: "Alinea els colzes sota les espatlles i mantén el coll neutre i l'abdomen actiu.",
+                beneficis: "Desenvolupa resistència abdominal profunda i estabilitat de la cintura escapular."
+            },
+            {
+                id: "purvottanasana", nom: "Planxa invertida", sanscrit: "Purvottanasana",
+                categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Lumbars"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "purvottanasana",
+                descripcio: "Elevació de la pelvis amb cames esteses i mans darrere l'esquena obrint el pit.",
+                alineacio: "Activa glutis i posterior del cos per pujar els malucs sense forçar les cervicals.",
+                beneficis: "Enforteix tríceps, espatlles, glutis i cadena posterior i obre la part anterior."
+            },
+            {
+                id: "ardha-purvottanasana", nom: "Taula invertida", sanscrit: "Ardha Purvottanasana",
+                categoria: "Hatha Ioga", muscols: ["Tríceps", "Espatlles", "Glutis", "Quàdriceps"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "taula-invertida",
+                descripcio: "Elevació del tronc amb els genolls flexionats i els peus recolzats formant una taula.",
+                alineacio: "Empeny amb els talons i les mans per alinear cuixes i tronc en un pla estable.",
+                beneficis: "Enforteix tríceps, espatlles i glutis amb una càrrega accessible."
+            },
+            {
+                id: "navasana", nom: "El Vaixell", sanscrit: "Navasana",
+                categoria: "Hatha Ioga", muscols: ["Core/Abdominals", "Quàdriceps", "Lumbars"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 35, imatge: "", svgKey: "navasana",
+                descripcio: "Equilibri sobre els isquions amb les cames elevades i el tronc inclinat mantenint l'esquena llarga.",
+                alineacio: "Evita arrodonir l'esquena baixa; pots flexionar els genolls per conservar l'alineació del tronc.",
+                beneficis: "Enforteix intensament la musculatura abdominal, els flexors del maluc i el core."
+            },
+            {
+                id: "ardha-navasana", nom: "Mitja barca", sanscrit: "Ardha Navasana",
+                categoria: "Hatha Ioga", muscols: ["Core/Abdominals", "Quàdriceps"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 30, imatge: "", svgKey: "navasana",
+                descripcio: "Variant baixa del Vaixell que sosté el tronc i les cames prop del terra.",
+                alineacio: "Mantén la zona lumbar protegida activant l'abdomen i no baixis més del que puguis controlar.",
+                beneficis: "Incrementa la força isomètrica de l'abdomen i la resistència del core."
+            },
 
             // --- INVERSIONS ---
-            { id: "gos-avall", nom: "Gos mirant avall", sanscrit: "Adho Mukha Svanasana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Isquiotibials", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "gos-avall", descripcio: "Semi-inversió bàsica que allarga la columna, descomprimeix el coll i estira cames." },
-            { id: "dolfi", nom: "Postura del Dofí", sanscrit: "Ardha Pincha Mayurasana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Isquiotibials"], tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "dolfi", descripcio: "Excel·lent preparació per a inversions sobre avantbraços, molt exigent per a espatlles." },
-            { id: "sirsasana", nom: "Equilibri sobre el cap", sanscrit: "Śīrṣāsana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Core", "Coll/Cervicals"], tipus: "Força", nivell: "Avançat", duradaBase: 45, imatge: "", svgKey: "dolfi", descripcio: "Reina de les àssanes; requereix avantbraços ferms i abdomen actiu sense carregar el coll." },
-            { id: "pincha", nom: "Ploma del paó", sanscrit: "Pincha Mayurasana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Core"], tipus: "Força", nivell: "Avançat", duradaBase: 35, imatge: "", svgKey: "dolfi", descripcio: "Inversió sobre avantbraços que desenvolupa gran control i força de la part alta." },
-            { id: "sarvangasana", nom: "La Vela", sanscrit: "Salamba Sarvāngāsana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Coll/Cervicals", "Core"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "pont", descripcio: "Reposant sobre les espatlles amb mans subjectant l'esquena; afavoreix el retorn venós." },
-            { id: "halasana", nom: "L'Arada", sanscrit: "Halasana", categoria: "Inversió", muscols: ["Lumbars", "Coll/Cervicals", "Isquiotibials", "Espatlles"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Des de La Vela, baixa els peus darrere el cap estirant tota la cadena posterior." },
-            { id: "viparita-karani", nom: "Cames a la paret", sanscrit: "Viparita Karani", categoria: "Restauradora", muscols: ["Isquiotibials", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 120, imatge: "", svgKey: "navasana", descripcio: "Inversió restauradora que descansa cames, calma el sistema nerviós i allibera lumbars." },
+            {
+                id: "gos-avall", nom: "Gos mirant avall", sanscrit: "Adho Mukha Svanasana",
+                categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Isquiotibials", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "gos-avall",
+                descripcio: "Postura en V invertida que allarga la columna i estira la cara posterior de les cames.",
+                alineacio: "Empeny el terra amb les mans, allarga l'esquena i flexiona genolls si cal per no arrodonir les lumbars.",
+                beneficis: "Estira isquiotibials i espatlles i descomprimeix la columna vertebral."
+            },
+            {
+                id: "dolfi", nom: "Postura del Dofí", sanscrit: "Ardha Pincha Mayurasana",
+                categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Isquiotibials"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "dolfi",
+                descripcio: "Versió del Gos mirant avall recolzada sobre els avantbraços per guanyar força escapular.",
+                alineacio: "Evita que els colzes s'obrin excessivament i mantén el cap lliure de càrrega.",
+                beneficis: "Enforteix espatlles, tríceps i bíceps i prepara per a inversions sobre avantbraços."
+            },
+            {
+                id: "sirsasana", nom: "Equilibri sobre el cap", sanscrit: "Śīrṣāsana",
+                categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Core/Abdominals", "Cervical/Coll"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 45, imatge: "", svgKey: "dolfi",
+                descripcio: "Postura invertida clàssica amb suport principal als avantbraços i estabilitat del tronc.",
+                alineacio: "Practica-la només si tens base i control; sostén el pes amb els avantbraços i les espatlles, no amb el coll.",
+                beneficis: "Treballa el control postural global, l'estabilitat del core i la força escapular."
+            },
+            {
+                id: "pincha", nom: "Ploma del paó", sanscrit: "Pincha Mayurasana",
+                categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Core/Abdominals"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 35, imatge: "", svgKey: "dolfi",
+                descripcio: "Inversió vertical sobre els avantbraços que exigeix precisió i força de la part superior.",
+                alineacio: "Activa l'abdomen i empeny els avantbraços cap a terra per mantenir l'alineació vertical.",
+                beneficis: "Desenvolupa força en espatlles, tríceps i core i millora l'equilibri invertit."
+            },
+            {
+                id: "sarvangasana", nom: "La Vela", sanscrit: "Salamba Sarvāngāsana",
+                categoria: "Inversió", muscols: ["Espatlles", "Cervical/Coll", "Tríceps", "Core/Abdominals", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "pont",
+                descripcio: "Inversió recolzada sobre les espatlles i els braços amb el cos elevat en línia.",
+                alineacio: "No giris el cap mentre estiguis en la postura i recolza les espatlles sobre una manta si ho necessites.",
+                beneficis: "Afavorix el retorn venós de les cames i allibera la pressió de la zona lumbar."
+            },
+            {
+                id: "halasana", nom: "L'Arada", sanscrit: "Halasana",
+                categoria: "Inversió", muscols: ["Lumbars", "Cervical/Coll", "Isquiotibials", "Espatlles", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 50, imatge: "", svgKey: "pinca",
+                descripcio: "Inversió en què els peus es porten cap enrere per sobre del cap estirant la cadena posterior.",
+                alineacio: "Sostén l'esquena amb les mans si els peus no arriben a terra i no forcis el coll.",
+                beneficis: "Estira profundament la musculatura posterior de l'esquena i les cames."
+            },
+            {
+                id: "viparita-karani", nom: "Cames a la paret", sanscrit: "Viparita Karani",
+                categoria: "Restauradora", muscols: ["Isquiotibials", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 120, imatge: "", svgKey: "navasana",
+                descripcio: "Postura restauradora amb les cames elevades en vertical contra la paret.",
+                alineacio: "Ajusta la distància dels malucs a la paret perquè l'esquena i el coll descansin sense tensió.",
+                beneficis: "Alleuja la sensació de cames cansades, descarrega lumbars i afavoreix la calma."
+            },
 
             // --- EXTENSIONS ENRERE ---
-            { id: "bhujangasana", nom: "La Cobra", sanscrit: "Bhujangasana", categoria: "Extensió", muscols: ["Lumbars", "Espatlles", "Tríceps", "Bíceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "cobra", descripcio: "Eleva el pit suaument amb la força lumbar mantenint la pelvis a terra." },
-            { id: "urdhva-mukha", nom: "Gos mirant amunt", sanscrit: "Urdhva Mukha Svanasana", categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Lumbars", "Quàdriceps"], tipus: "Força", nivell: "Intermedi", duradaBase: 35, imatge: "", svgKey: "gos-amunt", descripcio: "Braços estirats i cuixes elevades obrint tot el frontal del cos." },
-            { id: "salabhasana", nom: "La Llagosta", sanscrit: "Salabhasana", categoria: "Extensió", muscols: ["Lumbars", "Glutis", "Isquiotibials", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "llagosta", descripcio: "Eleva pit, braços i cames simultàniament enfortint tota l'esquena baixa." },
-            { id: "dhanurasana", nom: "L'Arc", sanscrit: "Dhanurasana", categoria: "Extensió", muscols: ["Quàdriceps", "Lumbars", "Espatlles", "Bíceps"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "dhanurasana", descripcio: "Subjecta els turmells i empeny els peus enrere per obrir pit i cuixes." },
-            { id: "ustrasana", nom: "El Camell", sanscrit: "Ustrasana", categoria: "Extensió", muscols: ["Quàdriceps", "Espatlles", "Lumbars", "Core"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "ustrasana", descripcio: "De genolls, mans als talons projectant els malucs endavant." },
-            { id: "setu-bandhasana", nom: "El Pont", sanscrit: "Setu Bandhasana", categoria: "Extensió", muscols: ["Glutis", "Lumbars", "Quàdriceps", "Isquiotibials"], tipus: "Força", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pont", descripcio: "Panxa enlaire, eleva els malucs activant glutis i empenyent els talons." },
-            { id: "urdhva-dhanurasana", nom: "La Roda", sanscrit: "Urdhva Dhanurasana", categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Quàdriceps", "Lumbars"], tipus: "Força", nivell: "Avançat", duradaBase: 30, imatge: "", svgKey: "pont", descripcio: "Extensió profunda completa recolzada en mans i peus formant un arc." },
-            { id: "matsyasana", nom: "El Peix", sanscrit: "Matsyasana", categoria: "Extensió", muscols: ["Coll/Cervicals", "Espatlles", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "cobra", descripcio: "Obre el pit i la gola contrarestant postures de flexió i la Vela." },
+            {
+                id: "bhujangasana", nom: "La Cobra", sanscrit: "Bhujangasana",
+                categoria: "Extensió", muscols: ["Lumbars", "Espatlles", "Tríceps", "Bíceps"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "cobra",
+                descripcio: "Extensió suau del tronc panxa avall activant la musculatura posterior de l'esquena.",
+                alineacio: "Mantén els colzes lleugerament flexionats i evita forçar una extensió excessiva a les lumbars.",
+                beneficis: "Enforteix la musculatura extensora de l'esquena i obre la part anterior del pit."
+            },
+            {
+                id: "urdhva-mukha", nom: "Gos mirant amunt", sanscrit: "Urdhva Mukha Svanasana",
+                categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Lumbars", "Quàdriceps"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 35, imatge: "", svgKey: "gos-amunt",
+                descripcio: "Extensió frontal amb els braços estesos i les cuixes elevades per sobre de terra.",
+                alineacio: "Activa l'abdomen i les cuixes per protegir la zona lumbar i obre el pit cap endavant.",
+                beneficis: "Enforteix braços, espatlles i esquena i estira la musculatura anterior del tronc i malucs."
+            },
+            {
+                id: "salabhasana", nom: "La Llagosta", sanscrit: "Salabhasana",
+                categoria: "Extensió", muscols: ["Lumbars", "Glutis", "Isquiotibials", "Espatlles"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "llagosta",
+                descripcio: "Elevació controlada del pit, els braços i les cames panxa avall activant tota la cadena posterior.",
+                alineacio: "Allarga les cames cap enrere més que cap amunt per evitar compressió lumbar.",
+                beneficis: "Enforteix glutis, isquiotibials i musculatura paravertebral i lumbar."
+            },
+            {
+                id: "dhanurasana", nom: "L'Arc", sanscrit: "Dhanurasana",
+                categoria: "Extensió", muscols: ["Quàdriceps", "Lumbars", "Espatlles", "Bíceps", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "dhanurasana",
+                descripcio: "Extensió panxa avall subjectant els turmells i empenyent els peus cap enrere.",
+                alineacio: "Mantén els genolls a l'amplada dels malucs i activa els glutis per repartir l'extensió.",
+                beneficis: "Estira quàdriceps, pit i espatlles i treballa la mobilitat d'extensió de l'esquena."
+            },
+            {
+                id: "ustrasana", nom: "El Camell", sanscrit: "Ustrasana",
+                categoria: "Extensió", muscols: ["Quàdriceps", "Espatlles", "Lumbars", "Cervical/Coll", "Core/Abdominals", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "ustrasana",
+                descripcio: "Extensió de genolls portant les mans cap als talons o a la zona lumbar i obrint el pit.",
+                alineacio: "Mantén les cuixes verticals i projecta el pit cap amunt sense deixar caure el cap bruscament.",
+                beneficis: "Estira intensament la cara anterior del cos, quàdriceps i flexors del maluc."
+            },
+            {
+                id: "setu-bandhasana", nom: "El Pont", sanscrit: "Setu Bandhasana",
+                categoria: "Extensió", muscols: ["Glutis", "Lumbars", "Quàdriceps", "Isquiotibials"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pont",
+                descripcio: "Elevació de la pelvis panxa enlaire recolzant peus i espatlles a terra.",
+                alineacio: "Evita separar els genolls cap enfora i puja la pelvis amb l'empenta dels peus i els glutis.",
+                beneficis: "Enforteix glutis, isquiotibials i esquena baixa i estira la part anterior dels malucs."
+            },
+            {
+                id: "urdhva-dhanurasana", nom: "La Roda", sanscrit: "Urdhva Dhanurasana",
+                categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Quàdriceps", "Lumbars", "Flexibilitat general"],
+                tipus: "Força", nivell: "Avançat", duradaBase: 30, imatge: "", svgKey: "pont",
+                descripcio: "Extensió completa de la columna recolzada sobre mans i peus formant un arc.",
+                alineacio: "Requereix preparació prèvia; empeny amb els peus i obre el pit entre els braços.",
+                beneficis: "Desenvolupa força i mobilitat global en espatlles, braços, cames i columna."
+            },
+            {
+                id: "matsyasana", nom: "El Peix", sanscrit: "Matsyasana",
+                categoria: "Extensió", muscols: ["Espatlles", "Cervical/Coll", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "cobra",
+                descripcio: "Obertura suau del pit i la part anterior del tronc amb suport dels avantbraços o l'esquena.",
+                alineacio: "Mantén el suport ferm als avantbraços perquè el cap no suporti pressió excessiva.",
+                beneficis: "Compensa postures d'arrodoniment dorsal i estira la cara anterior del pit i el coll."
+            },
 
             // --- ASSEGUDES, FLEXIONS, TORSIÓ I RESTAURADORES ---
-            { id: "paschimottanasana", nom: "Pinça assegut", sanscrit: "Paschimottanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pinca", descripcio: "Flexiona el tronc des dels malucs mantenint l'esquena llarga." },
-            { id: "janu-sirsasana", nom: "Cap al genoll", sanscrit: "Jānu Śīrṣāsana", categoria: "Flexió", muscols: ["Isquiotibials", "Adductors", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Una cama estirada i l'altra flexionada amb planta a la cuixa interna." },
-            { id: "baddha-konasana", nom: "La Papallona", sanscrit: "Baddha Konasana", categoria: "Restauradora", muscols: ["Adductors", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "papallona", descripcio: "Plantes dels peus juntes deixant caure els genolls als costats." },
-            { id: "upavistha-konasana", nom: "Angle obert assegut", sanscrit: "Upavistha Konasana", categoria: "Flexió", muscols: ["Adductors", "Isquiotibials", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "angle-obert", descripcio: "Cames en V ben obertes; camina amb les mans endavant mantenint l'esquena llarga." },
-            { id: "gomukhasana", nom: "Cara de vaca", sanscrit: "Gomukhasana", categoria: "Hatha Ioga", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Adductors"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 55, imatge: "", svgKey: "gomukhasana", descripcio: "Obre profundament espatlles i tríceps mentre estira la part externa dels malucs." },
-            { id: "kapotasana", nom: "El Colom", sanscrit: "Eka Pada Rajakapotasana", categoria: "Hatha Ioga", muscols: ["Glutis", "Adductors", "Lumbars"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "colom", descripcio: "Alliberament profund de glutis, piramidal i flexors del maluc." },
-            { id: "ardha-matsyendrasana", nom: "Mitja torsió espinal", sanscrit: "Ardha Matsyendrāsana", categoria: "Torsió", muscols: ["Lumbars", "Glutis", "Coll/Cervicals", "Espatlles"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "gomukhasana", descripcio: "Torsió asseguda que mobilitza la columna i alleuja tensions lumbars." },
-            { id: "supta-matsyendrasana", nom: "Torsió supina", sanscrit: "Supta Matsyendrāsana", categoria: "Torsió", muscols: ["Lumbars", "Glutis", "Coll/Cervicals", "Espatlles"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pont", descripcio: "Panxa enlaire, deixa caure els genolls a un costat mirant cap a la mà oposada." },
-            { id: "balasana", nom: "Postura del Nen", sanscrit: "Balasana", categoria: "Restauradora", muscols: ["Lumbars", "Espatlles", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "nen", descripcio: "Postura de descans total per descomprimir esquena baixa i calmar la ment." },
-            { id: "anahatasana", nom: "Postura del Cadell", sanscrit: "Anahatasana", categoria: "Restauradora", muscols: ["Espatlles", "Tríceps", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "cadell", descripcio: "Malucs sobre els genolls apropant el pit al terra per obrir espatlles." },
-            { id: "sucirandhrasana", nom: "Forat de l'agulla", sanscrit: "Sucirandhrasana", categoria: "Restauradora", muscols: ["Glutis", "Adductors", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pont", descripcio: "Alternativa suau al Colom per estirar glutis sense carregar els genolls." },
-            { id: "savasana", nom: "Relaxació final", sanscrit: "Śavāsana", categoria: "Restauradora", muscols: ["Coll/Cervicals", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "llagosta", descripcio: "Estirat panxa enlaire, integra els beneficis de la pràctica amb respiració natural." }
+            {
+                id: "paschimottanasana", nom: "Pinça assegut", sanscrit: "Paschimottanasana",
+                categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pinca",
+                descripcio: "Flexió del tronc endavant des dels malucs amb les cames esteses a terra.",
+                alineacio: "Inicia el moviment des dels malucs i fes servir una cinta si cal per no forçar la zona lumbar.",
+                beneficis: "Estira profundament isquiotibials i musculatura posterior de l'esquena."
+            },
+            {
+                id: "janu-sirsasana", nom: "Cap al genoll", sanscrit: "Jānu Śīrṣāsana",
+                categoria: "Flexió", muscols: ["Isquiotibials", "Adductors", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca",
+                descripcio: "Flexió asimètrica assegut amb una cama estesa i l'altra flexionada amb la planta a la cuixa.",
+                alineacio: "Gira lleugerament el tronc cap a la cama estesa i allarga l'esquena abans d'inclinar-te.",
+                beneficis: "Estira isquiotibials, adductors i la zona lumbar de forma asimètrica i controlada."
+            },
+            {
+                id: "baddha-konasana", nom: "La Papallona", sanscrit: "Baddha Konasana",
+                categoria: "Restauradora", muscols: ["Adductors", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "papallona",
+                descripcio: "Postura asseguda amb les plantes dels peus juntes i els genolls oberts cap als costats.",
+                alineacio: "Pots col·locar suports sota els genolls per afavorir l'alliberament dels adductors sense tensió.",
+                beneficis: "Estira la cara interna de les cuixes i afavoreix la relaxació dels malucs."
+            },
+            {
+                id: "upavistha-konasana", nom: "Angle obert assegut", sanscrit: "Upavistha Konasana",
+                categoria: "Flexió", muscols: ["Adductors", "Isquiotibials", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "angle-obert",
+                descripcio: "Obertura de cames en V assegut amb inclinació progressiva del tronc cap endavant.",
+                alineacio: "Mantén els dits dels peus actius i prioritzar l'allargament de l'esquena per sobre de baixar molt.",
+                beneficis: "Estira adductors, isquiotibials i la part interna de les cames i els malucs."
+            },
+            {
+                id: "gomukhasana", nom: "Cara de vaca", sanscrit: "Gomukhasana",
+                categoria: "Hatha Ioga", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Adductors", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 55, imatge: "", svgKey: "gomukhasana",
+                descripcio: "Combina l'entrecreuament de braços darrere l'esquena amb una posició asseguda de malucs.",
+                alineacio: "Fes servir una corretja entre les mans si no arribes a enllaçar-les sense tensar les espatlles.",
+                beneficis: "Estira tríceps, espatlles i musculatura externa del maluc i els glutis."
+            },
+            {
+                id: "kapotasana", nom: "El Colom", sanscrit: "Eka Pada Rajakapotasana",
+                categoria: "Hatha Ioga", muscols: ["Glutis", "Adductors", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "colom",
+                descripcio: "Postura d'obertura del maluc que estira profundament els glutis i la musculatura piramidal.",
+                alineacio: "Recolza un coixí sota el gluti de la cama davantera si cal per mantenir l'estabilitat pèlvica.",
+                beneficis: "Allibera tensió acumulada als glutis, malucs i zona lumbar."
+            },
+            {
+                id: "ardha-matsyendrasana", nom: "Mitja torsió espinal", sanscrit: "Ardha Matsyendrāsana",
+                categoria: "Torsió", muscols: ["Lumbars", "Cervical/Coll", "Glutis", "Espatlles", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "gomukhasana",
+                descripcio: "Torsió asseguda que mobilitza la columna i estira la musculatura externa del maluc.",
+                alineacio: "Allarga la columna en inspirar i gira suaument en expirar sense forçar la zona lumbar.",
+                beneficis: "Millora la rotació de la columna i estira glutis i musculatura lateral."
+            },
+            {
+                id: "supta-matsyendrasana", nom: "Torsió supina", sanscrit: "Supta Matsyendrāsana",
+                categoria: "Torsió", muscols: ["Lumbars", "Glutis", "Espatlles", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pont",
+                descripcio: "Torsió suau panxa enlaire portant els genolls cap a un costat mentre les espatlles reposen.",
+                alineacio: "Mantén les dues espatlles en contacte amb el terra i deixa que el pes de les cames cedeixi.",
+                beneficis: "Allibera tensió lumbar i dorsal i afavoreix una recuperació tranquil·la."
+            },
+            {
+                id: "balasana", nom: "Postura del Nen", sanscrit: "Balasana",
+                categoria: "Restauradora", muscols: ["Lumbars", "Espatlles", "Cervical/Coll", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "nen",
+                descripcio: "Postura de descans recollida que allarga suavament l'esquena i relaxa les espatlles.",
+                alineacio: "Separa els genolls si et resulta més còmode per al tronc i deixa caure els malucs cap als talons.",
+                beneficis: "Descansa la musculatura lumbar i dorsal i facilita una respiració pausada."
+            },
+            {
+                id: "anahatasana", nom: "Postura del Cadell", sanscrit: "Anahatasana",
+                categoria: "Restauradora", muscols: ["Espatlles", "Tríceps", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "cadell",
+                descripcio: "Estirament des de quatre grapes allargant els braços endavant i apropant el pit cap a terra.",
+                alineacio: "Conserva els malucs alineats sobre els genolls i evita enfonsar la zona lumbar.",
+                beneficis: "Estira profundament espatlles, tríceps i dorsal ample i allibera rigidesa toràcica."
+            },
+            {
+                id: "sucirandhrasana", nom: "Forat de l'agulla", sanscrit: "Sucirandhrasana",
+                categoria: "Restauradora", muscols: ["Glutis", "Adductors", "Lumbars", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pont",
+                descripcio: "Estirament de glutis i malucs panxa enlaire encreuant un turmell sobre la cuixa oposada.",
+                alineacio: "Mantén el cap i l'esquena recolzats a terra i ajusta la tracció sobre la cama de suport.",
+                beneficis: "Estira glutis i piramidal amb un control elevat i sense pressió sobre els genolls."
+            },
+            {
+                id: "savasana", nom: "Relaxació final", sanscrit: "Śavāsana",
+                categoria: "Restauradora", muscols: ["Lumbars", "Cervical/Coll", "Flexibilitat general"],
+                tipus: "Estirament", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "llagosta",
+                descripcio: "Repòs conscient panxa enlaire amb les cames i els braços separats per integrar la sessió.",
+                alineacio: "Deixa que els peus caiguin cap enfora i suavitza la mandíbula, les espatlles i l'abdomen.",
+                beneficis: "Afavoreix la recuperació muscular i la calma del sistema nerviós al final de la pràctica."
+            }
         ];
 
         /* =========================================================================
-           2. RUTINES PREDEFINIDES (6 grups sol·licitats)
+           2. RUTINES PREDEFINIDES
            ========================================================================= */
         const RUTINES_PREDEFINIDES = [
             {
                 id: "bracos",
                 titol: "Braços i Espatlles",
                 etiqueta: "Braços",
-                descripcio: "Potència de bíceps, tríceps, estabilitat escapular i estirament superior.",
+                descripcio: "Treball de bíceps, tríceps, estabilitat escapular i estirament superior.",
                 passos: [
                     { id: "gat-vaca", durada: 45 },
                     { id: "gos-avall", durada: 45 },
@@ -508,7 +1009,7 @@
                 id: "cames",
                 titol: "Cames i Malucs",
                 etiqueta: "Cames",
-                descripcio: "Activa quàdriceps, glutis i obertura profunda d'adductors i isquiotibials.",
+                descripcio: "Activa quàdriceps, glutis i obertura d'adductors i isquiotibials.",
                 passos: [
                     { id: "utkatasana", durada: 45 },
                     { id: "virabhadrasana-1", durada: 45 },
@@ -524,7 +1025,7 @@
                 id: "esquena",
                 titol: "Esquena i Lumbars",
                 etiqueta: "Esquena",
-                descripcio: "Descompressió vertebral, enfortiment lumbar i alleujament cervical.",
+                descripcio: "Mobilitat vertebral, enfortiment lumbar i alliberament de tensions.",
                 passos: [
                     { id: "balasana", durada: 60 },
                     { id: "gat-vaca", durada: 50 },
@@ -539,8 +1040,8 @@
             {
                 id: "vinyasa-matinal",
                 titol: "Vinyasa Matinal",
-                etiqueta: "Vinyasa",
-                descripcio: "Seqüència dinàmica per activar la respiració, la circulació i l'energia.",
+                etiqueta: "Vinyasa Matinal",
+                descripcio: "Seqüència fluida de salutacions i transicions coordinades amb la respiració.",
                 passos: [
                     { id: "gat-vaca", durada: 45 },
                     { id: "surya-a", durada: 90 },
@@ -554,8 +1055,8 @@
             {
                 id: "estirament-profund",
                 titol: "Estirament Profund",
-                etiqueta: "Estiraments",
-                descripcio: "Sessió pausada per guanyar flexibilitat i calmar el sistema nerviós.",
+                etiqueta: "Estirament Profund",
+                descripcio: "Sessió pausada per guanyar flexibilitat i mobilitat articular.",
                 passos: [
                     { id: "balasana", durada: 60 },
                     { id: "baddha-konasana", durada: 60 },
@@ -569,8 +1070,8 @@
             {
                 id: "forca-total",
                 titol: "Força Total",
-                etiqueta: "Força",
-                descripcio: "Entrenament complet de cos sencer amb equilibris i isometria.",
+                etiqueta: "Força Total",
+                descripcio: "Treball complet de força, equilibris i estabilitat abdominal.",
                 passos: [
                     { id: "phalakasana", durada: 45 },
                     { id: "chaturanga", durada: 30 },
@@ -635,9 +1136,8 @@
         let tipusActiu = "Tots";
         let rutinaActivaId = "bracos";
 
-        // Estat del generador
         const OPCIONS_TEMPS = [5, 10, 15, 20, 30, 45];
-        const OPCIONS_ENFOCAMENT = ["Mixt", "Força", "Estiraments", "Vinyasa / Flux"];
+        const OPCIONS_ENFOCAMENT = ["Mixt", "Força", "Estiraments", "Flux"];
         let genTemps = 15;
         let genMusculs = [];
         let genEnfocament = "Mixt";
@@ -666,12 +1166,12 @@
             vRut.classList.toggle("hidden", vista !== "rutines");
             vGen.classList.toggle("hidden", vista !== "generador");
 
-            const act = "flex flex-col items-center justify-center gap-1 text-[#192E23] font-bold transition-colors";
-            const inact = "flex flex-col items-center justify-center gap-1 text-[#9A938A] font-medium transition-colors";
+            const actNav = "flex flex-col items-center justify-center gap-1 text-[#0D9488] font-bold rounded-xl transition-colors";
+            const inactNav = "flex flex-col items-center justify-center gap-1 text-[#73827B] font-medium rounded-xl transition-colors";
 
-            nEnc.className = vista === "enciclopedia" ? act : inact;
-            nRut.className = vista === "rutines" ? act : inact;
-            nGen.className = vista === "generador" ? act : inact;
+            nEnc.className = vista === "enciclopedia" ? actNav : inactNav;
+            nRut.className = vista === "rutines" ? actNav : inactNav;
+            nGen.className = vista === "generador" ? actNav : inactNav;
 
             if (vista === "enciclopedia") sub.textContent = "Enciclopèdia d'àssanes i vinyases";
             if (vista === "rutines") sub.textContent = "Seqüències predefinides guiades";
@@ -681,9 +1181,9 @@
         }
 
         function badgeTipusHTML(tipus) {
-            if (tipus === "Força") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FBECE6] text-[#B44C26] border border-[#F0CFC2]">Força</span>`;
-            if (tipus === "Flux") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEEAF6] text-[#563B8A] border border-[#D4C8E8]">Flux</span>`;
-            return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E6EFF2] text-[#255D6D] border border-[#C2DAE0]">Estirament</span>`;
+            if (tipus === "Força") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA]">Força</span>`;
+            if (tipus === "Flux") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F0FDFA] text-[#0F766E] border border-[#99F6E4]">Flux</span>`;
+            return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">Estirament</span>`;
         }
 
         function renderitzarXipsMusculs() {
@@ -692,9 +1192,9 @@
                 const count = m === "Tots" ? EXERCICIS.length : EXERCICIS.filter(e => e.muscols.includes(m)).length;
                 const active = m === musculActiu;
                 return `
-                    <button onclick="seleccionarMuscul('${m}')" class="chip ${active ? 'active' : ''} whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                    <button onclick="seleccionarMuscul('${m}')" class="chip ${active ? 'active' : ''} shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
                         <span>${m}</span>
-                        <span class="chip-badge px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EDE9DF] text-[#57534E]">${count}</span>
+                        <span class="chip-badge px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E9EFEA] text-[#525E58]">${count}</span>
                     </button>
                 `;
             }).join("");
@@ -756,22 +1256,22 @@
                     ? `<img src="${e.imatge}" alt="${e.nom}" class="w-full h-full object-cover">`
                     : obtenirSVGPostura(e.svgKey);
                 return `
-                    <article onclick="obrirModal('${e.id}')" class="cursor-pointer bg-white rounded-2xl border border-[#E2DCD0] overflow-hidden shadow-sm hover:shadow-md hover:border-[#2A5A42]/50 transition-all flex flex-col">
-                        <div class="h-28 bg-[#EDE9DF]/65 border-b border-[#E2DCD0] p-2 relative flex items-center justify-center">
+                    <article onclick="obrirModal('${e.id}')" class="cursor-pointer bg-white rounded-2xl border border-[#DCE5E0] overflow-hidden shadow-sm hover:shadow-md hover:border-[#0D9488]/50 transition-all flex flex-col">
+                        <div class="h-28 bg-[#E9EFEA]/65 border-b border-[#DCE5E0] p-2 relative flex items-center justify-center">
                             <div class="absolute top-2 right-2">${badgeTipusHTML(e.tipus)}</div>
-                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/85 text-[#57534E] border border-[#E2DCD0]">${e.nivell}</span>
-                            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/85 text-[#192E23] border border-[#E2DCD0]">${e.duradaBase} s</span>
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/90 text-[#525E58] border border-[#DCE5E0]">${e.nivell}</span>
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-[#132A22] border border-[#DCE5E0]">${e.duradaBase} s</span>
                             ${visual}
                         </div>
                         <div class="p-3.5 flex-1 flex flex-col gap-1.5">
                             <div>
-                                <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">${e.categoria}</p>
-                                <h3 class="text-sm font-bold text-[#192E23] leading-snug">${e.nom}</h3>
-                                <p class="text-[11px] italic text-[#78716C] truncate">${e.sanscrit}</p>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">${e.categoria}</p>
+                                <h3 class="text-sm font-bold text-[#132A22] leading-snug">${e.nom}</h3>
+                                <p class="text-[11px] italic text-[#73827B] truncate">${e.sanscrit}</p>
                             </div>
                             <div class="flex flex-wrap gap-1 mt-auto pt-1.5">
-                                ${e.muscols.slice(0, 4).map(m => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#F6F4EF] text-[#57534E] border border-[#E2DCD0]">${m}</span>`).join("")}
-                                ${e.muscols.length > 4 ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#F6F4EF] text-[#78716C]">+${e.muscols.length - 4}</span>` : ""}
+                                ${e.muscols.slice(0, 4).map(m => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#F5F7F6] text-[#525E58] border border-[#DCE5E0]">${m}</span>`).join("")}
+                                ${e.muscols.length > 4 ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#F5F7F6] text-[#73827B]">+${e.muscols.length - 4}</span>` : ""}
                             </div>
                         </div>
                     </article>
@@ -788,8 +1288,8 @@
                 : `<div class="h-44 p-3 flex items-center justify-center">${obtenirSVGPostura(e.svgKey)}</div>`;
 
             document.getElementById("modal-contingut").innerHTML = `
-                <div class="bg-[#EDE9DF] border-b border-[#E2DCD0] relative">
-                    <button onclick="document.getElementById('modal-postura').classList.add('hidden')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#192E23] flex items-center justify-center shadow-sm" aria-label="Tancar">
+                <div class="bg-[#E9EFEA] border-b border-[#DCE5E0] relative">
+                    <button onclick="document.getElementById('modal-postura').classList.add('hidden')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#132A22] flex items-center justify-center shadow-sm" aria-label="Tancar">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
                     </button>
                     ${visual}
@@ -797,24 +1297,34 @@
                 <div class="p-5 space-y-4">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">${e.categoria} · ${e.nivell}</p>
-                            <h3 class="text-lg font-extrabold text-[#192E23]">${e.nom}</h3>
-                            <p class="text-xs italic text-[#78716C]">${e.sanscrit}</p>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">${e.categoria} · ${e.nivell}</p>
+                            <h3 class="text-lg font-extrabold text-[#132A22]">${e.nom}</h3>
+                            <p class="text-xs italic text-[#73827B]">${e.sanscrit}</p>
                         </div>
                         <div class="flex flex-col items-end gap-1 shrink-0">
                             ${badgeTipusHTML(e.tipus)}
-                            <span class="text-[11px] font-bold text-[#5B7967]">${e.duradaBase} s recomanats</span>
+                            <span class="text-[11px] font-bold text-[#0F766E]">${e.duradaBase} s recomanats</span>
                         </div>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#78716C] mb-1.5">Zones treballades</p>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#73827B] mb-1.5">Parts del cos i objectius</p>
                         <div class="flex flex-wrap gap-1.5">
-                            ${e.muscols.map(m => `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F6F4EF] text-[#192E23] border border-[#E2DCD0]">${m}</span>`).join("")}
+                            ${e.muscols.map(m => `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F5F7F6] text-[#132A22] border border-[#DCE5E0]">${m}</span>`).join("")}
                         </div>
                     </div>
-                    <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#78716C] mb-1">Alineació i beneficis</p>
-                        <p class="text-sm text-[#57534E] leading-relaxed">${e.descripcio}</p>
+                    <div class="space-y-2.5">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#73827B] mb-1">Descripció</p>
+                            <p class="text-sm text-[#525E58] leading-relaxed">${e.descripcio}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#73827B] mb-1">Alineació</p>
+                            <p class="text-sm text-[#525E58] leading-relaxed">${e.alineacio}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#73827B] mb-1">Beneficis</p>
+                            <p class="text-sm text-[#525E58] leading-relaxed">${e.beneficis}</p>
+                        </div>
                     </div>
                 </div>
             `;
@@ -838,13 +1348,13 @@
                 const totalMin = Math.max(1, Math.round(r.passos.reduce((a, p) => a + p.durada, 0) / 60));
                 return `
                     <button onclick="seleccionarRutina('${r.id}')"
-                        class="text-left p-4 rounded-2xl border transition-all ${act ? 'bg-[#192E23] text-[#F6F4EF] border-[#192E23] shadow-md' : 'bg-white text-[#192E23] border-[#E2DCD0] hover:border-[#2A5A42]'}">
+                        class="text-left p-4 rounded-2xl border transition-all ${act ? 'bg-[#132A22] text-[#F5F7F6] border-[#132A22] shadow-md' : 'bg-white text-[#132A22] border-[#DCE5E0] hover:border-[#0D9488]'}">
                         <div class="flex items-center justify-between mb-1.5">
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${act ? 'bg-white/15 text-[#A6C7B4]' : 'bg-[#E4EEE8] text-[#192E23]'}">${r.etiqueta}</span>
-                            <span class="text-[11px] font-medium ${act ? 'text-white/75' : 'text-[#78716C]'}">${totalMin} min · ${r.passos.length} passos</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${act ? 'bg-[#0D9488] text-white' : 'bg-[#E0F2F1] text-[#0F766E]'}">${r.etiqueta}</span>
+                            <span class="text-[11px] font-medium ${act ? 'text-white/75' : 'text-[#73827B]'}">${totalMin} min · ${r.passos.length} passos</span>
                         </div>
                         <h3 class="text-sm font-bold">${r.titol}</h3>
-                        <p class="text-xs mt-1 leading-relaxed ${act ? 'text-white/75' : 'text-[#57534E]'}">${r.descripcio}</p>
+                        <p class="text-xs mt-1 leading-relaxed ${act ? 'text-white/75' : 'text-[#525E58]'}">${r.descripcio}</p>
                     </button>
                 `;
             }).join("");
@@ -862,12 +1372,12 @@
             const totalS = r.passos.reduce((a, p) => a + p.durada, 0);
 
             document.getElementById("detall-rutina").innerHTML = `
-                <div class="p-4 bg-[#EDE9DF]/60 border-b border-[#E2DCD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="p-4 bg-[#E9EFEA]/65 border-b border-[#DCE5E0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">Durada total: ${formatSegons(totalS)}</p>
-                        <h3 class="text-base font-extrabold text-[#192E23]">${r.titol}</h3>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">Durada total: ${formatSegons(totalS)}</p>
+                        <h3 class="text-base font-extrabold text-[#132A22]">${r.titol}</h3>
                     </div>
-                    <button onclick="iniciarObjecteRutina(RUTINES_PREDEFINIDES.find(x=>x.id==='${r.id}'))" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#192E23] hover:bg-[#2A5A42] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                    <button onclick="iniciarObjecteRutina(RUTINES_PREDEFINIDES.find(x=>x.id==='${r.id}'))" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                         <span>Iniciar rutina</span>
                     </button>
@@ -876,14 +1386,14 @@
                     ${r.passos.map((p, idx) => {
                         const ex = EXERCICIS.find(e => e.id === p.id);
                         return ex ? `
-                            <div onclick="obrirModal('${ex.id}')" class="cursor-pointer flex items-center gap-3 px-4 py-2.5 border-b border-[#EDE9DF] last:border-b-0 hover:bg-[#F6F4EF]/70">
-                                <span class="w-6 h-6 rounded-full bg-[#EDE9DF] text-[#192E23] text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                                <div class="w-14 h-9 rounded-lg bg-[#EDE9DF]/60 border border-[#E2DCD0] overflow-hidden shrink-0">${obtenirSVGPostura(ex.svgKey)}</div>
+                            <div onclick="obrirModal('${ex.id}')" class="cursor-pointer flex items-center gap-3 px-4 py-2.5 border-b border-[#E9EFEA] last:border-b-0 hover:bg-[#F5F7F6]">
+                                <span class="w-6 h-6 rounded-full bg-[#E9EFEA] text-[#132A22] text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                                <div class="w-14 h-9 rounded-lg bg-[#E9EFEA]/60 border border-[#DCE5E0] overflow-hidden shrink-0">${obtenirSVGPostura(ex.svgKey)}</div>
                                 <div class="min-w-0 flex-1">
-                                    <p class="text-sm font-bold text-[#192E23] truncate">${ex.nom}</p>
-                                    <p class="text-[11px] italic text-[#78716C] truncate">${ex.sanscrit}</p>
+                                    <p class="text-sm font-bold text-[#132A22] truncate">${ex.nom}</p>
+                                    <p class="text-[11px] italic text-[#73827B] truncate">${ex.sanscrit}</p>
                                 </div>
-                                <span class="text-xs font-bold text-[#2A5A42] bg-[#E4EEE8] px-2 py-0.5 rounded-full shrink-0">${formatSegons(p.durada)}</span>
+                                <span class="text-xs font-bold text-[#0F766E] bg-[#E0F2F1] px-2 py-0.5 rounded-full shrink-0">${formatSegons(p.durada)}</span>
                             </div>
                         ` : "";
                     }).join("")}
@@ -892,7 +1402,7 @@
         }
 
         /* =========================================================================
-           5. GENERADOR PERSONALITZAT (3 opcions adaptades al temps exacte)
+           5. GENERADOR PERSONALITZAT
            ========================================================================= */
         function inicialitzarGenerador() {
             renderitzarOpcionsGenerador();
@@ -902,7 +1412,7 @@
         function renderitzarOpcionsGenerador() {
             document.getElementById("gen-temps").innerHTML = OPCIONS_TEMPS.map(t => `
                 <button onclick="genTemps=${t};renderitzarOpcionsGenerador();"
-                    class="py-2 rounded-xl text-xs font-bold border transition-all ${genTemps === t ? 'bg-[#192E23] text-white border-[#192E23]' : 'bg-[#F6F4EF] text-[#57534E] border-[#E2DCD0]'}">
+                    class="py-2 rounded-xl text-xs font-bold border transition-all ${genTemps === t ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-[#F5F7F6] text-[#525E58] border-[#DCE5E0]'}">
                     ${t} min
                 </button>
             `).join("");
@@ -920,7 +1430,7 @@
 
             document.getElementById("gen-enfocament").innerHTML = OPCIONS_ENFOCAMENT.map(enf => `
                 <button onclick="genEnfocament='${enf}';renderitzarOpcionsGenerador();"
-                    class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${genEnfocament === enf ? 'bg-[#2A5A42] text-white border-[#2A5A42]' : 'bg-[#F6F4EF] text-[#57534E] border-[#E2DCD0]'}">
+                    class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${genEnfocament === enf ? 'bg-[#132A22] text-white border-[#132A22]' : 'bg-[#F5F7F6] text-[#525E58] border-[#DCE5E0]'}">
                     ${enf}
                 </button>
             `).join("");
@@ -952,11 +1462,10 @@
                 let okT = true;
                 if (genEnfocament === "Força") okT = e.tipus === "Força";
                 if (genEnfocament === "Estiraments") okT = e.tipus === "Estirament";
-                if (genEnfocament === "Vinyasa / Flux") okT = e.tipus === "Flux" || e.categoria === "Vinyasa Flow";
+                if (genEnfocament === "Flux") okT = e.tipus === "Flux" || e.categoria === "Vinyasa Flow";
                 return okM && okT;
             });
             if (cand.length < 4) {
-                // Ampliació suau si la combinació és molt estricta
                 cand = EXERCICIS.filter(e => genMusculs.length === 0 || e.muscols.some(m => genMusculs.includes(m)));
             }
             return cand;
@@ -970,7 +1479,6 @@
                 id: e.id,
                 durada: Math.max(20, Math.round((e.duradaBase / sumBase) * totalSegons))
             }));
-            // Ajust fi de l'últim pas perquè sumi exactament totalSegons
             const sumActual = passos.reduce((a, p) => a + p.durada, 0);
             passos[passos.length - 1].durada = Math.max(20, passos[passos.length - 1].durada + (totalSegons - sumActual));
             return passos;
@@ -986,35 +1494,20 @@
             const opcio3 = ajustarPassosATemps([...candidats].reverse(), totalSegons);
 
             rutinesGenerades = [
-                {
-                    id: "gen-1",
-                    titol: `Proposta 1 · ${genEnfocament}`,
-                    sub: `${genTemps} min · ${nomZones}`,
-                    passos: opcio1
-                },
-                {
-                    id: "gen-2",
-                    titol: `Proposta 2 · Progressiva`,
-                    sub: `${genTemps} min · ${nomZones}`,
-                    passos: opcio2
-                },
-                {
-                    id: "gen-3",
-                    titol: `Proposta 3 · Alternativa`,
-                    sub: `${genTemps} min · ${nomZones}`,
-                    passos: opcio3
-                }
+                { id: "gen-1", titol: `Proposta 1 · ${genEnfocament}`, sub: `${genTemps} min · ${nomZones}`, passos: opcio1 },
+                { id: "gen-2", titol: `Proposta 2 · Progressiva`, sub: `${genTemps} min · ${nomZones}`, passos: opcio2 },
+                { id: "gen-3", titol: `Proposta 3 · Alternativa`, sub: `${genTemps} min · ${nomZones}`, passos: opcio3 }
             ];
 
             const cont = document.getElementById("gen-resultats");
             cont.innerHTML = rutinesGenerades.map((r, i) => `
-                <div class="bg-white rounded-2xl border border-[#E2DCD0] shadow-sm overflow-hidden">
-                    <div class="p-4 bg-[#EDE9DF]/55 border-b border-[#E2DCD0] flex items-center justify-between gap-3">
+                <div class="bg-white rounded-2xl border border-[#DCE5E0] shadow-sm overflow-hidden">
+                    <div class="p-4 bg-[#E9EFEA]/60 border-b border-[#DCE5E0] flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">${r.sub}</p>
-                            <h3 class="text-sm font-extrabold text-[#192E23] truncate">${r.titol}</h3>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">${r.sub}</p>
+                            <h3 class="text-sm font-extrabold text-[#132A22] truncate">${r.titol}</h3>
                         </div>
-                        <button onclick="iniciarObjecteRutina(rutinesGenerades[${i}])" class="px-4 py-2 rounded-xl bg-[#192E23] hover:bg-[#2A5A42] text-white text-xs font-bold shrink-0 flex items-center gap-1.5">
+                        <button onclick="iniciarObjecteRutina(rutinesGenerades[${i}])" class="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold shrink-0 flex items-center gap-1.5">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
                             <span>Iniciar</span>
                         </button>
@@ -1022,7 +1515,7 @@
                     <div class="p-3 flex flex-wrap gap-1.5">
                         ${r.passos.map(p => {
                             const ex = EXERCICIS.find(e => e.id === p.id);
-                            return ex ? `<span class="px-2 py-1 rounded-lg text-[11px] font-medium bg-[#F6F4EF] text-[#192E23] border border-[#E2DCD0]">${ex.nom} · <strong>${formatSegons(p.durada)}</strong></span>` : "";
+                            return ex ? `<span class="px-2 py-1 rounded-lg text-[11px] font-medium bg-[#F5F7F6] text-[#132A22] border border-[#DCE5E0]">${ex.nom} · <strong>${formatSegons(p.durada)}</strong></span>` : "";
                         }).join("")}
                     </div>
                 </div>
@@ -1030,7 +1523,7 @@
         }
 
         /* =========================================================================
-           6. TEMPORITZADOR GUIAT (WEB AUDIO API + VIBRACIÓ)
+           6. TEMPORITZADOR GUIAT
            ========================================================================= */
         const RING_CIRCUMFERENCE = 2 * Math.PI * 52;
         let playerRutina = null;
@@ -1082,7 +1575,7 @@
             const btn = document.getElementById("btn-mute");
             btn.innerHTML = soSilenciat
                 ? `<svg class="w-5 h-5 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
-                : `<svg class="w-5 h-5 text-[#7EC49E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+                : `<svg class="w-5 h-5 text-[#2DD4BF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
         }
 
         function iniciarObjecteRutina(rutinaObj) {
@@ -1146,13 +1639,13 @@
             const typeEl = document.getElementById("player-pose-type");
             if (ex.tipus === "Força") {
                 typeEl.textContent = "Força";
-                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B44C26]/30 text-[#F7B79E]";
+                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B91C1C]/35 text-[#FCA5A5]";
             } else if (ex.tipus === "Flux") {
                 typeEl.textContent = "Flux";
-                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#563B8A]/40 text-[#D4C8E8]";
+                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F766E]/45 text-[#99F6E4]";
             } else {
                 typeEl.textContent = "Estirament";
-                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#255D6D]/40 text-[#BCE5F0]";
+                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1D4ED8]/40 text-[#BFDBFE]";
             }
 
             const nextBox = document.getElementById("player-next-box");
@@ -1177,7 +1670,7 @@
             const ratio = Math.max(0, playerSegonsRestants / pas.durada);
             const ring = document.getElementById("timer-ring");
             ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
-            ring.style.stroke = playerSegonsRestants <= 3 ? "#F2A07B" : "#7EC49E";
+            ring.style.stroke = playerSegonsRestants <= 3 ? "#F59E0B" : "#2DD4BF";
 
             document.getElementById("player-time").textContent = formatSegons(playerSegonsRestants);
             document.getElementById("player-status-label").textContent = playerPausat
@@ -1214,9 +1707,9 @@
                 document.getElementById("player-global-bar").style.width = "100%";
                 document.getElementById("player-time").textContent = "00:00";
                 document.getElementById("player-status-label").textContent = "Completada";
-                document.getElementById("player-pose-name").textContent = "Rutina completada!";
-                document.getElementById("player-pose-sanskrit").textContent = "Namasté";
-                document.getElementById("player-pose-desc").textContent = "Has completat totes les postures. Respira profundament uns instants.";
+                document.getElementById("player-pose-name").textContent = "Rutina completada";
+                document.getElementById("player-pose-sanskrit").textContent = "Seqüència finalitzada";
+                document.getElementById("player-pose-desc").textContent = "Has completat totes les postures de la rutina.";
                 if (!manual) {
                     reproduirTo(523.25, 0.25, 0.15);
                     setTimeout(() => reproduirTo(659.25, 0.25, 0.15), 220);
