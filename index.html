@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ioga & Anatomia Master</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #F6F4EF;
+            --surface: #FFFFFF;
+            --surface-soft: #EDE9DF;
+            --forest: #192E23;
+            --emerald: #2A5A42;
+            --sage: #5B7967;
+            --sage-light: #E4EEE8;
+            --stone: #57534E;
+            --stone-light: #78716C;
+            --border: #E2DCD0;
+            --force-bg: #FBECE6;
+            --force-text: #B44C26;
+            --force-border: #F0CFC2;
+            --stretch-bg: #E6EFF2;
+            --stretch-text: #255D6D;
+            --stretch-border: #C2DAE0;
+            --flow-bg: #EEEAF6;
+            --flow-text: #563B8A;
+            --flow-border: #D4C8E8;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--forest);
+            margin: 0;
+            padding-bottom: 88px;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseCount {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .countdown-pulse {
+            animation: pulseCount 0.45s ease-in-out;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Estils SVG per a les il·lustracions minimalistes de postures */
+        .pose-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .pose-stroke {
+            stroke: var(--forest);
+            stroke-width: 3.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+        .pose-stroke-accent {
+            stroke: var(--emerald);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            opacity: 0.78;
+        }
+        .pose-head {
+            fill: var(--forest);
+        }
+        .pose-mat {
+            stroke: #CEC8BA;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+        }
+
+        /* Xips de filtre */
+        .chip {
+            transition: all 0.16s ease;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--stone);
+        }
+        .chip.active {
+            background: var(--forest);
+            border-color: var(--forest);
+            color: #FFFFFF;
+            box-shadow: 0 3px 10px rgba(25, 46, 35, 0.18);
+        }
+        .chip.active .chip-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+        }
+
+        .seg-btn {
+            transition: all 0.16s ease;
+        }
+        .seg-btn.active {
+            background: var(--surface);
+            color: var(--forest);
+            box-shadow: 0 2px 6px rgba(25, 46, 35, 0.08);
+        }
+
+        /* Anell SVG del temporitzador */
+        .timer-ring-circle {
+            transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .safe-bottom {
+            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Capçalera superior -->
+    <header class="sticky top-0 z-30 bg-[#F6F4EF]/92 backdrop-blur-md border-b border-[#E2DCD0]">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-[#192E23] text-[#F6F4EF] flex items-center justify-center shrink-0 shadow-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="5" r="2"/>
+                        <path d="M12 8v5"/>
+                        <path d="M7 11l5 2 5-2"/>
+                        <path d="M5 19.5c2-2.6 4.4-4 7-4s5 1.4 7 4"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#192E23] truncate leading-tight">
+                        Ioga & Anatomia <span class="text-[#2A5A42]">Master</span>
+                    </h1>
+                    <p id="header-subtitle" class="text-[11px] font-medium text-[#78716C] truncate">Enciclopèdia d'àssanes i vinyases</p>
+                </div>
+            </div>
+            <span id="header-total-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E4EEE8] text-[#192E23] shrink-0">0 entrades</span>
+        </div>
+    </header>
+
+    <!-- Contingut principal -->
+    <main class="max-w-5xl mx-auto px-4 pt-4 pb-6">
+
+        <!-- ===============================================================
+             VISTA 1: ENCICLOPÈDIA
+             =============================================================== -->
+        <section id="vista-enciclopedia" class="animate-fade space-y-3.5">
+            <!-- Cercador instantani -->
+            <div class="relative">
+                <svg class="w-4 h-4 text-[#78716C] absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="input-cerca" type="text" placeholder="Cerca per nom, sànscrit, categoria o múscul..." oninput="aplicarFiltres()"
+                    class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-[#E2DCD0] rounded-2xl shadow-sm focus:outline-none focus:border-[#2A5A42] text-[#192E23] placeholder:text-[#9A938A]">
+                <button id="btn-clear-search" onclick="netejarCerca()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#78716C] p-1" aria-label="Netejar cerca">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Xips desplaçables de parts del cos -->
+            <div id="filtres-musculs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4">
+                <!-- Generat dinàmicament -->
+            </div>
+
+            <!-- Filtre per tipus + comptador -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex bg-[#EDE9DF] p-1 rounded-xl border border-[#E2DCD0] overflow-x-auto max-w-full no-scrollbar">
+                    <button class="seg-btn active px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Tots" onclick="seleccionarTipus('Tots')">Tots</button>
+                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Força" onclick="seleccionarTipus('Força')">Força</button>
+                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Estirament" onclick="seleccionarTipus('Estirament')">Estirament</button>
+                    <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#57534E] whitespace-nowrap" data-tipus="Flux" onclick="seleccionarTipus('Flux')">Flux</button>
+                </div>
+                <span class="text-xs font-medium text-[#78716C]"><strong id="comptador-filtrades" class="text-[#192E23]">0</strong> postures</span>
+            </div>
+
+            <!-- Graella de targetes -->
+            <div id="graella-enciclopedia" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-1">
+                <!-- Generat dinàmicament -->
+            </div>
+
+            <!-- Estat buit -->
+            <div id="estat-buit" class="hidden bg-white rounded-2xl border border-[#E2DCD0] p-10 text-center space-y-3">
+                <p class="text-sm font-bold text-[#192E23]">No s'han trobat postures amb aquests filtres</p>
+                <button onclick="netejarFiltres()" class="px-4 py-2 rounded-xl bg-[#192E23] text-white text-xs font-semibold">Reiniciar filtres</button>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             VISTA 2: RUTINES PREDEFINIDES
+             =============================================================== -->
+        <section id="vista-rutines" class="hidden animate-fade space-y-4">
+            <div>
+                <h2 class="text-lg font-extrabold tracking-tight text-[#192E23]">Rutines predefinides</h2>
+                <p class="text-xs text-[#78716C] mt-0.5">Selecciona una seqüència preparada i inicia el temporitzador guiat amb avisos.</p>
+            </div>
+
+            <div id="graella-rutines" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Generat dinàmicament -->
+            </div>
+
+            <div id="detall-rutina" class="bg-white rounded-2xl border border-[#E2DCD0] shadow-sm overflow-hidden">
+                <!-- Generat dinàmicament -->
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             VISTA 3: GENERADOR PERSONALITZAT
+             =============================================================== -->
+        <section id="vista-generador" class="hidden animate-fade space-y-4">
+            <div>
+                <h2 class="text-lg font-extrabold tracking-tight text-[#192E23]">Generador de rutines</h2>
+                <p class="text-xs text-[#78716C] mt-0.5">Configura el temps, les zones i l'enfocament per obtenir 3 propostes a mida.</p>
+            </div>
+
+            <!-- Panell de configuració -->
+            <div class="bg-white rounded-2xl border border-[#E2DCD0] p-4 space-y-4 shadow-sm">
+                <!-- Temps disponible -->
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">Temps disponible</label>
+                    <div id="gen-temps" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                        <!-- 5, 10, 15, 20, 30, 45 min -->
+                    </div>
+                </div>
+
+                <!-- Objectius / Parts del cos -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">Parts del cos (selecció múltiple)</label>
+                        <button onclick="netejarGenMusculs()" class="text-[11px] font-semibold text-[#2A5A42]">Tot el cos</button>
+                    </div>
+                    <div id="gen-musculs" class="flex flex-wrap gap-1.5">
+                        <!-- Generat dinàmicament -->
+                    </div>
+                </div>
+
+                <!-- Enfocament -->
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-[#57534E]">Enfocament</label>
+                    <div id="gen-enfocament" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <!-- Mixt, Força, Estiraments, Vinyasa / Flux -->
+                    </div>
+                </div>
+
+                <button onclick="proposarRutines()" class="w-full py-3 rounded-xl bg-[#192E23] hover:bg-[#2A5A42] active:scale-[0.99] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+                    </svg>
+                    <span>Proposar rutines</span>
+                </button>
+            </div>
+
+            <!-- Resultats: 3 opcions generades -->
+            <div id="gen-resultats" class="space-y-3">
+                <!-- Generat dinàmicament -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Navegació inferior fixa de 3 pestanyes -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E2DCD0] safe-bottom">
+        <div class="max-w-md mx-auto grid grid-cols-3 h-16 px-2">
+            <button id="nav-enciclopedia" onclick="canviarVista('enciclopedia')" class="flex flex-col items-center justify-center gap-1 text-[#192E23] font-bold transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+                <span class="text-[11px]">Enciclopèdia</span>
+            </button>
+            <button id="nav-rutines" onclick="canviarVista('rutines')" class="flex flex-col items-center justify-center gap-1 text-[#9A938A] font-medium transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>
+                </svg>
+                <span class="text-[11px]">Rutines</span>
+            </button>
+            <button id="nav-generador" onclick="canviarVista('generador')" class="flex flex-col items-center justify-center gap-1 text-[#9A938A] font-medium transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+                    <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+                    <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                <span class="text-[11px]">Generador</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL DE DETALL D'ÀSSANA -->
+    <div id="modal-postura" class="hidden fixed inset-0 z-50 bg-[#192E23]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="tancarModal(event)">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-[#E2DCD0] overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto animate-fade" onclick="event.stopPropagation()">
+            <div id="modal-contingut"></div>
+        </div>
+    </div>
+
+    <!-- TEMPORITZADOR GUIAT A PANTALLA COMPLETA -->
+    <div id="player-overlay" class="hidden fixed inset-0 z-[60] bg-[#192E23] text-[#F6F4EF] flex flex-col justify-between overflow-hidden">
+        <!-- Capçalera -->
+        <div class="px-4 pt-4 pb-2 flex items-center justify-between gap-3">
+            <button onclick="tancarPlayer()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Tancar">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="text-center min-w-0 flex-1">
+                <p id="player-rutina-nom" class="text-xs font-semibold uppercase tracking-wider text-[#A6C7B4] truncate">Rutina</p>
+                <p id="player-step-counter" class="text-xs text-white/70 font-medium">1 / 8</p>
+            </div>
+            <button id="btn-mute" onclick="toggleMute()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="Silenciar">
+                <!-- Icona mute/so -->
+            </button>
+        </div>
+
+        <!-- Barra de progrés global -->
+        <div class="px-5">
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="player-global-bar" class="h-full bg-[#7EC49E] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Zona central -->
+        <div class="flex-1 flex flex-col items-center justify-center px-5 py-3 gap-3 overflow-y-auto">
+            <div id="player-pose-visual" class="w-full max-w-[250px] h-[126px] bg-[#F6F4EF] rounded-2xl p-2 shadow-lg flex items-center justify-center overflow-hidden"></div>
+
+            <!-- Anell temporitzador -->
+            <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
+                <svg class="w-full h-full" viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.12)" stroke-width="8" fill="none"/>
+                    <circle id="timer-ring" class="timer-ring-circle" cx="60" cy="60" r="52" stroke="#7EC49E" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="326.72" stroke-dashoffset="0"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="player-time" class="text-4xl font-extrabold tracking-tight tabular-nums leading-none">00:45</span>
+                    <span id="player-status-label" class="text-[11px] font-semibold uppercase tracking-widest text-[#A6C7B4] mt-1.5">En curs</span>
+                </div>
+            </div>
+
+            <!-- Dades postura actual -->
+            <div class="text-center max-w-sm space-y-1">
+                <div class="flex items-center justify-center gap-2">
+                    <span id="player-pose-type" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold">Força</span>
+                    <span id="player-pose-muscles" class="text-[11px] text-white/75 truncate max-w-[210px]"></span>
+                </div>
+                <h3 id="player-pose-name" class="text-xl font-extrabold leading-tight">Nom postura</h3>
+                <p id="player-pose-sanskrit" class="text-xs italic text-[#A6C7B4]">Sànscrit</p>
+                <p id="player-pose-desc" class="text-xs text-white/80 leading-relaxed pt-1 line-clamp-2"></p>
+            </div>
+
+            <!-- Següent postura -->
+            <div id="player-next-box" class="w-full max-w-sm bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#A6C7B4]">Següent postura</p>
+                    <p id="player-next-name" class="text-sm font-semibold truncate">...</p>
+                </div>
+                <span id="player-next-time" class="text-xs font-bold text-white/80 shrink-0">00:45</span>
+            </div>
+        </div>
+
+        <!-- Controls inferiors -->
+        <div class="px-6 pt-3 pb-6 bg-black/15 border-t border-white/10 safe-bottom">
+            <div class="max-w-xs mx-auto flex items-center justify-between gap-4">
+                <button onclick="pasAnterior()" class="w-14 h-14 rounded-full bg-white/10 active:scale-95 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Anterior">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button id="btn-play-pause" onclick="togglePausa()" class="w-20 h-20 rounded-full bg-[#7EC49E] text-[#192E23] shadow-xl active:scale-95 hover:bg-[#91CFAF] flex items-center justify-center transition-all" aria-label="Pausa o Reprèn"></button>
+                <button onclick="pasSeguent(true)" class="w-14 h-14 rounded-full bg-white/10 active:scale-95 hover:bg-white/20 flex items-center justify-center transition-all" aria-label="Següent">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. BASE DE DADES AMPLIADA: 68 ÀSSANES I SEQÜÈNCIES DE VINYASA REALS
+           ========================================================================= */
+        const MUSCULS = [
+            "Tots", "Bíceps", "Tríceps", "Quàdriceps", "Adductors",
+            "Glutis", "Espatlles", "Lumbars", "Core", "Isquiotibials", "Coll/Cervicals"
+        ];
+
+        const EXERCICIS = [
+            // --- VINYASA FLOW & SEQÜÈNCIES ---
+            { id: "surya-a", nom: "Salutació al Sol A", sanscrit: "Sūrya Namaskāra A", categoria: "Vinyasa Flow", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Isquiotibials", "Lumbars"], tipus: "Flux", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "gos-avall", descripcio: "Seqüència fluida de 9 moviments que coordina respiració i moviment per escalfar tot el cos." },
+            { id: "surya-b", nom: "Salutació al Sol B", sanscrit: "Sūrya Namaskāra B", categoria: "Vinyasa Flow", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Tríceps", "Core", "Lumbars"], tipus: "Flux", nivell: "Intermedi", duradaBase: 120, imatge: "", svgKey: "utkatasana", descripcio: "Inclou La Cadira i Guerrer I dins del flux clàssic per augmentar intensitat i resistència." },
+            { id: "chandra-namaskara", nom: "Salutació a la Lluna", sanscrit: "Chandra Namaskāra", categoria: "Vinyasa Flow", muscols: ["Adductors", "Glutis", "Quàdriceps", "Lumbars"], tipus: "Flux", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "skandasana", descripcio: "Seqüència lateral i calmant ideal per al vespre, enfocada en malucs i estiraments suaus." },
+            { id: "vinyasa-transit", nom: "Vinyasa clàssica", sanscrit: "Chaturanga - Urdhva - Adho", categoria: "Vinyasa Flow", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Lumbars"], tipus: "Flux", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "chaturanga", descripcio: "Transició de Planxa baixa a Gos mirant amunt i Gos mirant avall al ritme d'exhalació i inhalació." },
+            { id: "gat-vaca", nom: "Gat-Vaca", sanscrit: "Marjaryasana - Bitilasana", categoria: "Vinyasa Flow", muscols: ["Lumbars", "Core", "Coll/Cervicals", "Espatlles"], tipus: "Flux", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "gat-vaca", descripcio: "Alterna extensió i flexió de la columna a quatre grapes per mobilitzar tota l'esquena i el coll." },
+            { id: "tigre-flux", nom: "Flux del Tigre", sanscrit: "Vyaghrasana Flow", categoria: "Vinyasa Flow", muscols: ["Glutis", "Core", "Lumbars", "Espatlles"], tipus: "Flux", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "gat-vaca", descripcio: "A quatre grapes, porta el genoll al front en expirar i estira la cama enrere obrint el pit en inspirar." },
+            { id: "guerrer-dansari", nom: "Guerrer dansant", sanscrit: "Shakti Flow", categoria: "Vinyasa Flow", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles"], tipus: "Flux", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "guerrer-2", descripcio: "Transició fluida entre Guerrer II, Guerrer invertit i Angle lateral estès." },
+            { id: "ona-esquena", nom: "Ona espinal", sanscrit: "Spinal Roll Flow", categoria: "Vinyasa Flow", muscols: ["Lumbars", "Espatlles", "Core", "Coll/Cervicals"], tipus: "Flux", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "gos-avall", descripcio: "Des del Gos mirant avall, roda vèrtebra a vèrtebra fins a la Planxa alta i torna enrere." },
+
+            // --- HATHA IOGA: POSTURES DE PEU ---
+            { id: "tadasana", nom: "La Muntanya", sanscrit: "Tadasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "guerrer-1", descripcio: "Peus fermament arrelats, cuixes actives, abdomen suau i coronilla projectada cap amunt." },
+            { id: "utkatasana", nom: "La Cadira", sanscrit: "Utkatasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core", "Lumbars"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "utkatasana", descripcio: "Flexiona genolls baixant els malucs amb pes als talons i braços llargs cap al cel." },
+            { id: "parivrtta-utkatasana", nom: "Cadira en torsió", sanscrit: "Parivrtta Utkatasana", categoria: "Torsió", muscols: ["Quàdriceps", "Glutis", "Adductors", "Lumbars", "Core"], tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "utkatasana", descripcio: "Colze oposat a l'exterior del genoll, girant el pit amb la columna llarga." },
+            { id: "virabhadrasana-1", nom: "Guerrer I", sanscrit: "Virabhadrasana I", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Lumbars"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1", descripcio: "Cama davantera a 90°, peu posterior arrelat a 45° i malucs orientats endavant." },
+            { id: "virabhadrasana-2", nom: "Guerrer II", sanscrit: "Virabhadrasana II", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-2", descripcio: "Obertura lateral de malucs, braços horitzontals i mirada decidida sobre la mà davantera." },
+            { id: "viparita-virabhadrasana", nom: "Guerrer invertit", sanscrit: "Viparita Virabhadrasana", categoria: "Extensió", muscols: ["Quàdriceps", "Adductors", "Espatlles", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "guerrer-1", descripcio: "Mantén la flexió del genoll davanter mentre estires el lateral superior enrere." },
+            { id: "parsvakonasana", nom: "Angle lateral estès", sanscrit: "Utthita Parsvakonasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Adductors", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "parsvakonasana", descripcio: "Línia recta des del peu posterior fins a la mà superior passant per sobre l'orella." },
+            { id: "trikonasana", nom: "El Triangle", sanscrit: "Utthita Trikonasana", categoria: "Hatha Ioga", muscols: ["Isquiotibials", "Adductors", "Glutis", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "parsvakonasana", descripcio: "Amb cames estirades, obre el pit lateralment i allarga la columna sense col·lapsar." },
+            { id: "parivrtta-trikonasana", nom: "Triangle en torsió", sanscrit: "Parivrtta Trikonasana", categoria: "Torsió", muscols: ["Isquiotibials", "Glutis", "Lumbars", "Core"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "parsvakonasana", descripcio: "Gira el tronc cap a la cama davantera estirada portant la mà oposada al terra o a un bloc." },
+            { id: "utkata-konasana", nom: "La Deessa", sanscrit: "Utkata Konasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Adductors", "Glutis", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "malasana", descripcio: "Peus a 45° cap enfora, genolls flexionats alineats amb els dits i columna vertical." },
+            { id: "anjaneyasana", nom: "Estocada baixa", sanscrit: "Anjaneyasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "estocada-baixa", descripcio: "Genoll posterior a terra; obre intensament el flexor del maluc i el quàdriceps." },
+            { id: "high-lunge", nom: "Estocada alta", sanscrit: "Ashta Chandrasana", categoria: "Hatha Ioga", muscols: ["Quàdriceps", "Glutis", "Core", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1", descripcio: "Taló posterior elevat i cama activa, desenvolupant equilibri i força de cames." },
+            { id: "skandasana", nom: "Estocada lateral", sanscrit: "Skandasana", categoria: "Hatha Ioga", muscols: ["Adductors", "Isquiotibials", "Quàdriceps", "Glutis"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "skandasana", descripcio: "Flexiona profundament una cama estirant l'altra lateralment per obrir adductors." },
+            { id: "malasana", nom: "La Garlanda", sanscrit: "Malasana", categoria: "Hatha Ioga", muscols: ["Adductors", "Glutis", "Quàdriceps", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "malasana", descripcio: "Esquat profund amb colzes empenyent suavament els genolls cap enfora i pit obert." },
+            { id: "parsvottanasana", nom: "La Piràmide", sanscrit: "Parsvottanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Glutis"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Cames estirades i malucs anivellats; plega el tronc sobre la cama davantera." },
+            { id: "prasarita", nom: "Flexió ampla endavant", sanscrit: "Prasarita Padottanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Adductors", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "angle-obert", descripcio: "Peus ben separats i paral·lels; relaxa el cap i el coll cap a terra." },
+            { id: "uttanasana", nom: "Pinça dreta", sanscrit: "Uttanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Deixa penjar el tronc i el cap per descomprimir les vèrtebres lumbars i cervicals." },
+            { id: "ardha-uttanasana", nom: "Mitja pinça", sanscrit: "Ardha Uttanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 35, imatge: "", svgKey: "pinca", descripcio: "Esquena completament plana paral·lela al terra allargant la coronilla endavant." },
+            { id: "padangusthasana", nom: "Pinça agafant dits", sanscrit: "Padangusthasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Bíceps", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "pinca", descripcio: "Subjecta els dits grossos dels peus i flexiona colzes als costats per aprofundir la flexió." },
+
+            // --- EQUILIBRIS ---
+            { id: "vrksasana", nom: "L'Arbre", sanscrit: "Vṛkṣāsana", categoria: "Equilibri", muscols: ["Quàdriceps", "Glutis", "Adductors", "Core"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "guerrer-1", descripcio: "Planta del peu a la cara interna de la cuixa o panxell, evitant pressionar el genoll." },
+            { id: "garudasana", nom: "L'Àguila", sanscrit: "Garudasana", categoria: "Equilibri", muscols: ["Espatlles", "Tríceps", "Bíceps", "Glutis", "Adductors"], tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "garudasana", descripcio: "Encreua cames i braços mantenint l'estabilitat i obrint l'espai entre les escàpules." },
+            { id: "virabhadrasana-3", nom: "Guerrer III", sanscrit: "Virabhadrasana III", categoria: "Equilibri", muscols: ["Glutis", "Quàdriceps", "Isquiotibials", "Core", "Lumbars"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "guerrer-3", descripcio: "Cos paral·lel a terra formant una T perfecta sobre una cama de suport activa." },
+            { id: "ardha-chandrasana", nom: "Mitja Lluna", sanscrit: "Ardha Chandrasana", categoria: "Equilibri", muscols: ["Glutis", "Quàdriceps", "Adductors", "Core"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "mitja-lluna", descripcio: "Obertura lateral de malucs en equilibri sobre una cama i la mà del mateix costat." },
+            { id: "natarajasana", nom: "El Ballarí", sanscrit: "Natarajasana", categoria: "Equilibri", muscols: ["Quàdriceps", "Glutis", "Espatlles", "Lumbars"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "guerrer-3", descripcio: "Subjecta l'empenya enrere i eleva la cama projectant el pit endavant." },
+            { id: "utthita-hasta", nom: "Mà al dit del peu", sanscrit: "Utthita Hasta Padangusthasana", categoria: "Equilibri", muscols: ["Isquiotibials", "Quàdriceps", "Core", "Bíceps"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "guerrer-3", descripcio: "Estira una cama al davant o lateralment subjectant el dit gros amb la mà." },
+            { id: "bakasana", nom: "El Corb", sanscrit: "Bakasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core"], tipus: "Força", nivell: "Avançat", duradaBase: 30, imatge: "", svgKey: "bakasana", descripcio: "Equilibri sobre mans amb genolls recolzats als braços i mirada cap endavant." },
+            { id: "parsva-bakasana", nom: "Corb lateral", sanscrit: "Parsva Bakasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Adductors"], tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "bakasana", descripcio: "Variant avançada amb torsió del tronc i cames juntes al lateral." },
+            { id: "astavakrasana", nom: "Vuit angles", sanscrit: "Astavakrasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Adductors"], tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "astavakrasana", descripcio: "Equilibri sobre braços amb turmells creuats i cames estirades cap al costat." },
+            { id: "tittibhasana", nom: "La Cuca de llum", sanscrit: "Tittibhasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Isquiotibials", "Adductors"], tipus: "Força", nivell: "Avançat", duradaBase: 25, imatge: "", svgKey: "bakasana", descripcio: "Potent equilibri sobre braços amb les cames estirades al davant." },
+            { id: "lolasana", nom: "El Pèndol", sanscrit: "Lolasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core"], tipus: "Força", nivell: "Avançat", duradaBase: 20, imatge: "", svgKey: "bakasana", descripcio: "Elevació completa del cos creuat sobre les mans empenyent el terra." },
+            { id: "vasisthasana", nom: "Planxa lateral", sanscrit: "Vasisthasana", categoria: "Equilibri", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Glutis"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "vasisthasana", descripcio: "Mantén els malucs alts formant una diagonal neta sobre un braç fort." },
+
+            // --- FORÇA DE BRAÇOS & CORE ---
+            { id: "phalakasana", nom: "Planxa alta", sanscrit: "Phalakasana", categoria: "Hatha Ioga", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core", "Quàdriceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "phalakasana", descripcio: "Alineació total de cap a talons amb canells sota espatlles i abdomen actiu." },
+            { id: "chaturanga", nom: "Planxa baixa", sanscrit: "Chaturanga Dandasana", categoria: "Hatha Ioga", muscols: ["Bíceps", "Tríceps", "Espatlles", "Core"], tipus: "Força", nivell: "Intermedi", duradaBase: 30, imatge: "", svgKey: "chaturanga", descripcio: "Colzes a 90° enganxats a les costelles sense deixar caure les espatlles." },
+            { id: "dolfi-planxa", nom: "Planxa d'avantbraços", sanscrit: "Makara Adho Mukha Svanasana", categoria: "Hatha Ioga", muscols: ["Core", "Espatlles", "Tríceps", "Quàdriceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "dolfi", descripcio: "Isometria profunda per al core i estabilització escapular." },
+            { id: "purvottanasana", nom: "Planxa invertida", sanscrit: "Purvottanasana", categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Lumbars"], tipus: "Força", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "purvottanasana", descripcio: "Eleva malucs amb cames estirades obrint pit i enfortint la cadena posterior." },
+            { id: "ardha-purvottanasana", nom: "Taula invertida", sanscrit: "Ardha Purvottanasana", categoria: "Hatha Ioga", muscols: ["Tríceps", "Espatlles", "Glutis", "Quàdriceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "taula-invertida", descripcio: "Genolls flexionats, empeny amb talons i mans per alinear tronc i cuixes." },
+            { id: "navasana", nom: "El Vaixell", sanscrit: "Navasana", categoria: "Hatha Ioga", muscols: ["Core", "Quàdriceps", "Lumbars"], tipus: "Força", nivell: "Bàsic", duradaBase: 35, imatge: "", svgKey: "navasana", descripcio: "Equilibri sobre isquions formant una V amb el pit ben obert." },
+            { id: "ardha-navasana", nom: "Mitja barca", sanscrit: "Ardha Navasana", categoria: "Hatha Ioga", muscols: ["Core", "Quàdriceps"], tipus: "Força", nivell: "Intermedi", duradaBase: 30, imatge: "", svgKey: "navasana", descripcio: "Zona lumbar prop del terra amb cames i espatlles elevades." },
+
+            // --- INVERSIONS ---
+            { id: "gos-avall", nom: "Gos mirant avall", sanscrit: "Adho Mukha Svanasana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Isquiotibials", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "gos-avall", descripcio: "Semi-inversió bàsica que allarga la columna, descomprimeix el coll i estira cames." },
+            { id: "dolfi", nom: "Postura del Dofí", sanscrit: "Ardha Pincha Mayurasana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Isquiotibials"], tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "dolfi", descripcio: "Excel·lent preparació per a inversions sobre avantbraços, molt exigent per a espatlles." },
+            { id: "sirsasana", nom: "Equilibri sobre el cap", sanscrit: "Śīrṣāsana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Core", "Coll/Cervicals"], tipus: "Força", nivell: "Avançat", duradaBase: 45, imatge: "", svgKey: "dolfi", descripcio: "Reina de les àssanes; requereix avantbraços ferms i abdomen actiu sense carregar el coll." },
+            { id: "pincha", nom: "Ploma del paó", sanscrit: "Pincha Mayurasana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Bíceps", "Core"], tipus: "Força", nivell: "Avançat", duradaBase: 35, imatge: "", svgKey: "dolfi", descripcio: "Inversió sobre avantbraços que desenvolupa gran control i força de la part alta." },
+            { id: "sarvangasana", nom: "La Vela", sanscrit: "Salamba Sarvāngāsana", categoria: "Inversió", muscols: ["Espatlles", "Tríceps", "Coll/Cervicals", "Core"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "pont", descripcio: "Reposant sobre les espatlles amb mans subjectant l'esquena; afavoreix el retorn venós." },
+            { id: "halasana", nom: "L'Arada", sanscrit: "Halasana", categoria: "Inversió", muscols: ["Lumbars", "Coll/Cervicals", "Isquiotibials", "Espatlles"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Des de La Vela, baixa els peus darrere el cap estirant tota la cadena posterior." },
+            { id: "viparita-karani", nom: "Cames a la paret", sanscrit: "Viparita Karani", categoria: "Restauradora", muscols: ["Isquiotibials", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 120, imatge: "", svgKey: "navasana", descripcio: "Inversió restauradora que descansa cames, calma el sistema nerviós i allibera lumbars." },
+
+            // --- EXTENSIONS ENRERE ---
+            { id: "bhujangasana", nom: "La Cobra", sanscrit: "Bhujangasana", categoria: "Extensió", muscols: ["Lumbars", "Espatlles", "Tríceps", "Bíceps"], tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "cobra", descripcio: "Eleva el pit suaument amb la força lumbar mantenint la pelvis a terra." },
+            { id: "urdhva-mukha", nom: "Gos mirant amunt", sanscrit: "Urdhva Mukha Svanasana", categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Lumbars", "Quàdriceps"], tipus: "Força", nivell: "Intermedi", duradaBase: 35, imatge: "", svgKey: "gos-amunt", descripcio: "Braços estirats i cuixes elevades obrint tot el frontal del cos." },
+            { id: "salabhasana", nom: "La Llagosta", sanscrit: "Salabhasana", categoria: "Extensió", muscols: ["Lumbars", "Glutis", "Isquiotibials", "Espatlles"], tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "llagosta", descripcio: "Eleva pit, braços i cames simultàniament enfortint tota l'esquena baixa." },
+            { id: "dhanurasana", nom: "L'Arc", sanscrit: "Dhanurasana", categoria: "Extensió", muscols: ["Quàdriceps", "Lumbars", "Espatlles", "Bíceps"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 40, imatge: "", svgKey: "dhanurasana", descripcio: "Subjecta els turmells i empeny els peus enrere per obrir pit i cuixes." },
+            { id: "ustrasana", nom: "El Camell", sanscrit: "Ustrasana", categoria: "Extensió", muscols: ["Quàdriceps", "Espatlles", "Lumbars", "Core"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "ustrasana", descripcio: "De genolls, mans als talons projectant els malucs endavant." },
+            { id: "setu-bandhasana", nom: "El Pont", sanscrit: "Setu Bandhasana", categoria: "Extensió", muscols: ["Glutis", "Lumbars", "Quàdriceps", "Isquiotibials"], tipus: "Força", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pont", descripcio: "Panxa enlaire, eleva els malucs activant glutis i empenyent els talons." },
+            { id: "urdhva-dhanurasana", nom: "La Roda", sanscrit: "Urdhva Dhanurasana", categoria: "Extensió", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Quàdriceps", "Lumbars"], tipus: "Força", nivell: "Avançat", duradaBase: 30, imatge: "", svgKey: "pont", descripcio: "Extensió profunda completa recolzada en mans i peus formant un arc." },
+            { id: "matsyasana", nom: "El Peix", sanscrit: "Matsyasana", categoria: "Extensió", muscols: ["Coll/Cervicals", "Espatlles", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "cobra", descripcio: "Obre el pit i la gola contrarestant postures de flexió i la Vela." },
+
+            // --- ASSEGUDES, FLEXIONS, TORSIÓ I RESTAURADORES ---
+            { id: "paschimottanasana", nom: "Pinça assegut", sanscrit: "Paschimottanasana", categoria: "Flexió", muscols: ["Isquiotibials", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pinca", descripcio: "Flexiona el tronc des dels malucs mantenint l'esquena llarga." },
+            { id: "janu-sirsasana", nom: "Cap al genoll", sanscrit: "Jānu Śīrṣāsana", categoria: "Flexió", muscols: ["Isquiotibials", "Adductors", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pinca", descripcio: "Una cama estirada i l'altra flexionada amb planta a la cuixa interna." },
+            { id: "baddha-konasana", nom: "La Papallona", sanscrit: "Baddha Konasana", categoria: "Restauradora", muscols: ["Adductors", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "papallona", descripcio: "Plantes dels peus juntes deixant caure els genolls als costats." },
+            { id: "upavistha-konasana", nom: "Angle obert assegut", sanscrit: "Upavistha Konasana", categoria: "Flexió", muscols: ["Adductors", "Isquiotibials", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "angle-obert", descripcio: "Cames en V ben obertes; camina amb les mans endavant mantenint l'esquena llarga." },
+            { id: "gomukhasana", nom: "Cara de vaca", sanscrit: "Gomukhasana", categoria: "Hatha Ioga", muscols: ["Tríceps", "Bíceps", "Espatlles", "Glutis", "Adductors"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 55, imatge: "", svgKey: "gomukhasana", descripcio: "Obre profundament espatlles i tríceps mentre estira la part externa dels malucs." },
+            { id: "kapotasana", nom: "El Colom", sanscrit: "Eka Pada Rajakapotasana", categoria: "Hatha Ioga", muscols: ["Glutis", "Adductors", "Lumbars"], tipus: "Estirament", nivell: "Intermedi", duradaBase: 60, imatge: "", svgKey: "colom", descripcio: "Alliberament profund de glutis, piramidal i flexors del maluc." },
+            { id: "ardha-matsyendrasana", nom: "Mitja torsió espinal", sanscrit: "Ardha Matsyendrāsana", categoria: "Torsió", muscols: ["Lumbars", "Glutis", "Coll/Cervicals", "Espatlles"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "gomukhasana", descripcio: "Torsió asseguda que mobilitza la columna i alleuja tensions lumbars." },
+            { id: "supta-matsyendrasana", nom: "Torsió supina", sanscrit: "Supta Matsyendrāsana", categoria: "Torsió", muscols: ["Lumbars", "Glutis", "Coll/Cervicals", "Espatlles"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pont", descripcio: "Panxa enlaire, deixa caure els genolls a un costat mirant cap a la mà oposada." },
+            { id: "balasana", nom: "Postura del Nen", sanscrit: "Balasana", categoria: "Restauradora", muscols: ["Lumbars", "Espatlles", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "nen", descripcio: "Postura de descans total per descomprimir esquena baixa i calmar la ment." },
+            { id: "anahatasana", nom: "Postura del Cadell", sanscrit: "Anahatasana", categoria: "Restauradora", muscols: ["Espatlles", "Tríceps", "Lumbars", "Coll/Cervicals"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "cadell", descripcio: "Malucs sobre els genolls apropant el pit al terra per obrir espatlles." },
+            { id: "sucirandhrasana", nom: "Forat de l'agulla", sanscrit: "Sucirandhrasana", categoria: "Restauradora", muscols: ["Glutis", "Adductors", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 60, imatge: "", svgKey: "pont", descripcio: "Alternativa suau al Colom per estirar glutis sense carregar els genolls." },
+            { id: "savasana", nom: "Relaxació final", sanscrit: "Śavāsana", categoria: "Restauradora", muscols: ["Coll/Cervicals", "Lumbars"], tipus: "Estirament", nivell: "Bàsic", duradaBase: 90, imatge: "", svgKey: "llagosta", descripcio: "Estirat panxa enlaire, integra els beneficis de la pràctica amb respiració natural." }
+        ];
+
+        /* =========================================================================
+           2. RUTINES PREDEFINIDES (6 grups sol·licitats)
+           ========================================================================= */
+        const RUTINES_PREDEFINIDES = [
+            {
+                id: "bracos",
+                titol: "Braços i Espatlles",
+                etiqueta: "Braços",
+                descripcio: "Potència de bíceps, tríceps, estabilitat escapular i estirament superior.",
+                passos: [
+                    { id: "gat-vaca", durada: 45 },
+                    { id: "gos-avall", durada: 45 },
+                    { id: "phalakasana", durada: 40 },
+                    { id: "chaturanga", durada: 30 },
+                    { id: "dolfi", durada: 45 },
+                    { id: "vasisthasana", durada: 40 },
+                    { id: "purvottanasana", durada: 40 },
+                    { id: "gomukhasana", durada: 50 },
+                    { id: "garudasana", durada: 45 }
+                ]
+            },
+            {
+                id: "cames",
+                titol: "Cames i Malucs",
+                etiqueta: "Cames",
+                descripcio: "Activa quàdriceps, glutis i obertura profunda d'adductors i isquiotibials.",
+                passos: [
+                    { id: "utkatasana", durada: 45 },
+                    { id: "virabhadrasana-1", durada: 45 },
+                    { id: "virabhadrasana-2", durada: 45 },
+                    { id: "parsvakonasana", durada: 45 },
+                    { id: "utkata-konasana", durada: 45 },
+                    { id: "skandasana", durada: 45 },
+                    { id: "anjaneyasana", durada: 50 },
+                    { id: "kapotasana", durada: 60 }
+                ]
+            },
+            {
+                id: "esquena",
+                titol: "Esquena i Lumbars",
+                etiqueta: "Esquena",
+                descripcio: "Descompressió vertebral, enfortiment lumbar i alleujament cervical.",
+                passos: [
+                    { id: "balasana", durada: 60 },
+                    { id: "gat-vaca", durada: 50 },
+                    { id: "anahatasana", durada: 60 },
+                    { id: "bhujangasana", durada: 40 },
+                    { id: "salabhasana", durada: 40 },
+                    { id: "setu-bandhasana", durada: 50 },
+                    { id: "ardha-matsyendrasana", durada: 50 },
+                    { id: "supta-matsyendrasana", durada: 60 }
+                ]
+            },
+            {
+                id: "vinyasa-matinal",
+                titol: "Vinyasa Matinal",
+                etiqueta: "Vinyasa",
+                descripcio: "Seqüència dinàmica per activar la respiració, la circulació i l'energia.",
+                passos: [
+                    { id: "gat-vaca", durada: 45 },
+                    { id: "surya-a", durada: 90 },
+                    { id: "surya-b", durada: 120 },
+                    { id: "vinyasa-transit", durada: 45 },
+                    { id: "guerrer-dansari", durada: 60 },
+                    { id: "trikonasana", durada: 45 },
+                    { id: "savasana", durada: 60 }
+                ]
+            },
+            {
+                id: "estirament-profund",
+                titol: "Estirament Profund",
+                etiqueta: "Estiraments",
+                descripcio: "Sessió pausada per guanyar flexibilitat i calmar el sistema nerviós.",
+                passos: [
+                    { id: "balasana", durada: 60 },
+                    { id: "baddha-konasana", durada: 60 },
+                    { id: "upavistha-konasana", durada: 60 },
+                    { id: "paschimottanasana", durada: 60 },
+                    { id: "janu-sirsasana", durada: 50 },
+                    { id: "sucirandhrasana", durada: 60 },
+                    { id: "viparita-karani", durada: 90 }
+                ]
+            },
+            {
+                id: "forca-total",
+                titol: "Força Total",
+                etiqueta: "Força",
+                descripcio: "Entrenament complet de cos sencer amb equilibris i isometria.",
+                passos: [
+                    { id: "phalakasana", durada: 45 },
+                    { id: "chaturanga", durada: 30 },
+                    { id: "bakasana", durada: 30 },
+                    { id: "virabhadrasana-3", durada: 40 },
+                    { id: "ardha-chandrasana", durada: 40 },
+                    { id: "navasana", durada: 40 },
+                    { id: "setu-bandhasana", durada: 50 },
+                    { id: "salabhasana", durada: 40 }
+                ]
+            }
+        ];
+
+        /* =========================================================================
+           3. IL·LUSTRACIONS SVG MINIMALISTES
+           ========================================================================= */
+        function obtenirSVGPostura(key) {
+            const mat = `<line x1="18" y1="118" x2="222" y2="118" class="pose-mat"/>`;
+            const shapes = {
+                "chaturanga": `${mat}<circle cx="174" cy="90" r="7" class="pose-head"/><path d="M46 114 L106 98 L162 92" class="pose-stroke"/><path d="M148 94 L148 116 M148 94 L132 102" class="pose-stroke"/>`,
+                "phalakasana": `${mat}<circle cx="174" cy="64" r="7" class="pose-head"/><path d="M46 114 L110 88 L164 68" class="pose-stroke"/><path d="M156 72 L156 116" class="pose-stroke"/>`,
+                "bakasana": `${mat}<circle cx="160" cy="58" r="7.5" class="pose-head"/><path d="M126 116 L126 86 L148 70" class="pose-stroke"/><path d="M126 86 L94 76 L80 92" class="pose-stroke"/><path d="M108 68 L94 50 L132 58" class="pose-stroke-accent"/>`,
+                "astavakrasana": `${mat}<circle cx="160" cy="66" r="7.5" class="pose-head"/><path d="M120 116 L120 88 L150 74" class="pose-stroke"/><path d="M120 88 L76 80 M120 96 L82 104" class="pose-stroke-accent"/>`,
+                "vasisthasana": `${mat}<circle cx="148" cy="44" r="7.5" class="pose-head"/><path d="M52 116 L108 80 L140 52" class="pose-stroke"/><path d="M126 64 L126 116 M126 64 L126 22" class="pose-stroke"/>`,
+                "dolfi": `${mat}<circle cx="144" cy="100" r="7" class="pose-head"/><path d="M56 116 L108 48 L142 90 L150 116 L176 116" class="pose-stroke"/>`,
+                "gos-avall": `${mat}<circle cx="148" cy="90" r="7" class="pose-head"/><path d="M56 116 L112 42 L174 116" class="pose-stroke"/><path d="M112 42 L148 86" class="pose-stroke-accent"/>`,
+                "gos-amunt": `${mat}<circle cx="168" cy="44" r="7.5" class="pose-head"/><path d="M46 116 Q112 102 158 58" class="pose-stroke"/><path d="M150 70 L152 116" class="pose-stroke"/>`,
+                "cobra": `${mat}<circle cx="162" cy="54" r="7.5" class="pose-head"/><path d="M46 116 L120 116 Q146 110 156 66" class="pose-stroke"/><path d="M148 86 L154 116" class="pose-stroke"/>`,
+                "purvottanasana": `${mat}<circle cx="172" cy="64" r="7.5" class="pose-head"/><path d="M48 116 L108 84 L162 66" class="pose-stroke"/><path d="M150 70 L158 116" class="pose-stroke"/>`,
+                "taula-invertida": `${mat}<circle cx="166" cy="66" r="7.5" class="pose-head"/><path d="M74 116 L76 80 L148 76 L158 116" class="pose-stroke"/>`,
+                "dhanurasana": `${mat}<circle cx="166" cy="60" r="7" class="pose-head"/><path d="M84 62 Q122 132 160 68" class="pose-stroke"/><path d="M84 62 L146 78" class="pose-stroke-accent"/>`,
+                "ustrasana": `${mat}<circle cx="102" cy="50" r="7.5" class="pose-head"/><path d="M154 116 L116 116 Q128 84 110 58" class="pose-stroke"/><path d="M116 74 L148 114" class="pose-stroke-accent"/>`,
+                "cadell": `${mat}<circle cx="168" cy="106" r="7" class="pose-head"/><path d="M68 116 L74 68 L158 106 L192 114" class="pose-stroke"/>`,
+                "gomukhasana": `${mat}<circle cx="120" cy="42" r="8" class="pose-head"/><path d="M120 52 L120 102 M86 114 Q120 106 154 114" class="pose-stroke"/><path d="M120 62 L98 40 L114 62" class="pose-stroke"/><path d="M120 62 L142 82 L126 88" class="pose-stroke-accent"/>`,
+                "garudasana": `${mat}<circle cx="120" cy="40" r="8" class="pose-head"/><path d="M120 50 L120 102 M88 114 Q120 106 152 114" class="pose-stroke"/><path d="M120 64 L98 72 L124 68 L124 44" class="pose-stroke"/><path d="M120 64 L142 72 L116 68 L116 48" class="pose-stroke-accent"/>`,
+                "utkatasana": `${mat}<circle cx="132" cy="42" r="7.5" class="pose-head"/><path d="M104 116 L106 88 L82 90 L126 52 L154 24" class="pose-stroke"/>`,
+                "guerrer-1": `${mat}<circle cx="122" cy="42" r="7.5" class="pose-head"/><path d="M68 116 L108 72 L148 74 L152 116" class="pose-stroke"/><path d="M114 72 L120 20" class="pose-stroke"/>`,
+                "guerrer-2": `${mat}<circle cx="120" cy="40" r="7.5" class="pose-head"/><path d="M64 116 L108 72 L158 74 L162 116" class="pose-stroke"/><path d="M120 72 L120 50 M72 54 L170 54" class="pose-stroke"/>`,
+                "guerrer-3": `${mat}<circle cx="164" cy="58" r="7.5" class="pose-head"/><path d="M116 116 L116 62 M54 62 L152 62 L188 62" class="pose-stroke"/>`,
+                "mitja-lluna": `${mat}<circle cx="162" cy="54" r="7.5" class="pose-head"/><path d="M112 116 L112 66 M56 66 L150 66 M146 66 L146 116 M146 66 L146 26" class="pose-stroke"/>`,
+                "parsvakonasana": `${mat}<circle cx="146" cy="44" r="7.5" class="pose-head"/><path d="M58 116 L108 76 L152 78 L154 116" class="pose-stroke"/><path d="M108 76 L138 52 L174 24" class="pose-stroke"/><path d="M138 52 L150 76" class="pose-stroke-accent"/>`,
+                "malasana": `${mat}<circle cx="120" cy="48" r="7.5" class="pose-head"/><path d="M120 58 L120 102 M88 116 L94 88 L120 102 L146 88 L152 116" class="pose-stroke"/><path d="M120 66 L96 80 L120 74 L144 80 Z" class="pose-stroke-accent"/>`,
+                "skandasana": `${mat}<circle cx="88" cy="54" r="7.5" class="pose-head"/><path d="M88 64 L88 98 L112 84 L118 116 M88 98 L186 112" class="pose-stroke"/>`,
+                "papallona": `${mat}<circle cx="120" cy="42" r="8" class="pose-head"/><path d="M120 52 L120 98 M120 98 L82 106 L120 116 L158 106 Z" class="pose-stroke"/><path d="M120 66 L98 90 L120 114 M120 66 L142 90 L120 114" class="pose-stroke-accent"/>`,
+                "angle-obert": `${mat}<circle cx="120" cy="58" r="7.5" class="pose-head"/><path d="M120 68 L120 100 M48 112 L120 100 L192 112" class="pose-stroke"/><path d="M120 78 L96 98 M120 78 L144 98" class="pose-stroke-accent"/>`,
+                "estocada-baixa": `${mat}<circle cx="126" cy="38" r="7.5" class="pose-head"/><path d="M58 116 L104 116 L118 82 L152 82 L152 116 M118 82 L130 22" class="pose-stroke"/>`,
+                "colom": `${mat}<circle cx="144" cy="56" r="7.5" class="pose-head"/><path d="M48 116 L118 110 L156 116 M118 110 L138 68 L148 116" class="pose-stroke"/>`,
+                "pont": `${mat}<circle cx="66" cy="108" r="7" class="pose-head"/><path d="M80 112 Q120 62 158 84 L166 116" class="pose-stroke"/><path d="M86 114 L152 114" class="pose-stroke-accent"/>`,
+                "llagosta": `${mat}<circle cx="176" cy="82" r="7" class="pose-head"/><path d="M56 90 Q116 122 166 88" class="pose-stroke"/><path d="M142 96 L98 86" class="pose-stroke-accent"/>`,
+                "navasana": `${mat}<circle cx="88" cy="56" r="7.5" class="pose-head"/><path d="M94 66 L120 112 L166 58" class="pose-stroke"/><path d="M104 82 L152 80" class="pose-stroke-accent"/>`,
+                "nen": `${mat}<circle cx="168" cy="104" r="7" class="pose-head"/><path d="M64 114 L92 86 Q126 78 160 104" class="pose-stroke"/><path d="M144 96 L196 114" class="pose-stroke-accent"/>`,
+                "gat-vaca": `${mat}<circle cx="162" cy="64" r="7" class="pose-head"/><path d="M76 116 L76 80 Q114 54 150 80 L150 116" class="pose-stroke"/><path d="M76 80 Q114 102 150 80" class="pose-stroke-accent"/>`,
+                "pinca": `${mat}<circle cx="144" cy="72" r="7" class="pose-head"/><path d="M68 116 L178 116 M68 116 Q102 64 136 80 L168 110" class="pose-stroke"/>`
+            };
+            return `<svg viewBox="0 0 240 132" class="pose-svg" aria-hidden="true">${shapes[key] || shapes["gos-avall"]}</svg>`;
+        }
+
+        /* =========================================================================
+           4. ESTAT I LÒGICA DE L'ENCICLOPÈDIA I RUTINES
+           ========================================================================= */
+        let musculActiu = "Tots";
+        let tipusActiu = "Tots";
+        let rutinaActivaId = "bracos";
+
+        // Estat del generador
+        const OPCIONS_TEMPS = [5, 10, 15, 20, 30, 45];
+        const OPCIONS_ENFOCAMENT = ["Mixt", "Força", "Estiraments", "Vinyasa / Flux"];
+        let genTemps = 15;
+        let genMusculs = [];
+        let genEnfocament = "Mixt";
+        let rutinesGenerades = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("header-total-badge").textContent = `${EXERCICIS.length} entrades`;
+            renderitzarXipsMusculs();
+            aplicarFiltres();
+            renderitzarRutines();
+            mostrarDetallRutina(rutinaActivaId);
+            inicialitzarGenerador();
+            actualitzarIconaMute();
+        });
+
+        function canviarVista(vista) {
+            const vEnc = document.getElementById("vista-enciclopedia");
+            const vRut = document.getElementById("vista-rutines");
+            const vGen = document.getElementById("vista-generador");
+            const nEnc = document.getElementById("nav-enciclopedia");
+            const nRut = document.getElementById("nav-rutines");
+            const nGen = document.getElementById("nav-generador");
+            const sub = document.getElementById("header-subtitle");
+
+            vEnc.classList.toggle("hidden", vista !== "enciclopedia");
+            vRut.classList.toggle("hidden", vista !== "rutines");
+            vGen.classList.toggle("hidden", vista !== "generador");
+
+            const act = "flex flex-col items-center justify-center gap-1 text-[#192E23] font-bold transition-colors";
+            const inact = "flex flex-col items-center justify-center gap-1 text-[#9A938A] font-medium transition-colors";
+
+            nEnc.className = vista === "enciclopedia" ? act : inact;
+            nRut.className = vista === "rutines" ? act : inact;
+            nGen.className = vista === "generador" ? act : inact;
+
+            if (vista === "enciclopedia") sub.textContent = "Enciclopèdia d'àssanes i vinyases";
+            if (vista === "rutines") sub.textContent = "Seqüències predefinides guiades";
+            if (vista === "generador") sub.textContent = "Crea la teva rutina a mida";
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function badgeTipusHTML(tipus) {
+            if (tipus === "Força") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FBECE6] text-[#B44C26] border border-[#F0CFC2]">Força</span>`;
+            if (tipus === "Flux") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEEAF6] text-[#563B8A] border border-[#D4C8E8]">Flux</span>`;
+            return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E6EFF2] text-[#255D6D] border border-[#C2DAE0]">Estirament</span>`;
+        }
+
+        function renderitzarXipsMusculs() {
+            const cont = document.getElementById("filtres-musculs");
+            cont.innerHTML = MUSCULS.map(m => {
+                const count = m === "Tots" ? EXERCICIS.length : EXERCICIS.filter(e => e.muscols.includes(m)).length;
+                const active = m === musculActiu;
+                return `
+                    <button onclick="seleccionarMuscul('${m}')" class="chip ${active ? 'active' : ''} whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                        <span>${m}</span>
+                        <span class="chip-badge px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#EDE9DF] text-[#57534E]">${count}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function seleccionarMuscul(m) {
+            musculActiu = m;
+            renderitzarXipsMusculs();
+            aplicarFiltres();
+        }
+
+        function seleccionarTipus(t) {
+            tipusActiu = t;
+            document.querySelectorAll(".seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tipus === t));
+            aplicarFiltres();
+        }
+
+        function netejarCerca() {
+            document.getElementById("input-cerca").value = "";
+            aplicarFiltres();
+        }
+
+        function netejarFiltres() {
+            musculActiu = "Tots";
+            tipusActiu = "Tots";
+            document.getElementById("input-cerca").value = "";
+            renderitzarXipsMusculs();
+            seleccionarTipus("Tots");
+        }
+
+        function aplicarFiltres() {
+            const q = document.getElementById("input-cerca").value.trim().toLowerCase();
+            document.getElementById("btn-clear-search").classList.toggle("hidden", !q);
+
+            const list = EXERCICIS.filter(e => {
+                const okM = musculActiu === "Tots" || e.muscols.includes(musculActiu);
+                const okT = tipusActiu === "Tots" || e.tipus === tipusActiu;
+                const okQ = !q ||
+                    e.nom.toLowerCase().includes(q) ||
+                    e.sanscrit.toLowerCase().includes(q) ||
+                    e.categoria.toLowerCase().includes(q) ||
+                    e.muscols.some(m => m.toLowerCase().includes(q));
+                return okM && okT && okQ;
+            });
+
+            document.getElementById("comptador-filtrades").textContent = list.length;
+            const grid = document.getElementById("graella-enciclopedia");
+            const empty = document.getElementById("estat-buit");
+
+            if (!list.length) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+
+            grid.innerHTML = list.map(e => {
+                const visual = e.imatge
+                    ? `<img src="${e.imatge}" alt="${e.nom}" class="w-full h-full object-cover">`
+                    : obtenirSVGPostura(e.svgKey);
+                return `
+                    <article onclick="obrirModal('${e.id}')" class="cursor-pointer bg-white rounded-2xl border border-[#E2DCD0] overflow-hidden shadow-sm hover:shadow-md hover:border-[#2A5A42]/50 transition-all flex flex-col">
+                        <div class="h-28 bg-[#EDE9DF]/65 border-b border-[#E2DCD0] p-2 relative flex items-center justify-center">
+                            <div class="absolute top-2 right-2">${badgeTipusHTML(e.tipus)}</div>
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/85 text-[#57534E] border border-[#E2DCD0]">${e.nivell}</span>
+                            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/85 text-[#192E23] border border-[#E2DCD0]">${e.duradaBase} s</span>
+                            ${visual}
+                        </div>
+                        <div class="p-3.5 flex-1 flex flex-col gap-1.5">
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">${e.categoria}</p>
+                                <h3 class="text-sm font-bold text-[#192E23] leading-snug">${e.nom}</h3>
+                                <p class="text-[11px] italic text-[#78716C] truncate">${e.sanscrit}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-auto pt-1.5">
+                                ${e.muscols.slice(0, 4).map(m => `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#F6F4EF] text-[#57534E] border border-[#E2DCD0]">${m}</span>`).join("")}
+                                ${e.muscols.length > 4 ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#F6F4EF] text-[#78716C]">+${e.muscols.length - 4}</span>` : ""}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function obrirModal(id) {
+            const e = EXERCICIS.find(item => item.id === id);
+            if (!e) return;
+
+            const visual = e.imatge
+                ? `<img src="${e.imatge}" alt="${e.nom}" class="w-full h-52 object-cover">`
+                : `<div class="h-44 p-3 flex items-center justify-center">${obtenirSVGPostura(e.svgKey)}</div>`;
+
+            document.getElementById("modal-contingut").innerHTML = `
+                <div class="bg-[#EDE9DF] border-b border-[#E2DCD0] relative">
+                    <button onclick="document.getElementById('modal-postura').classList.add('hidden')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#192E23] flex items-center justify-center shadow-sm" aria-label="Tancar">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                    </button>
+                    ${visual}
+                </div>
+                <div class="p-5 space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">${e.categoria} · ${e.nivell}</p>
+                            <h3 class="text-lg font-extrabold text-[#192E23]">${e.nom}</h3>
+                            <p class="text-xs italic text-[#78716C]">${e.sanscrit}</p>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                            ${badgeTipusHTML(e.tipus)}
+                            <span class="text-[11px] font-bold text-[#5B7967]">${e.duradaBase} s recomanats</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#78716C] mb-1.5">Zones treballades</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${e.muscols.map(m => `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F6F4EF] text-[#192E23] border border-[#E2DCD0]">${m}</span>`).join("")}
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#78716C] mb-1">Alineació i beneficis</p>
+                        <p class="text-sm text-[#57534E] leading-relaxed">${e.descripcio}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById("modal-postura").classList.remove("hidden");
+        }
+
+        function tancarModal(ev) {
+            if (ev.target.id === "modal-postura") document.getElementById("modal-postura").classList.add("hidden");
+        }
+
+        function formatSegons(s) {
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+        }
+
+        function renderitzarRutines() {
+            const cont = document.getElementById("graella-rutines");
+            cont.innerHTML = RUTINES_PREDEFINIDES.map(r => {
+                const act = r.id === rutinaActivaId;
+                const totalMin = Math.max(1, Math.round(r.passos.reduce((a, p) => a + p.durada, 0) / 60));
+                return `
+                    <button onclick="seleccionarRutina('${r.id}')"
+                        class="text-left p-4 rounded-2xl border transition-all ${act ? 'bg-[#192E23] text-[#F6F4EF] border-[#192E23] shadow-md' : 'bg-white text-[#192E23] border-[#E2DCD0] hover:border-[#2A5A42]'}">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${act ? 'bg-white/15 text-[#A6C7B4]' : 'bg-[#E4EEE8] text-[#192E23]'}">${r.etiqueta}</span>
+                            <span class="text-[11px] font-medium ${act ? 'text-white/75' : 'text-[#78716C]'}">${totalMin} min · ${r.passos.length} passos</span>
+                        </div>
+                        <h3 class="text-sm font-bold">${r.titol}</h3>
+                        <p class="text-xs mt-1 leading-relaxed ${act ? 'text-white/75' : 'text-[#57534E]'}">${r.descripcio}</p>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function seleccionarRutina(id) {
+            rutinaActivaId = id;
+            renderitzarRutines();
+            mostrarDetallRutina(id);
+        }
+
+        function mostrarDetallRutina(id) {
+            const r = RUTINES_PREDEFINIDES.find(x => x.id === id);
+            if (!r) return;
+            const totalS = r.passos.reduce((a, p) => a + p.durada, 0);
+
+            document.getElementById("detall-rutina").innerHTML = `
+                <div class="p-4 bg-[#EDE9DF]/60 border-b border-[#E2DCD0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">Durada total: ${formatSegons(totalS)}</p>
+                        <h3 class="text-base font-extrabold text-[#192E23]">${r.titol}</h3>
+                    </div>
+                    <button onclick="iniciarObjecteRutina(RUTINES_PREDEFINIDES.find(x=>x.id==='${r.id}'))" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#192E23] hover:bg-[#2A5A42] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        <span>Iniciar rutina</span>
+                    </button>
+                </div>
+                <div>
+                    ${r.passos.map((p, idx) => {
+                        const ex = EXERCICIS.find(e => e.id === p.id);
+                        return ex ? `
+                            <div onclick="obrirModal('${ex.id}')" class="cursor-pointer flex items-center gap-3 px-4 py-2.5 border-b border-[#EDE9DF] last:border-b-0 hover:bg-[#F6F4EF]/70">
+                                <span class="w-6 h-6 rounded-full bg-[#EDE9DF] text-[#192E23] text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                                <div class="w-14 h-9 rounded-lg bg-[#EDE9DF]/60 border border-[#E2DCD0] overflow-hidden shrink-0">${obtenirSVGPostura(ex.svgKey)}</div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-sm font-bold text-[#192E23] truncate">${ex.nom}</p>
+                                    <p class="text-[11px] italic text-[#78716C] truncate">${ex.sanscrit}</p>
+                                </div>
+                                <span class="text-xs font-bold text-[#2A5A42] bg-[#E4EEE8] px-2 py-0.5 rounded-full shrink-0">${formatSegons(p.durada)}</span>
+                            </div>
+                        ` : "";
+                    }).join("")}
+                </div>
+            `;
+        }
+
+        /* =========================================================================
+           5. GENERADOR PERSONALITZAT (3 opcions adaptades al temps exacte)
+           ========================================================================= */
+        function inicialitzarGenerador() {
+            renderitzarOpcionsGenerador();
+            proposarRutines();
+        }
+
+        function renderitzarOpcionsGenerador() {
+            document.getElementById("gen-temps").innerHTML = OPCIONS_TEMPS.map(t => `
+                <button onclick="genTemps=${t};renderitzarOpcionsGenerador();"
+                    class="py-2 rounded-xl text-xs font-bold border transition-all ${genTemps === t ? 'bg-[#192E23] text-white border-[#192E23]' : 'bg-[#F6F4EF] text-[#57534E] border-[#E2DCD0]'}">
+                    ${t} min
+                </button>
+            `).join("");
+
+            const llistaMusculs = MUSCULS.filter(m => m !== "Tots");
+            document.getElementById("gen-musculs").innerHTML = llistaMusculs.map(m => {
+                const act = genMusculs.includes(m);
+                return `
+                    <button onclick="toggleGenMuscul('${m}')"
+                        class="chip ${act ? 'active' : ''} px-3 py-1.5 rounded-full text-xs font-semibold">
+                        ${m}
+                    </button>
+                `;
+            }).join("");
+
+            document.getElementById("gen-enfocament").innerHTML = OPCIONS_ENFOCAMENT.map(enf => `
+                <button onclick="genEnfocament='${enf}';renderitzarOpcionsGenerador();"
+                    class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${genEnfocament === enf ? 'bg-[#2A5A42] text-white border-[#2A5A42]' : 'bg-[#F6F4EF] text-[#57534E] border-[#E2DCD0]'}">
+                    ${enf}
+                </button>
+            `).join("");
+        }
+
+        function toggleGenMuscul(m) {
+            if (genMusculs.includes(m)) genMusculs = genMusculs.filter(x => x !== m);
+            else genMusculs.push(m);
+            renderitzarOpcionsGenerador();
+        }
+
+        function netejarGenMusculs() {
+            genMusculs = [];
+            renderitzarOpcionsGenerador();
+        }
+
+        function barrejar(arr) {
+            const c = [...arr];
+            for (let i = c.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [c[i], c[j]] = [c[j], c[i]];
+            }
+            return c;
+        }
+
+        function filtrarCandidatsGenerador() {
+            let cand = EXERCICIS.filter(e => {
+                const okM = genMusculs.length === 0 || e.muscols.some(m => genMusculs.includes(m));
+                let okT = true;
+                if (genEnfocament === "Força") okT = e.tipus === "Força";
+                if (genEnfocament === "Estiraments") okT = e.tipus === "Estirament";
+                if (genEnfocament === "Vinyasa / Flux") okT = e.tipus === "Flux" || e.categoria === "Vinyasa Flow";
+                return okM && okT;
+            });
+            if (cand.length < 4) {
+                // Ampliació suau si la combinació és molt estricta
+                cand = EXERCICIS.filter(e => genMusculs.length === 0 || e.muscols.some(m => genMusculs.includes(m)));
+            }
+            return cand;
+        }
+
+        function ajustarPassosATemps(llista, totalSegons) {
+            const numMax = Math.max(4, Math.min(llista.length, Math.round(totalSegons / 45)));
+            const seleccionats = llista.slice(0, numMax);
+            const sumBase = seleccionats.reduce((a, e) => a + e.duradaBase, 0);
+            const passos = seleccionats.map(e => ({
+                id: e.id,
+                durada: Math.max(20, Math.round((e.duradaBase / sumBase) * totalSegons))
+            }));
+            // Ajust fi de l'últim pas perquè sumi exactament totalSegons
+            const sumActual = passos.reduce((a, p) => a + p.durada, 0);
+            passos[passos.length - 1].durada = Math.max(20, passos[passos.length - 1].durada + (totalSegons - sumActual));
+            return passos;
+        }
+
+        function proposarRutines() {
+            const totalSegons = genTemps * 60;
+            const candidats = filtrarCandidatsGenerador();
+            const nomZones = genMusculs.length ? genMusculs.join(", ") : "Cos sencer";
+
+            const opcio1 = ajustarPassosATemps(barrejar(candidats), totalSegons);
+            const opcio2 = ajustarPassosATemps([...candidats].sort((a, b) => (a.nivell === "Bàsic" ? -1 : 1) - (b.nivell === "Bàsic" ? -1 : 1)), totalSegons);
+            const opcio3 = ajustarPassosATemps([...candidats].reverse(), totalSegons);
+
+            rutinesGenerades = [
+                {
+                    id: "gen-1",
+                    titol: `Proposta 1 · ${genEnfocament}`,
+                    sub: `${genTemps} min · ${nomZones}`,
+                    passos: opcio1
+                },
+                {
+                    id: "gen-2",
+                    titol: `Proposta 2 · Progressiva`,
+                    sub: `${genTemps} min · ${nomZones}`,
+                    passos: opcio2
+                },
+                {
+                    id: "gen-3",
+                    titol: `Proposta 3 · Alternativa`,
+                    sub: `${genTemps} min · ${nomZones}`,
+                    passos: opcio3
+                }
+            ];
+
+            const cont = document.getElementById("gen-resultats");
+            cont.innerHTML = rutinesGenerades.map((r, i) => `
+                <div class="bg-white rounded-2xl border border-[#E2DCD0] shadow-sm overflow-hidden">
+                    <div class="p-4 bg-[#EDE9DF]/55 border-b border-[#E2DCD0] flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#2A5A42]">${r.sub}</p>
+                            <h3 class="text-sm font-extrabold text-[#192E23] truncate">${r.titol}</h3>
+                        </div>
+                        <button onclick="iniciarObjecteRutina(rutinesGenerades[${i}])" class="px-4 py-2 rounded-xl bg-[#192E23] hover:bg-[#2A5A42] text-white text-xs font-bold shrink-0 flex items-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            <span>Iniciar</span>
+                        </button>
+                    </div>
+                    <div class="p-3 flex flex-wrap gap-1.5">
+                        ${r.passos.map(p => {
+                            const ex = EXERCICIS.find(e => e.id === p.id);
+                            return ex ? `<span class="px-2 py-1 rounded-lg text-[11px] font-medium bg-[#F6F4EF] text-[#192E23] border border-[#E2DCD0]">${ex.nom} · <strong>${formatSegons(p.durada)}</strong></span>` : "";
+                        }).join("")}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        /* =========================================================================
+           6. TEMPORITZADOR GUIAT (WEB AUDIO API + VIBRACIÓ)
+           ========================================================================= */
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+        let playerRutina = null;
+        let playerIndex = 0;
+        let playerSegonsRestants = 0;
+        let playerPausat = false;
+        let playerInterval = null;
+        let audioCtx = null;
+        let soSilenciat = false;
+
+        function assegurarAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+        }
+
+        function reproduirTo(freq, duradaSec, volum = 0.14) {
+            if (soSilenciat) return;
+            try {
+                assegurarAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(volum, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duradaSec);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duradaSec);
+            } catch (e) {}
+        }
+
+        function vibrar(patro) {
+            if (navigator.vibrate) {
+                try { navigator.vibrate(patro); } catch (e) {}
+            }
+        }
+
+        function toggleMute() {
+            soSilenciat = !soSilenciat;
+            actualitzarIconaMute();
+        }
+
+        function actualitzarIconaMute() {
+            const btn = document.getElementById("btn-mute");
+            btn.innerHTML = soSilenciat
+                ? `<svg class="w-5 h-5 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+                : `<svg class="w-5 h-5 text-[#7EC49E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+        }
+
+        function iniciarObjecteRutina(rutinaObj) {
+            if (!rutinaObj || !rutinaObj.passos || !rutinaObj.passos.length) return;
+            assegurarAudio();
+            playerRutina = rutinaObj;
+            playerIndex = 0;
+            playerPausat = false;
+            document.getElementById("player-rutina-nom").textContent = rutinaObj.titol;
+            document.getElementById("player-overlay").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+            carregarPas(0);
+            reproduirTo(660, 0.25, 0.16);
+            vibrar(80);
+            arrencarInterval();
+        }
+
+        function tancarPlayer() {
+            clearInterval(playerInterval);
+            playerInterval = null;
+            document.getElementById("player-overlay").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function arrencarInterval() {
+            clearInterval(playerInterval);
+            playerInterval = setInterval(() => {
+                if (playerPausat || !playerRutina) return;
+                playerSegonsRestants -= 1;
+
+                if (playerSegonsRestants > 0 && playerSegonsRestants <= 3) {
+                    reproduirTo(520, 0.14, 0.12);
+                    const el = document.getElementById("player-time");
+                    el.classList.remove("countdown-pulse");
+                    void el.offsetWidth;
+                    el.classList.add("countdown-pulse");
+                }
+
+                if (playerSegonsRestants <= 0) pasSeguent(false);
+                else actualitzarVisualTemporitzador();
+            }, 1000);
+        }
+
+        function carregarPas(index) {
+            const pas = playerRutina.passos[index];
+            const ex = EXERCICIS.find(e => e.id === pas.id);
+            playerIndex = index;
+            playerSegonsRestants = pas.durada;
+
+            document.getElementById("player-step-counter").textContent = `${index + 1} / ${playerRutina.passos.length}`;
+            document.getElementById("player-global-bar").style.width = `${(index / playerRutina.passos.length) * 100}%`;
+            document.getElementById("player-pose-visual").innerHTML = ex.imatge
+                ? `<img src="${ex.imatge}" alt="${ex.nom}" class="w-full h-full object-cover rounded-xl">`
+                : obtenirSVGPostura(ex.svgKey);
+
+            document.getElementById("player-pose-name").textContent = ex.nom;
+            document.getElementById("player-pose-sanskrit").textContent = ex.sanscrit;
+            document.getElementById("player-pose-desc").textContent = ex.descripcio;
+            document.getElementById("player-pose-muscles").textContent = ex.muscols.join(" · ");
+
+            const typeEl = document.getElementById("player-pose-type");
+            if (ex.tipus === "Força") {
+                typeEl.textContent = "Força";
+                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#B44C26]/30 text-[#F7B79E]";
+            } else if (ex.tipus === "Flux") {
+                typeEl.textContent = "Flux";
+                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#563B8A]/40 text-[#D4C8E8]";
+            } else {
+                typeEl.textContent = "Estirament";
+                typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#255D6D]/40 text-[#BCE5F0]";
+            }
+
+            const nextBox = document.getElementById("player-next-box");
+            if (index + 1 < playerRutina.passos.length) {
+                const np = playerRutina.passos[index + 1];
+                const ne = EXERCICIS.find(e => e.id === np.id);
+                nextBox.classList.remove("opacity-50");
+                document.getElementById("player-next-name").textContent = ne.nom;
+                document.getElementById("player-next-time").textContent = formatSegons(np.durada);
+            } else {
+                nextBox.classList.add("opacity-50");
+                document.getElementById("player-next-name").textContent = "Final de la rutina";
+                document.getElementById("player-next-time").textContent = "Fi";
+            }
+
+            actualitzarBotonsPlayPause();
+            actualitzarVisualTemporitzador();
+        }
+
+        function actualitzarVisualTemporitzador() {
+            const pas = playerRutina.passos[playerIndex];
+            const ratio = Math.max(0, playerSegonsRestants / pas.durada);
+            const ring = document.getElementById("timer-ring");
+            ring.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+            ring.style.stroke = playerSegonsRestants <= 3 ? "#F2A07B" : "#7EC49E";
+
+            document.getElementById("player-time").textContent = formatSegons(playerSegonsRestants);
+            document.getElementById("player-status-label").textContent = playerPausat
+                ? "En pausa"
+                : (playerSegonsRestants <= 3 ? "Canvi immin." : "En curs");
+        }
+
+        function togglePausa() {
+            playerPausat = !playerPausat;
+            actualitzarBotonsPlayPause();
+            actualitzarVisualTemporitzador();
+        }
+
+        function actualitzarBotonsPlayPause() {
+            document.getElementById("btn-play-pause").innerHTML = playerPausat
+                ? `<svg class="w-8 h-8 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
+                : `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+        }
+
+        function pasAnterior() {
+            if (!playerRutina) return;
+            carregarPas(Math.max(0, playerIndex - 1));
+            reproduirTo(440, 0.16, 0.12);
+        }
+
+        function pasSeguent(manual) {
+            if (!playerRutina) return;
+            if (playerIndex + 1 < playerRutina.passos.length) {
+                carregarPas(playerIndex + 1);
+                reproduirTo(784, 0.3, 0.16);
+                vibrar([100, 60, 100]);
+            } else {
+                clearInterval(playerInterval);
+                document.getElementById("player-global-bar").style.width = "100%";
+                document.getElementById("player-time").textContent = "00:00";
+                document.getElementById("player-status-label").textContent = "Completada";
+                document.getElementById("player-pose-name").textContent = "Rutina completada!";
+                document.getElementById("player-pose-sanskrit").textContent = "Namasté";
+                document.getElementById("player-pose-desc").textContent = "Has completat totes les postures. Respira profundament uns instants.";
+                if (!manual) {
+                    reproduirTo(523.25, 0.25, 0.15);
+                    setTimeout(() => reproduirTo(659.25, 0.25, 0.15), 220);
+                    setTimeout(() => reproduirTo(783.99, 0.45, 0.16), 440);
+                    vibrar([150, 80, 150, 80, 250]);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
