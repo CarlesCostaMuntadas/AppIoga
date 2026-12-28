@@ -201,6 +201,13 @@
                 </button>
             </div>
 
+            <!-- Criteri de modalitat: Tot / Només ioga / Només gomes elàstiques -->
+            <div class="inline-flex bg-[#E9EFEA] p-1 rounded-xl border border-[#DCE5E0] flex-wrap">
+                <button class="seg-btn active px-3 py-1.5 rounded-lg text-xs font-semibold text-[#525E58]" data-modalitat="Tot" onclick="seleccionarModalitat('Tot')">Tot</button>
+                <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#525E58]" data-modalitat="Ioga" onclick="seleccionarModalitat('Ioga')">Només ioga</button>
+                <button class="seg-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-[#525E58]" data-modalitat="Gomes" onclick="seleccionarModalitat('Gomes')">Només gomes elàstiques</button>
+            </div>
+
             <!-- Barra de filtres per parts del cos: embolcall complet en mòbil i escriptori per no retallar cap botó -->
             <div id="filtres-musculs" class="flex flex-wrap items-center gap-2">
                 <!-- Generat dinàmicament -->
@@ -275,10 +282,18 @@
 
             <!-- Panell de configuració -->
             <div class="bg-white rounded-2xl border border-[#DCE5E0] p-4 space-y-4 shadow-sm">
+                <!-- Modalitat -->
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-[#525E58]">Modalitat</label>
+                    <div id="gen-modalitat" class="grid grid-cols-3 gap-2">
+                        <!-- Generat dinàmicament -->
+                    </div>
+                </div>
+
                 <!-- Temps disponible -->
                 <div class="space-y-2">
                     <label class="text-[11px] font-bold uppercase tracking-wider text-[#525E58]">Temps disponible</label>
-                    <div id="gen-temps" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                    <div id="gen-temps" class="grid grid-cols-3 sm:grid-cols-7 gap-2">
                         <!-- Generat dinàmicament -->
                     </div>
                 </div>
@@ -313,13 +328,6 @@
                     </div>
                     <input id="slider-intensitat-gen" type="range" min="0" max="100" step="1" value="50" class="intensity-slider" oninput="actualitzarIntensitat(this.value)">
                 </div>
-
-                <button onclick="proposarRutines()" class="w-full py-3 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] active:scale-[0.99] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
-                    </svg>
-                    <span>Proposar rutines</span>
-                </button>
             </div>
 
             <!-- Resultats: 3 opcions generades -->
@@ -329,6 +337,11 @@
         </section>
 
     </main>
+
+    <!-- Peu de pàgina -->
+    <footer class="max-w-6xl mx-auto px-4 pb-6 text-center text-xs text-[#73827B]">
+        <a href="https://www.carlescosta.cat/" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0D9488] hover:underline">Carles Costa i Muntadas</a> · Ioga &amp; Anatomia Master
+    </footer>
 
     <!-- Barra de navegació inferior fixa (amb icones SVG netes, sense emojis) -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#DCE5E0] safe-bottom shadow-[0_-4px_16px_rgba(19,42,34,0.05)]">
@@ -441,7 +454,7 @@
 
     <script>
         /* =========================================================================
-           1. ENCICLOPÈDIA D'ÀSSANES I SEQÜÈNCIES DE VINYASA
+           1. ENCICLOPÈDIA D'ÀSSANES, VINYASA I GOMES ELÀSTIQUES
            ========================================================================= */
         const MUSCULS = [
             "Tots", "Bíceps", "Tríceps", "Quàdriceps", "Adductors",
@@ -1046,6 +1059,168 @@
                 descripcio: "Repòs conscient panxa enlaire amb les cames i els braços separats per integrar la sessió.",
                 alineacio: "Deixa que els peus caiguin cap enfora i suavitza la mandíbula, les espatlles i l'abdomen.",
                 beneficis: "Afavoreix la recuperació muscular i la calma del sistema nerviós al final de la pràctica."
+            },
+
+            // --- GOMES ELÀSTIQUES (BANDES DE RESISTÈNCIA) ---
+            {
+                id: "goma-curl-biceps", nom: "Curl de bíceps amb goma", sanscrit: "Biceps Curl · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Bíceps", "Espatlles"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-bracos",
+                descripcio: "Treball de força i recuperació del bíceps trepitjant la goma i flexionant els colzes amb control.",
+                alineacio: "Mantén els colzes enganxats al tronc i evita balancejar l'esquena baixa en pujar.",
+                beneficis: "Enforteix els bíceps amb tensió progressiva i afavoreix el control articular del colze."
+            },
+            {
+                id: "goma-curl-martell", nom: "Curl martell amb goma", sanscrit: "Hammer Curl · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Bíceps", "Espatlles"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-bracos",
+                descripcio: "Flexió de colzes amb els palmells encarats per treballar el braquial, el bíceps i l'avantbraç.",
+                alineacio: "Conserva les espatlles relaxades i reté el descens de la goma sense deixar que estiri de cop.",
+                beneficis: "Desenvolupa força funcional del braç i estabilitat en la pràctica i la recuperació."
+            },
+            {
+                id: "goma-extensio-triceps", nom: "Extensió de tríceps sobre el cap", sanscrit: "Overhead Triceps Extension · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Tríceps", "Espatlles", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-bracos",
+                descripcio: "Extensió de colzes per sobre del cap vencent la resistència de la goma per treballar els tríceps.",
+                alineacio: "Mantén els colzes apuntant endavant i activa l'abdomen per no arquejar les lumbars.",
+                beneficis: "Enforteix els tríceps i treballa l'estabilitat de l'espatlla en elevació."
+            },
+            {
+                id: "goma-kickback-triceps", nom: "Extensió posterior de tríceps", sanscrit: "Triceps Kickback · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Tríceps", "Espatlles", "Lumbars"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 40, imatge: "", svgKey: "goma-rem",
+                descripcio: "Amb el tronc inclinat endavant i l'esquena plana, estén els colzes cap enrere contra la goma.",
+                alineacio: "Fixa la posició de les espatlles i mou només els avantbraços fins a estendre el colze.",
+                beneficis: "Aïlla el tríceps de manera segura, útil tant per a força com per a recuperació."
+            },
+            {
+                id: "goma-press-espatlles", nom: "Press d'espatlles amb goma", sanscrit: "Shoulder Press · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Espatlles", "Tríceps", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-bracos",
+                descripcio: "Empeny la goma verticalment cap amunt per enfortir els deltoides i els tríceps.",
+                alineacio: "Mantén les costelles recollides i evita empènyer la zona lumbar endavant.",
+                beneficis: "Millora la força d'empenta vertical i l'estabilitat de les espatlles."
+            },
+            {
+                id: "goma-pull-apart", nom: "Obertura frontal d'espatlles", sanscrit: "Band Pull-Apart",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Espatlles", "Cervical/Coll", "Tríceps"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-pull",
+                descripcio: "Separa la goma davant del pit obrint els braços i aproximant suaument les escàpules.",
+                alineacio: "Evita que les espatlles pugin cap a les orelles i mantén el control en tornar al centre.",
+                beneficis: "Reforça la musculatura escapular posterior i compensa la tensió postural d'espatlles i coll."
+            },
+            {
+                id: "goma-rotacio-externa", nom: "Rotació externa d'espatlla", sanscrit: "External Rotation · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Espatlles", "Bíceps"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-pull",
+                descripcio: "Amb els colzes a 90° prop del cos, gira els avantbraços cap enfora contra una tensió moderada.",
+                alineacio: "Mantén els colzes enganxats a les costelles i els canells neutres durant tot el recorregut.",
+                beneficis: "Exercici clàssic per a la recuperació i l'estabilitat dels rotadors de l'espatlla."
+            },
+            {
+                id: "goma-rem-assegut", nom: "Rem assegut amb goma", sanscrit: "Seated Row · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Bíceps", "Espatlles", "Lumbars", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "goma-rem",
+                descripcio: "Assegut amb cames esteses i la goma als peus, estira els colzes enrere apropant les escàpules.",
+                alineacio: "Allarga la columna i mantén el pit obert sense arrodonir la zona lumbar.",
+                beneficis: "Enforteix l'esquena alta, els bíceps i la musculatura postural."
+            },
+            {
+                id: "goma-glute-bridge", nom: "Pont de glutis amb banda", sanscrit: "Banded Glute Bridge",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Isquiotibials", "Lumbars", "Adductors"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "pont",
+                descripcio: "Panxa enlaire amb la banda circular sobre les cuixes o genolls, eleva la pelvis activant els glutis.",
+                alineacio: "Fes una lleugera tensió dels genolls cap enfora contra la banda i evita forçar les lumbars.",
+                beneficis: "Activa glutis i isquiotibials i afavoreix l'estabilitat de la pelvis i els genolls."
+            },
+            {
+                id: "goma-pont-una-cama", nom: "Pont a una cama amb banda", sanscrit: "Single-Leg Banded Bridge",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Isquiotibials", "Lumbars", "Core/Abdominals"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 45, imatge: "", svgKey: "pont",
+                descripcio: "Elevació de maluc panxa enlaire amb la banda a les cuixes i una cama estesa o elevada.",
+                alineacio: "Mantén la pelvis anivellada sense deixar caure un costat respecte l'altre.",
+                beneficis: "Treball unilateral intens de glutis i isquiotibials i millora el control pèlvic."
+            },
+            {
+                id: "goma-elevacio-maluc-suport", nom: "Elevació de maluc amb càrrega i banda", sanscrit: "Banded Hip Thrust",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Isquiotibials", "Quàdriceps", "Core/Abdominals"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 50, imatge: "", svgKey: "pont",
+                descripcio: "Amb l'esquena recolzada en un banc o suport i la banda sobre les cuixes, estén el maluc cap amunt.",
+                alineacio: "Mantén l'abdomen ferm al final de l'extensió i fes tensió cap enfora amb els genolls.",
+                beneficis: "Desenvolupa força i extensió del maluc i dels glutis."
+            },
+            {
+                id: "goma-clamshell", nom: "Obertura de maluc lateral (Ostra)", sanscrit: "Banded Clamshell",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Adductors"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-cames",
+                descripcio: "Estirat de costat amb els genolls flexionats i la banda a les cuixes, separa el genoll superior.",
+                alineacio: "Mantén els peus junts i evita que la pelvis roti cap enrere en obrir el genoll.",
+                beneficis: "Enforteix el gluti mitjà, clau per a la recuperació i l'estabilitat de maluc i genoll."
+            },
+            {
+                id: "goma-abduccio-lateral", nom: "Abducció lateral de cama amb banda", sanscrit: "Side-Lying Leg Abduction · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Adductors", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-cames",
+                descripcio: "Estirat de costat amb la banda al voltant de les cames o turmells, eleva la cama superior estesa.",
+                alineacio: "Conserva el tronc estable sense inclinar la pelvis i controla el descens lent.",
+                beneficis: "Reforça la musculatura abductora i el gluti mitjà amb baix impacte."
+            },
+            {
+                id: "goma-extensio-cama-supina", nom: "Elevació de cama panxa enlaire amb banda", sanscrit: "Supine Leg Raise · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Isquiotibials", "Quàdriceps", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-cames",
+                descripcio: "Panxa enlaire amb la banda col·locada als turmells o cames, eleva i controla la cama contra la resistència.",
+                alineacio: "Mantén la zona lumbar còmoda a terra i activa l'abdomen durant el moviment.",
+                beneficis: "Treballa el control de cames i core i afavoreix la mobilitat articular."
+            },
+            {
+                id: "goma-extensio-cama-prona", nom: "Extensió de cama panxa avall amb banda", sanscrit: "Prone Hip Extension · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Isquiotibials", "Lumbars"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "llagosta",
+                descripcio: "Panxa avall amb la banda als turmells o cuixes, eleva una cama cap amunt activant el gluti.",
+                alineacio: "Mantén la pelvis enganxada a terra i evita forçar una hiperextensió lumbar.",
+                beneficis: "Activa el gluti major i els isquiotibials de manera controlada."
+            },
+            {
+                id: "goma-kickback-quadrupedia", nom: "Puntada posterior a quatre grapes amb banda", sanscrit: "Quadruped Kickback · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Isquiotibials", "Core/Abdominals", "Lumbars"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "gat-vaca",
+                descripcio: "A quatre grapes amb la banda als genolls o turmells, estén una cama enrere i amunt.",
+                alineacio: "Mantén l'esquena neutra i l'abdomen actiu perquè la zona lumbar no s'arquee en excés.",
+                beneficis: "Enforteix el gluti i treballa l'estabilitat del tronc i de les espatlles."
+            },
+            {
+                id: "goma-squat", nom: "Esquat amb banda elàstica", sanscrit: "Banded Squat",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Quàdriceps", "Glutis", "Adductors", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "utkatasana",
+                descripcio: "Flexió de cames amb la banda al voltant de les cuixes o genolls, empenyent suaument cap enfora.",
+                alineacio: "Alinea genolls i peus i mantén el tronc erguit dins del teu rang còmode.",
+                beneficis: "Enforteix quàdriceps, glutis i estabilitzadors laterals del maluc i del genoll."
+            },
+            {
+                id: "goma-passada-lateral", nom: "Passos laterals amb banda", sanscrit: "Lateral Band Walk",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Glutis", "Quàdriceps", "Adductors"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 50, imatge: "", svgKey: "goma-cames",
+                descripcio: "En lleugera semiflexió de genolls amb la banda a les cames o turmells, desplaça't lateralment pas a pas.",
+                alineacio: "Conserva una tensió constant a la banda i evita ajuntar els peus del tot a cada pas.",
+                beneficis: "Activa el gluti mitjà i els abductors i millora l'estabilitat lateral de cames."
+            },
+            {
+                id: "goma-adduccio", nom: "Adducció de cames amb banda", sanscrit: "Hip Adduction · Banda",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Adductors", "Core/Abdominals"],
+                tipus: "Força", nivell: "Bàsic", duradaBase: 45, imatge: "", svgKey: "goma-cames",
+                descripcio: "Apropa la cama cap a la línia mitjana vencent la resistència de la banda per treballar els adductors.",
+                alineacio: "Mou la cama amb control i evita compensar inclinant el tronc cap als costats.",
+                beneficis: "Enforteix de forma específica els adductors i millora l'estabilitat pèlvica."
+            },
+            {
+                id: "goma-deadlift", nom: "Pes mort romanès amb goma", sanscrit: "Banded Romanian Deadlift",
+                categoria: "Gomes elàstiques", modalitat: "Gomes", muscols: ["Isquiotibials", "Glutis", "Lumbars", "Core/Abdominals"],
+                tipus: "Força", nivell: "Intermedi", duradaBase: 50, imatge: "", svgKey: "pinca",
+                descripcio: "Trepitjant la banda, porta els malucs enrere inclinant el tronc amb l'esquena plana i retorna endavant.",
+                alineacio: "Mantén la columna neutra i la sensació d'allargament als isquiotibials sense arrodonir les lumbars.",
+                beneficis: "Enforteix isquiotibials, glutis i musculatura extensora de l'esquena."
             }
         ];
 
@@ -1147,6 +1322,38 @@
                     { id: "setu-bandhasana", durada: 50 },
                     { id: "salabhasana", durada: 40 }
                 ]
+            },
+            {
+                id: "gomes-superior",
+                titol: "Gomes: Braços i Espatlles",
+                etiqueta: "Gomes",
+                descripcio: "Força i recuperació de bíceps, tríceps, espatlles i postura escapular amb banda.",
+                passos: [
+                    { id: "goma-pull-apart", durada: 45 },
+                    { id: "goma-rotacio-externa", durada: 45 },
+                    { id: "goma-curl-biceps", durada: 45 },
+                    { id: "goma-extensio-triceps", durada: 45 },
+                    { id: "goma-rem-assegut", durada: 50 },
+                    { id: "goma-press-espatlles", durada: 45 },
+                    { id: "goma-curl-martell", durada: 45 },
+                    { id: "goma-kickback-triceps", durada: 40 }
+                ]
+            },
+            {
+                id: "gomes-inferior",
+                titol: "Gomes: Cames i Glutis",
+                etiqueta: "Gomes",
+                descripcio: "Enfortiment de quàdriceps, glutis, adductors i isquiotibials amb banda elàstica.",
+                passos: [
+                    { id: "goma-glute-bridge", durada: 50 },
+                    { id: "goma-clamshell", durada: 45 },
+                    { id: "goma-squat", durada: 50 },
+                    { id: "goma-passada-lateral", durada: 50 },
+                    { id: "goma-abduccio-lateral", durada: 45 },
+                    { id: "goma-adduccio", durada: 45 },
+                    { id: "goma-deadlift", durada: 50 },
+                    { id: "goma-pont-una-cama", durada: 45 }
+                ]
             }
         ];
 
@@ -1189,7 +1396,11 @@
                 "navasana": `${mat}<circle cx="88" cy="56" r="7.5" class="pose-head"/><path d="M94 66 L120 112 L166 58" class="pose-stroke"/><path d="M104 82 L152 80" class="pose-stroke-accent"/>`,
                 "nen": `${mat}<circle cx="168" cy="104" r="7" class="pose-head"/><path d="M64 114 L92 86 Q126 78 160 104" class="pose-stroke"/><path d="M144 96 L196 114" class="pose-stroke-accent"/>`,
                 "gat-vaca": `${mat}<circle cx="162" cy="64" r="7" class="pose-head"/><path d="M76 116 L76 80 Q114 54 150 80 L150 116" class="pose-stroke"/><path d="M76 80 Q114 102 150 80" class="pose-stroke-accent"/>`,
-                "pinca": `${mat}<circle cx="144" cy="72" r="7" class="pose-head"/><path d="M68 116 L178 116 M68 116 Q102 64 136 80 L168 110" class="pose-stroke"/>`
+                "pinca": `${mat}<circle cx="144" cy="72" r="7" class="pose-head"/><path d="M68 116 L178 116 M68 116 Q102 64 136 80 L168 110" class="pose-stroke"/>`,
+                "goma-bracos": `${mat}<circle cx="120" cy="30" r="7.5" class="pose-head"/><path d="M120 38 L120 82 L106 116 M120 82 L134 116" class="pose-stroke"/><path d="M120 48 L96 62 L92 42 M120 48 L144 62 L148 42" class="pose-stroke"/><path d="M92 42 L106 116 M148 42 L134 116" class="pose-stroke-accent"/>`,
+                "goma-pull": `${mat}<circle cx="120" cy="34" r="7.5" class="pose-head"/><path d="M120 42 L120 86 L104 116 M120 86 L136 116" class="pose-stroke"/><path d="M120 52 L74 52 M120 52 L166 52" class="pose-stroke"/><path d="M74 56 L166 56" class="pose-stroke-accent"/>`,
+                "goma-rem": `${mat}<circle cx="148" cy="48" r="7.5" class="pose-head"/><path d="M66 114 L126 114 L142 58" class="pose-stroke"/><path d="M138 72 L156 86 L124 90" class="pose-stroke"/><path d="M66 114 L124 90" class="pose-stroke-accent"/>`,
+                "goma-cames": `${mat}<circle cx="120" cy="34" r="7.5" class="pose-head"/><path d="M120 42 L120 76 L96 116 M120 76 L144 116" class="pose-stroke"/><path d="M102 98 L138 98" class="pose-stroke-accent"/>`
             };
             return `<svg viewBox="0 0 240 132" class="pose-svg" aria-hidden="true">${shapes[key] || shapes["gos-avall"]}</svg>`;
         }
@@ -1198,17 +1409,34 @@
            4. ESTAT I LÒGICA DE L'ENCICLOPÈDIA I RUTINES
            ========================================================================= */
         const GAP_TRANSICIO_SEGONS = 5;
+        let modalitatActiva = "Tot"; // "Tot" | "Ioga" | "Gomes"
         let musculActiu = "Tots";
         let tipusActiu = "Tots";
         let rutinaActivaId = "bracos";
         let intensitatGlobal = 50;
 
-        const OPCIONS_TEMPS = [5, 10, 15, 20, 30, 45];
+        const OPCIONS_MODALITAT = [
+            { value: "Tot", label: "Tot" },
+            { value: "Ioga", label: "Només ioga" },
+            { value: "Gomes", label: "Només gomes elàstiques" }
+        ];
+        const OPCIONS_TEMPS = [5, 10, 15, 20, 30, 45, 60];
         const OPCIONS_ENFOCAMENT = ["Mixt", "Força", "Estiraments", "Flux"];
+        let genModalitat = "Tot";
         let genTemps = 15;
-        let genMusculs = [];
+        let genMusculs = MUSCULS.filter(m => m !== "Tots");
         let genEnfocament = "Mixt";
         let rutinesGenerades = [];
+
+        function esExerciciGoma(ex) {
+            return ex.modalitat === "Gomes" || ex.categoria === "Gomes elàstiques";
+        }
+
+        function compleixModalitat(ex, modalitat) {
+            if (modalitat === "Ioga") return !esExerciciGoma(ex);
+            if (modalitat === "Gomes") return esExerciciGoma(ex);
+            return true;
+        }
 
         function obtenirEtiquetaIntensitat(val) {
             if (val <= 25) return "Suau";
@@ -1251,7 +1479,7 @@
             renderitzarRutines();
             mostrarDetallRutina(rutinaActivaId);
             if (rutinesGenerades.length > 0) {
-                proposarRutines();
+                renderitzarRutinesGenerades();
             }
         }
 
@@ -1298,10 +1526,18 @@
             return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">Estirament</span>`;
         }
 
+        function seleccionarModalitat(m) {
+            modalitatActiva = m;
+            document.querySelectorAll("[data-modalitat]").forEach(btn => btn.classList.toggle("active", btn.dataset.modalitat === m));
+            renderitzarXipsMusculs();
+            aplicarFiltres();
+        }
+
         function renderitzarXipsMusculs() {
+            const base = EXERCICIS.filter(e => compleixModalitat(e, modalitatActiva));
             const cont = document.getElementById("filtres-musculs");
             cont.innerHTML = MUSCULS.map(m => {
-                const count = m === "Tots" ? EXERCICIS.length : EXERCICIS.filter(e => e.muscols.includes(m)).length;
+                const count = m === "Tots" ? base.length : base.filter(e => e.muscols.includes(m)).length;
                 const active = m === musculActiu;
                 return `
                     <button onclick="seleccionarMuscul('${m}')" class="chip ${active ? 'active' : ''} shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5">
@@ -1320,7 +1556,7 @@
 
         function seleccionarTipus(t) {
             tipusActiu = t;
-            document.querySelectorAll(".seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tipus === t));
+            document.querySelectorAll("[data-tipus]").forEach(btn => btn.classList.toggle("active", btn.dataset.tipus === t));
             aplicarFiltres();
         }
 
@@ -1330,9 +1566,11 @@
         }
 
         function netejarFiltres() {
+            modalitatActiva = "Tot";
             musculActiu = "Tots";
             tipusActiu = "Tots";
             document.getElementById("input-cerca").value = "";
+            document.querySelectorAll("[data-modalitat]").forEach(btn => btn.classList.toggle("active", btn.dataset.modalitat === "Tot"));
             renderitzarXipsMusculs();
             seleccionarTipus("Tots");
         }
@@ -1342,6 +1580,7 @@
             document.getElementById("btn-clear-search").classList.toggle("hidden", !q);
 
             const list = EXERCICIS.filter(e => {
+                const okMod = compleixModalitat(e, modalitatActiva);
                 const okM = musculActiu === "Tots" || e.muscols.includes(musculActiu);
                 const okT = tipusActiu === "Tots" || e.tipus === tipusActiu;
                 const okQ = !q ||
@@ -1349,7 +1588,7 @@
                     e.sanscrit.toLowerCase().includes(q) ||
                     e.categoria.toLowerCase().includes(q) ||
                     e.muscols.some(m => m.toLowerCase().includes(q));
-                return okM && okT && okQ;
+                return okMod && okM && okT && okQ;
             });
 
             document.getElementById("comptador-filtrades").textContent = list.length;
@@ -1547,8 +1786,15 @@
         }
 
         function renderitzarOpcionsGenerador() {
+            document.getElementById("gen-modalitat").innerHTML = OPCIONS_MODALITAT.map(op => `
+                <button onclick="genModalitat='${op.value}';renderitzarOpcionsGenerador();proposarRutines();"
+                    class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${genModalitat === op.value ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-[#F5F7F6] text-[#525E58] border-[#DCE5E0]'}">
+                    ${op.label}
+                </button>
+            `).join("");
+
             document.getElementById("gen-temps").innerHTML = OPCIONS_TEMPS.map(t => `
-                <button onclick="genTemps=${t};renderitzarOpcionsGenerador();"
+                <button onclick="genTemps=${t};renderitzarOpcionsGenerador();proposarRutines();"
                     class="py-2 rounded-xl text-xs font-bold border transition-all ${genTemps === t ? 'bg-[#0D9488] text-white border-[#0D9488]' : 'bg-[#F5F7F6] text-[#525E58] border-[#DCE5E0]'}">
                     ${t} min
                 </button>
@@ -1566,7 +1812,7 @@
             }).join("");
 
             document.getElementById("gen-enfocament").innerHTML = OPCIONS_ENFOCAMENT.map(enf => `
-                <button onclick="genEnfocament='${enf}';renderitzarOpcionsGenerador();"
+                <button onclick="genEnfocament='${enf}';renderitzarOpcionsGenerador();proposarRutines();"
                     class="py-2 px-2 rounded-xl text-xs font-bold border transition-all ${genEnfocament === enf ? 'bg-[#132A22] text-white border-[#132A22]' : 'bg-[#F5F7F6] text-[#525E58] border-[#DCE5E0]'}">
                     ${enf}
                 </button>
@@ -1577,11 +1823,13 @@
             if (genMusculs.includes(m)) genMusculs = genMusculs.filter(x => x !== m);
             else genMusculs.push(m);
             renderitzarOpcionsGenerador();
+            proposarRutines();
         }
 
         function netejarGenMusculs() {
-            genMusculs = [];
+            genMusculs = MUSCULS.filter(m => m !== "Tots");
             renderitzarOpcionsGenerador();
+            proposarRutines();
         }
 
         function barrejar(arr) {
@@ -1594,7 +1842,8 @@
         }
 
         function filtrarCandidatsGenerador() {
-            let cand = EXERCICIS.filter(e => {
+            const base = EXERCICIS.filter(e => compleixModalitat(e, genModalitat));
+            let cand = base.filter(e => {
                 const okM = genMusculs.length === 0 || e.muscols.some(m => genMusculs.includes(m));
                 let okT = true;
                 if (genEnfocament === "Força") okT = e.tipus === "Força";
@@ -1603,7 +1852,10 @@
                 return okM && okT;
             });
             if (cand.length < 4) {
-                cand = EXERCICIS.filter(e => genMusculs.length === 0 || e.muscols.some(m => genMusculs.includes(m)));
+                cand = base.filter(e => genMusculs.length === 0 || e.muscols.some(m => genMusculs.includes(m)));
+            }
+            if (cand.length < 4) {
+                cand = base;
             }
             return cand;
         }
@@ -1613,46 +1865,72 @@
             const seleccionats = llista.slice(0, numMax);
             return seleccionats.map(e => ({
                 id: e.id,
-                durada: calcularDuradaIntensitat(e.duradaBase, intensitatGlobal)
+                duradaBase: e.duradaBase
             }));
+        }
+
+        function obtenirPassosGeneratsEscalats(passosBase) {
+            if (!Array.isArray(passosBase)) return [];
+            return passosBase.map(p => ({
+                id: p.id,
+                durada: calcularDuradaIntensitat(p.duradaBase, intensitatGlobal)
+            }));
+        }
+
+        function renderitzarRutinesGenerades() {
+            const nomZones = genMusculs.length ? genMusculs.join(", ") : "Cos sencer";
+            const cont = document.getElementById("gen-resultats");
+            cont.innerHTML = rutinesGenerades.map((r, i) => {
+                const passosEscalats = obtenirPassosGeneratsEscalats(r.passosBase);
+                const sub = `${formatSegons(calcularTempsTotalRutina(passosEscalats))} · ${intensitatGlobal}% · ${nomZones}`;
+                return `
+                    <div class="bg-white rounded-2xl border border-[#DCE5E0] shadow-sm overflow-hidden">
+                        <div class="p-4 bg-[#E9EFEA]/60 border-b border-[#DCE5E0] flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">${sub}</p>
+                                <h3 class="text-sm font-extrabold text-[#132A22] truncate">${r.titol}</h3>
+                            </div>
+                            <button onclick="iniciarRutinaGenerada(${i})" class="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold shrink-0 flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                                <span>Iniciar</span>
+                            </button>
+                        </div>
+                        <div class="p-3 flex flex-wrap gap-1.5">
+                            ${passosEscalats.map(p => {
+                                const ex = EXERCICIS.find(e => e.id === p.id);
+                                return ex ? `<span class="px-2 py-1 rounded-lg text-[11px] font-medium bg-[#F5F7F6] text-[#132A22] border border-[#DCE5E0]">${ex.nom} · <strong>${formatSegons(p.durada)}</strong></span>` : "";
+                            }).join("")}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function iniciarRutinaGenerada(index) {
+            const r = rutinesGenerades[index];
+            if (!r) return;
+            iniciarObjecteRutina({
+                id: r.id,
+                titol: r.titol,
+                passos: obtenirPassosGeneratsEscalats(r.passosBase)
+            });
         }
 
         function proposarRutines() {
             const totalSegons = genTemps * 60;
             const candidats = filtrarCandidatsGenerador();
-            const nomZones = genMusculs.length ? genMusculs.join(", ") : "Cos sencer";
 
             const opcio1 = ajustarPassosATemps(barrejar(candidats), totalSegons);
             const opcio2 = ajustarPassosATemps([...candidats].sort((a, b) => (a.nivell === "Bàsic" ? -1 : 1) - (b.nivell === "Bàsic" ? -1 : 1)), totalSegons);
             const opcio3 = ajustarPassosATemps([...candidats].reverse(), totalSegons);
 
             rutinesGenerades = [
-                { id: "gen-1", titol: `Proposta 1 · ${genEnfocament}`, sub: `${formatSegons(calcularTempsTotalRutina(opcio1))} · ${intensitatGlobal}% · ${nomZones}`, passos: opcio1 },
-                { id: "gen-2", titol: `Proposta 2 · Progressiva`, sub: `${formatSegons(calcularTempsTotalRutina(opcio2))} · ${intensitatGlobal}% · ${nomZones}`, passos: opcio2 },
-                { id: "gen-3", titol: `Proposta 3 · Alternativa`, sub: `${formatSegons(calcularTempsTotalRutina(opcio3))} · ${intensitatGlobal}% · ${nomZones}`, passos: opcio3 }
+                { id: "gen-1", titol: `Proposta 1 · ${genEnfocament}`, passosBase: opcio1 },
+                { id: "gen-2", titol: `Proposta 2 · Progressiva`, passosBase: opcio2 },
+                { id: "gen-3", titol: `Proposta 3 · Alternativa`, passosBase: opcio3 }
             ];
 
-            const cont = document.getElementById("gen-resultats");
-            cont.innerHTML = rutinesGenerades.map((r, i) => `
-                <div class="bg-white rounded-2xl border border-[#DCE5E0] shadow-sm overflow-hidden">
-                    <div class="p-4 bg-[#E9EFEA]/60 border-b border-[#DCE5E0] flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">${r.sub}</p>
-                            <h3 class="text-sm font-extrabold text-[#132A22] truncate">${r.titol}</h3>
-                        </div>
-                        <button onclick="iniciarObjecteRutina(rutinesGenerades[${i}])" class="px-4 py-2 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-xs font-bold shrink-0 flex items-center gap-1.5">
-                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                            <span>Iniciar</span>
-                        </button>
-                    </div>
-                    <div class="p-3 flex flex-wrap gap-1.5">
-                        ${r.passos.map(p => {
-                            const ex = EXERCICIS.find(e => e.id === p.id);
-                            return ex ? `<span class="px-2 py-1 rounded-lg text-[11px] font-medium bg-[#F5F7F6] text-[#132A22] border border-[#DCE5E0]">${ex.nom} · <strong>${formatSegons(p.durada)}</strong></span>` : "";
-                        }).join("")}
-                    </div>
-                </div>
-            `).join("");
+            renderitzarRutinesGenerades();
         }
 
         /* =========================================================================
