@@ -242,7 +242,7 @@
         <section id="vista-rutines" class="hidden animate-fade space-y-4">
             <div>
                 <h2 class="text-lg font-extrabold tracking-tight text-[#132A22]">Rutines predefinides</h2>
-                <p class="text-xs text-[#73827B] mt-0.5">Ajusta la intensitat, selecciona una seqüència i inicia el temporitzador guiat amb transicions de 5 s.</p>
+                <p id="subtitol-rutines" class="text-xs text-[#73827B] mt-0.5">Ajusta la intensitat, selecciona una seqüència i inicia el temporitzador guiat amb transicions de 8 s.</p>
             </div>
 
             <!-- Control d'intensitat a Rutines -->
@@ -269,15 +269,38 @@
             <div id="detall-rutina" class="bg-white rounded-2xl border border-[#DCE5E0] shadow-sm overflow-hidden">
                 <!-- Generat dinàmicament -->
             </div>
+
+            <!-- Configuració de transició entre rutines -->
+            <div class="bg-white rounded-2xl border border-[#DCE5E0] p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <label for="input-gap-transicio" class="text-[11px] font-bold uppercase tracking-wider text-[#525E58] block">Transició entre rutines (segons)</label>
+                    <p class="text-xs text-[#73827B] mt-0.5">Temps de preparació i canvi entre exercicis (per defecte: 8 s).</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <input id="input-gap-transicio" type="number" min="0" max="120" step="1" value="8"
+                        class="w-24 px-3 py-2 text-sm font-bold text-[#132A22] bg-[#F5F7F6] border border-[#DCE5E0] rounded-xl focus:outline-none focus:border-[#0D9488] tabular-nums"
+                        oninput="actualitzarGapTransicio(this.value)">
+                    <span class="text-xs font-semibold text-[#73827B]">s</span>
+                </div>
+            </div>
         </section>
 
         <!-- ===============================================================
              VISTA 3: GENERADOR PERSONALITZAT
              =============================================================== -->
         <section id="vista-generador" class="hidden animate-fade space-y-4">
-            <div>
-                <h2 class="text-lg font-extrabold tracking-tight text-[#132A22]">Generador de rutines</h2>
-                <p class="text-xs text-[#73827B] mt-0.5">Configura el temps, les parts del cos, l'enfocament i la intensitat per obtenir 3 propostes a mida.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-extrabold tracking-tight text-[#132A22]">Generador de rutines</h2>
+                    <p class="text-xs text-[#73827B] mt-0.5">Configura el temps, les parts del cos, l'enfocament i la intensitat per obtenir 3 propostes a mida.</p>
+                </div>
+                <label for="input-gap-gen" class="flex items-center gap-1.5 bg-white border border-[#DCE5E0] rounded-xl px-3 py-2 text-xs font-semibold text-[#525E58] shadow-sm self-start sm:self-auto shrink-0">
+                    <span>Transició</span>
+                    <input id="input-gap-gen" type="number" min="0" max="120" step="1" value="8"
+                        class="w-14 px-1.5 py-0.5 text-sm font-bold text-[#132A22] bg-[#F5F7F6] border border-[#DCE5E0] rounded-lg focus:outline-none focus:border-[#0D9488] tabular-nums text-center"
+                        oninput="actualitzarGapTransicio(this.value)">
+                    <span class="text-[#73827B]">s</span>
+                </label>
             </div>
 
             <!-- Panell de configuració -->
@@ -1696,47 +1719,49 @@
         /* =========================================================================
            4. ESTAT I LÒGICA DE L'ENCICLOPÈDIA I RUTINES
            ========================================================================= */
-        const GAP_TRANSICIO_SEGONS = 5;
+        let GAP_TRANSICIO_SEGONS = 8;
         let modalitatActiva = "Tot"; // "Tot" | "Ioga" | "Gomes"
         let musculActiu = "Tots";
         let tipusActiu = "Tots";
-        let rutinaActivaId = "bracos";
         let intensitatGlobal = 50;
+        let rutinaActivaId = RUTINES_PREDEFINIDES[0].id;
 
         const OPCIONS_MODALITAT = [
             { value: "Tot", label: "Tot" },
             { value: "Ioga", label: "Només ioga" },
-            { value: "Gomes", label: "Només gomes elàstiques" }
+            { value: "Gomes", label: "Només gomes" }
         ];
         const OPCIONS_TEMPS = [5, 10, 15, 20, 30, 45, 60];
-        const OPCIONS_ENFOCAMENT = ["Mixt", "Força", "Estiraments", "Flux"];
+        const OPCIONS_ENFOCAMENT = ["Equilibrat", "Força", "Estiraments", "Flux"];
+
         let genModalitat = "Tot";
-        let genTemps = 15;
+        let genTemps = 20;
         let genMusculs = MUSCULS.filter(m => m !== "Tots");
-        let genEnfocament = "Mixt";
+        let genEnfocament = "Equilibrat";
         let rutinesGenerades = [];
 
-        function esExerciciGoma(ex) {
-            return ex.modalitat === "Gomes" || ex.categoria === "Gomes elàstiques";
-        }
-
-        function compleixModalitat(ex, modalitat) {
-            if (modalitat === "Ioga") return !esExerciciGoma(ex);
-            if (modalitat === "Gomes") return esExerciciGoma(ex);
+        function compleixModalitat(exercici, modalitat) {
+            if (!exercici) return false;
+            const esGoma = exercici.modalitat === "Gomes" || exercici.categoria === "Gomes elàstiques";
+            if (modalitat === "Gomes") return esGoma;
+            if (modalitat === "Ioga") return !esGoma;
             return true;
         }
 
-        function obtenirEtiquetaIntensitat(val) {
-            if (val <= 25) return "Suau";
-            if (val <= 60) return "Moderada";
-            if (val <= 85) return "Alta";
-            return "Màxima";
+        function obtenirEtiquetaIntensitat(valor) {
+            const v = Math.max(0, Math.min(100, parseInt(valor, 10) || 0));
+            if (v < 25) return "Suau";
+            if (v < 75) return "Moderada";
+            return "Intensa";
         }
 
         function calcularDuradaIntensitat(duradaBase, intensitat = intensitatGlobal) {
-            const factor = intensitat / 50;
-            const calculada = Math.round((duradaBase * factor) / 5) * 5;
-            return Math.max(15, calculada);
+            const base = Math.max(5, parseInt(duradaBase, 10) || 30);
+            const nivell = Math.max(0, Math.min(100, parseInt(intensitat, 10) || 0));
+            const factor = nivell / 50;
+            const escalat = base * factor;
+            const arrodonit = Math.round(escalat / 5) * 5;
+            return Math.max(15, arrodonit);
         }
 
         function calcularTempsTotalRutina(passos) {
@@ -1744,6 +1769,32 @@
             const sumPassos = passos.reduce((a, p) => a + p.durada, 0);
             const sumGaps = passos.length * GAP_TRANSICIO_SEGONS;
             return sumPassos + sumGaps;
+        }
+
+        function actualitzarGapTransicio(nouValor) {
+            const parsed = parseInt(nouValor, 10);
+            GAP_TRANSICIO_SEGONS = Number.isNaN(parsed) ? 8 : Math.max(0, Math.min(120, parsed));
+
+            const inputGap = document.getElementById("input-gap-transicio");
+            if (inputGap && document.activeElement !== inputGap && String(inputGap.value) !== String(GAP_TRANSICIO_SEGONS)) {
+                inputGap.value = GAP_TRANSICIO_SEGONS;
+            }
+
+            const inputGapGen = document.getElementById("input-gap-gen");
+            if (inputGapGen && document.activeElement !== inputGapGen && String(inputGapGen.value) !== String(GAP_TRANSICIO_SEGONS)) {
+                inputGapGen.value = GAP_TRANSICIO_SEGONS;
+            }
+
+            const subRut = document.getElementById("subtitol-rutines");
+            if (subRut) {
+                subRut.textContent = `Ajusta la intensitat, selecciona una seqüència i inicia el temporitzador guiat amb transicions de ${GAP_TRANSICIO_SEGONS} s.`;
+            }
+
+            renderitzarRutines();
+            mostrarDetallRutina(rutinaActivaId);
+            if (rutinesGenerades.length > 0) {
+                renderitzarRutinesGenerades();
+            }
         }
 
         function actualitzarIntensitat(nouValor) {
@@ -1773,6 +1824,7 @@
 
         document.addEventListener("DOMContentLoaded", () => {
             document.getElementById("header-total-badge").textContent = `${EXERCICIS.length} entrades`;
+            actualitzarGapTransicio(GAP_TRANSICIO_SEGONS);
             renderitzarXipsMusculs();
             aplicarFiltres();
             renderitzarRutines();
@@ -2039,10 +2091,20 @@
                         <p class="text-[10px] font-bold uppercase tracking-wider text-[#0D9488]">Total: ${formatSegons(totalS)} · Intensitat ${intensitatGlobal}% (inclou ${gapsS} s de transició)</p>
                         <h3 class="text-base font-extrabold text-[#132A22]">${r.titol}</h3>
                     </div>
-                    <button onclick="iniciarRutinaPredefinida('${r.id}')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                        <span>Iniciar rutina</span>
-                    </button>
+                    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full sm:w-auto">
+                        <label for="input-gap-inici-rutina" class="flex items-center gap-1.5 bg-white border border-[#DCE5E0] rounded-xl px-2.5 py-2 text-xs font-semibold text-[#525E58] shrink-0">
+                            <span>Transició</span>
+                            <input id="input-gap-inici-rutina" type="number" min="0" max="120" step="1" value="${GAP_TRANSICIO_SEGONS}"
+                                class="w-14 px-1.5 py-0.5 text-sm font-bold text-[#132A22] bg-[#F5F7F6] border border-[#DCE5E0] rounded-lg focus:outline-none focus:border-[#0D9488] tabular-nums text-center"
+                                onclick="event.stopPropagation()"
+                                oninput="actualitzarGapTransicio(this.value)">
+                            <span class="text-[#73827B]">s</span>
+                        </label>
+                        <button onclick="iniciarRutinaPredefinida('${r.id}')" class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-bold shadow-md flex items-center justify-center gap-2 transition-all shrink-0">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            <span>Iniciar rutina</span>
+                        </button>
+                    </div>
                 </div>
                 <div>
                     ${passosEscalats.map((p, idx) => {
