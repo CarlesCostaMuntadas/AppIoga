@@ -2282,13 +2282,15 @@
             if (!rutinaObj || !rutinaObj.passos || !rutinaObj.passos.length) return;
             assegurarAudio();
             playerRutina = rutinaObj;
-            playerIndex = -1;
-            playerEnGap = true;
+            playerIndex = 0;
+            playerEnGap = false;
             playerPausat = false;
             document.getElementById("player-rutina-nom").textContent = rutinaObj.titol;
             document.getElementById("player-overlay").classList.remove("hidden");
             document.body.style.overflow = "hidden";
-            iniciarGapTransicio(true);
+            carregarPas(0);
+            reproduirTo(784, 0.3, 0.16);
+            vibrar([100, 60, 100]);
             arrencarInterval();
         }
 
