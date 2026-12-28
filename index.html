@@ -2282,15 +2282,41 @@
             if (!rutinaObj || !rutinaObj.passos || !rutinaObj.passos.length) return;
             assegurarAudio();
             playerRutina = rutinaObj;
-            playerIndex = 0;
-            playerEnGap = false;
+            playerIndex = -1;
+            playerEnGap = true;
+            playerSegonsRestants = GAP_TRANSICIO_SEGONS;
             playerPausat = false;
             document.getElementById("player-rutina-nom").textContent = rutinaObj.titol;
-            document.getElementById("player-overlay").classList.remove("hidden");
+            const ov = document.getElementById("player-overlay");
+            ov.classList.remove("hidden");
+            ov.classList.add("is-gap");
             document.body.style.overflow = "hidden";
-            carregarPas(0);
-            reproduirTo(784, 0.3, 0.16);
-            vibrar([100, 60, 100]);
+
+            const firstPas = playerRutina.passos[0];
+            const firstEx = EXERCICIS.find(e => e.id === firstPas.id);
+            document.getElementById("player-step-counter").textContent = `Preparació -> 1 / ${playerRutina.passos.length}`;
+            document.getElementById("player-global-bar").style.width = `0%`;
+            document.getElementById("player-pose-visual").innerHTML = firstEx.imatge
+                ? `<img src="${firstEx.imatge}" alt="${firstEx.nom}" class="w-full h-full object-cover rounded-xl">`
+                : obtenirSVGPostura(firstEx.svgKey);
+            document.getElementById("player-pose-name").textContent = `Prepara't per començar`;
+            document.getElementById("player-pose-sanskrit").textContent = `Primera postura: ${firstEx.nom}`;
+            document.getElementById("player-pose-desc").textContent = `Comencem (${formatSegons(firstPas.durada)}): ${firstEx.sanscrit}`;
+            document.getElementById("player-pose-muscles").textContent = firstEx.muscols.join(" · ");
+
+            const typeEl = document.getElementById("player-pose-type");
+            typeEl.textContent = "Preparació";
+            typeEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F59E0B]/30 text-[#FDE68A]";
+
+            const nextBox = document.getElementById("player-next-box");
+            nextBox.classList.remove("opacity-50");
+            document.getElementById("player-next-name").textContent = firstEx.nom;
+            document.getElementById("player-next-time").textContent = formatSegons(firstPas.durada);
+
+            reproduirTo(440, 0.22, 0.14);
+            vibrar([90, 50, 90]);
+            actualitzarBotonsPlayPause();
+            actualitzarVisualTemporitzador();
             arrencarInterval();
         }
 
