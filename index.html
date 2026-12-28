@@ -2041,6 +2041,169 @@
             }));
         }
 
+        /* =========================================================================
+           ORDRE PER FASES PER A TRANSICIONS LÒGIQUES EN RUTINES GENERADES
+           Fase 1: Escalfament i mobilitat
+           Fase 2: Dempeus, força i equilibris
+           Fase 3: Terra (extensions i força de core)
+           Fase 4: Estiraments profunds i torsions
+           Fase 5: Relaxació final
+           ========================================================================= */
+        const FASES_PER_ID = {
+            "gat-vaca": 1,
+            "tigre-flux": 1,
+            "ona-esquena": 1,
+            "surya-a": 1,
+            "chandra-namaskara": 1,
+            "goma-pull-apart": 1,
+            "goma-rotacio-externa": 1,
+            "goma-elevacio-frontal": 1,
+            "goma-elevacio-lateral": 1,
+
+            "tadasana": 2,
+            "utkatasana": 2,
+            "parivrtta-utkatasana": 2,
+            "virabhadrasana-1": 2,
+            "virabhadrasana-2": 2,
+            "viparita-virabhadrasana": 2,
+            "parsvakonasana": 2,
+            "parivrtta-parsvakonasana": 2,
+            "baddha-parsvakonasana": 2,
+            "trikonasana": 2,
+            "parivrtta-trikonasana": 2,
+            "utkata-konasana": 2,
+            "high-lunge": 2,
+            "anjaneyasana": 2,
+            "skandasana": 2,
+            "surya-b": 2,
+            "guerrer-dansari": 2,
+            "vinyasa-deessa-flux": 2,
+            "vrksasana": 2,
+            "garudasana": 2,
+            "virabhadrasana-3": 2,
+            "ardha-chandrasana": 2,
+            "ardha-chandrasana-chapasana": 2,
+            "parivrtta-ardha-chandrasana": 2,
+            "natarajasana": 2,
+            "utthita-hasta": 2,
+            "bakasana": 2,
+            "parsva-bakasana": 2,
+            "astavakrasana": 2,
+            "tittibhasana": 2,
+            "lolasana": 2,
+            "mayurasana": 2,
+            "eka-pada-koundinyasana-1": 2,
+            "eka-pada-koundinyasana-2": 2,
+            "goma-squat": 2,
+            "goma-passada-lateral": 2,
+            "goma-monster-walk": 2,
+            "goma-dempeus-obertura-lateral": 2,
+            "goma-deadlift": 2,
+            "goma-pes-mort-amb-carrega": 2,
+            "goma-curl-biceps": 2,
+            "goma-curl-martell": 2,
+            "goma-extensio-triceps": 2,
+            "goma-kickback-triceps": 2,
+            "goma-press-espatlles": 2,
+            "goma-press-pit": 2,
+            "goma-rem-assegut": 2,
+
+            "phalakasana": 3,
+            "chaturanga": 3,
+            "dolfi-planxa": 3,
+            "vasisthasana": 3,
+            "vinyasa-transit": 3,
+            "navasana": 3,
+            "ardha-navasana": 3,
+            "paripurna-navasana-flux": 3,
+            "bhujangasana": 3,
+            "urdhva-mukha": 3,
+            "salabhasana": 3,
+            "ardha-salabhasana": 3,
+            "dhanurasana": 3,
+            "ustrasana": 3,
+            "setu-bandhasana": 3,
+            "purvottanasana": 3,
+            "ardha-purvottanasana": 3,
+            "urdhva-dhanurasana": 3,
+            "dwi-pada-viparita-dandasana": 3,
+            "matsyasana": 3,
+            "supta-vajrasana": 3,
+            "gos-avall": 3,
+            "dolfi": 3,
+            "sirsasana": 3,
+            "pincha": 3,
+            "sarvangasana": 3,
+            "goma-glute-bridge": 3,
+            "goma-pont-una-cama": 3,
+            "goma-pont-una-cama-elevacio": 3,
+            "goma-hip-thrust-amb-carrega": 3,
+            "goma-elevacio-maluc-suport": 3,
+            "goma-clamshell": 3,
+            "goma-abduccio-lateral": 3,
+            "goma-extensio-cama-supina": 3,
+            "goma-extensio-cama-prona": 3,
+            "goma-kickback-quadrupedia": 3,
+            "goma-quadrupedia-obertura-lateral": 3,
+            "goma-prona-extensio-doble": 3,
+            "goma-adduccio": 3,
+
+            "malasana": 4,
+            "parsvottanasana": 4,
+            "prasarita": 4,
+            "prasarita-c": 4,
+            "uttanasana": 4,
+            "ardha-uttanasana": 4,
+            "padangusthasana": 4,
+            "halasana": 4,
+            "padmasana": 4,
+            "siddhasana": 4,
+            "svastikasana": 4,
+            "samasana": 4,
+            "vajrasana": 4,
+            "vakrasana": 4,
+            "simhasana": 4,
+            "yoga-mudra": 4,
+            "paschimottanasana": 4,
+            "janu-sirsasana": 4,
+            "baddha-konasana": 4,
+            "upavistha-konasana": 4,
+            "gomukhasana": 4,
+            "kapotasana": 4,
+            "eka-pada-rajakapotasana-prep": 4,
+            "ardha-matsyendrasana": 4,
+            "supta-matsyendrasana": 4,
+            "marichyasana-a": 4,
+            "marichyasana-c": 4,
+            "kurmasana": 4,
+            "anahatasana": 4,
+            "sucirandhrasana": 4,
+            "goma-estirament-isquiotibials": 4,
+
+            "balasana": 5,
+            "viparita-karani": 5,
+            "savasana": 5
+        };
+
+        function obtenirFaseExercici(exercici) {
+            if (!exercici) return 3;
+            if (FASES_PER_ID[exercici.id]) return FASES_PER_ID[exercici.id];
+            if (exercici.id === "savasana" || exercici.id === "viparita-karani" || exercici.id === "balasana") return 5;
+            if (exercici.categoria === "Restauradora") return 4;
+            if (exercici.categoria === "Torsió" || exercici.categoria === "Flexió") return 4;
+            if (exercici.categoria === "Vinyasa Flow") return 1;
+            if (exercici.categoria === "Equilibri") return 2;
+            if (exercici.tipus === "Força") return 2;
+            return 3;
+        }
+
+        function ordenarPerFases(llistaExercicis) {
+            return [...llistaExercicis]
+                .map((ex, idx) => ({ ex, idx, fase: obtenirFaseExercici(ex) }))
+                .sort((a, b) => (a.fase - b.fase) || (a.idx - b.idx))
+                .map(item => item.ex);
+        }
+
         function iniciarRutinaPredefinida(id) {
             const r = RUTINES_PREDEFINIDES.find(x => x.id === id);
             if (!r) return;
@@ -2270,9 +2433,9 @@
             const totalSegons = genTemps * 60;
             const candidats = filtrarCandidatsGenerador();
 
-            const opcio1 = ajustarPassosATemps(barrejar(candidats), totalSegons);
-            const opcio2 = ajustarPassosATemps([...candidats].sort((a, b) => (a.nivell === "Bàsic" ? -1 : 1) - (b.nivell === "Bàsic" ? -1 : 1)), totalSegons);
-            const opcio3 = ajustarPassosATemps([...candidats].reverse(), totalSegons);
+            const opcio1 = ajustarPassosATemps(ordenarPerFases(barrejar(candidats)), totalSegons);
+            const opcio2 = ajustarPassosATemps(ordenarPerFases([...candidats].sort((a, b) => (a.nivell === "Bàsic" ? -1 : 1) - (b.nivell === "Bàsic" ? -1 : 1))), totalSegons);
+            const opcio3 = ajustarPassosATemps(ordenarPerFases([...candidats].reverse()), totalSegons);
 
             rutinesGenerades = [
                 { id: "gen-1", titol: `Proposta 1 · ${genEnfocament}`, passosBase: opcio1 },
